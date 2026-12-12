@@ -131,6 +131,62 @@
     padding:9px 11px; margin-top:10px; font-size:13.5px;}
   details.reminder summary{cursor:pointer; font-weight:800; color:#7a5800;}
   .action-note{white-space:pre-line;}
+  .class-head{margin-bottom:14px;}
+  .class-head h2{font-size:22px; margin:10px 0 2px;}
+  .class-head .sub{color:var(--accent); font-weight:700; font-size:14px;}
+  .class-head .desc{color:var(--muted); font-size:13.5px; margin-top:6px;}
+  .coach-q{display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 14px;}
+  .coach-q button{background:var(--grey-bg); border:1px solid var(--line); color:var(--ink);
+    border-radius:999px; padding:7px 14px; font-size:13.5px; cursor:pointer; font-family:inherit;}
+  .morning-theme{font-weight:800; font-size:15.5px; margin-bottom:8px;}
+  .morning-flow{margin:0 0 12px 20px; font-size:14px;}
+  .morning-flow li{margin-bottom:5px;}
+  .chapter-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  @media(min-width:720px){ .chapter-grid{grid-template-columns:repeat(3,1fr);} }
+  .chapter-card{background:var(--card); border-radius:14px; overflow:hidden; cursor:pointer;
+    box-shadow:0 1px 4px rgba(61,44,30,.10);}
+  .chapter-thumb{aspect-ratio:16/9; background:var(--grey-bg); display:flex;
+    align-items:center; justify-content:center; color:var(--muted); font-size:13px;}
+  .chapter-thumb img{width:100%; height:100%; object-fit:cover; display:block;}
+  .chapter-meta{padding:10px 12px;}
+  .chapter-meta .t{font-weight:800; font-size:14.5px;}
+  .chapter-meta .p{color:var(--muted); font-size:12.5px;}
+  .class-foot{color:var(--muted); font-size:13px; margin-top:14px;}
+  .tb-mask{position:fixed; inset:0; background:rgba(40,28,16,.72); z-index:150;
+    display:flex; flex-direction:column;}
+  .tb-head{background:var(--dark); color:#f7f0dd; padding:12px 16px; display:flex;
+    align-items:center; gap:10px;}
+  .tb-head .t{font-weight:800; font-size:16px;}
+  .tb-head .p{color:#cbb894; font-size:13px;}
+  .tb-head .x{margin-left:auto; background:none; border:none; color:#f7f0dd;
+    font-size:22px; cursor:pointer; padding:2px 6px;}
+  .tb-body{flex:1; overflow-y:auto; padding:14px 10px; text-align:center;}
+  .tb-body img{max-width:100%; border-radius:8px; box-shadow:0 2px 10px rgba(0,0,0,.35);
+    background:#fff;}
+  .tb-book img{display:block; margin:0 auto 14px; min-height:120px;}
+  .tb-foot{background:var(--dark); color:#f7f0dd; padding:10px 12px; display:flex;
+    align-items:center; justify-content:center; gap:10px; flex-wrap:wrap;}
+  .tb-foot button{background:#f7f0dd; color:var(--dark); border:none; border-radius:9px;
+    padding:8px 16px; font-size:14px; font-weight:700; cursor:pointer; font-family:inherit;}
+  .tb-foot button:disabled{opacity:.4; cursor:not-allowed;}
+  .tb-count{font-size:14px; min-width:96px; text-align:center;}
+  .chat-mask{position:fixed; inset:0; background:rgba(40,28,16,.55); z-index:160;
+    display:flex; align-items:flex-end; justify-content:center;}
+  .chat-panel{background:#fff; width:100%; max-width:680px; height:92vh; display:flex;
+    flex-direction:column; border-radius:16px 16px 0 0; padding:16px 16px 12px;}
+  @media(min-width:720px){ .chat-mask{align-items:center;} .chat-panel{border-radius:16px; height:86vh;} }
+  .chat-head{display:flex; align-items:center; margin-bottom:6px;}
+  .chat-head h2{font-size:18px;}
+  .chat-head .x{margin-left:auto; background:none; border:none; font-size:22px;
+    cursor:pointer; color:var(--muted); padding:2px 6px;}
+  .chat-msgs{flex:1; overflow-y:auto; padding:10px 2px; display:flex; flex-direction:column; gap:10px;}
+  .chat-msg{max-width:88%; padding:10px 13px; border-radius:14px; font-size:14.5px;
+    white-space:pre-wrap; word-break:break-word;}
+  .chat-msg.user{align-self:flex-end; background:var(--accent); color:#fff; border-bottom-right-radius:4px;}
+  .chat-msg.ai{align-self:flex-start; background:var(--grey-bg); border-bottom-left-radius:4px;}
+  .chat-input-row{display:flex; gap:8px; margin-top:10px; align-items:flex-end;}
+  .chat-input-row textarea{flex:1; min-height:44px; max-height:120px;}
+  .chat-input-row .btn{padding:10px 16px; white-space:nowrap;}
 </style>
 </head>
 <body>
@@ -216,8 +272,6 @@ var LEGACY_CARD_PROJECT = {
 };
 var CARD_ACTION_POINTS = '話術統一用「60／30倍」：300元一般會員1點，金卡一般品60點、特價品30點；年費3,000元，試算後由客人決定。每人每天3次會員介紹（333）；每週一在群組回報介紹人數、成交、拒絕原因。辦卡贈品：滯銷或即期品，1,000元內，先找區經理核准。寵點數2月底到期，12–2月是辦卡旺季。教材第22–27頁。';
 var MARGIN_ACTION_POINTS = '本月下滑的店查這個月的大宗促銷、折扣單、退貨；長期偏低的店調整商品組合，同類主推自營與高毛利品；滯銷、即期品用小禮包或金卡贈品去化，不全面降價。教材第27、53、58頁。';
-var KPI_LESSON_INDEX = { '業績': 7, '自營保健品': 0, '金銀卡': 1, '美容實作': 2, '有效來客': 3,
-  '加購率': 4, '毛利率': 5, '自營佔比': 0, '客單價': 6 };
 
 /* 內建展示數據：2026 年 12 月第 1 期（12/01–12/05 累計，第 5/31 天，時間進度 16.1%，全區進度 97.7%）
    來源：原 Claude 版 App；第 1 期無 MoM，顯示「—」。PSD＝累計÷5÷10000。 */
@@ -1160,10 +1214,10 @@ function renderStore() {
   });
   $('saveBtn').addEventListener('click', function () { saveStore(period, store); });
   $('storeCoachBtn').addEventListener('click', function () {
-    copyText(buildCoachPrompt(store.name), 'AI 教練提示已複製，貼到 AI 工具即可');
+    openCoach({ store: store.name });
   });
   $('storeMorningBtn').addEventListener('click', function () {
-    copyText(buildMorningPrompt(store.name), '晨會提示已複製');
+    openCoach({ store: store.name, question: morningAiMessage(todayMorning()), autoSend: true });
   });
   $('storeBenchmarkBtn').addEventListener('click', function () {
     openModal('<h2>🏆 標竿店做法</h2>' + benchmarkHtml(period, pd.stores));
@@ -1184,8 +1238,7 @@ function renderStore() {
   });
   Array.prototype.forEach.call(document.querySelectorAll('.btn-lesson'), function (btn) {
     btn.addEventListener('click', function () {
-      var ls = LESSONS[KPI_LESSON_INDEX[btn.getAttribute('data-kpi')]];
-      if (ls) openModal('<h2>' + esc(ls.title) + '</h2><div class="lesson-body">' + ls.body + '</div>');
+      openTextbook(KPI_CHAPTER[btn.getAttribute('data-kpi')]);
     });
   });
 }
@@ -1360,110 +1413,408 @@ function postToBackend(type, rows) {
     });
 }
 
-/* ---------- 銷售教室 ---------- */
-var LESSONS = [
-  { title: '自營保健品推廣', intro: '把保健品從「順便賣」變成每位客人必問的一句話。',
-    body: '<p>自營保健品是毛利與回購的關鍵，客人不是不買，是沒被提醒。核心做法是把推薦綁進結帳流程：結帳前依寵物年齡與狀況問一句，而不是等客人自己走到保健品區。</p>'
-      + '<ul><li>結帳必問：看到飼料就問腸胃、看到老犬老貓就問關節與腎臟、換毛季問皮膚毛髮。</li>'
-      + '<li>櫃台放試吃與小包裝體驗組，降低第一次購買門檻，先讓毛孩吃得下去再談大包裝。</li>'
-      + '<li>建立回購提醒：購買當下告知一包吃多久，約好下次回來補貨的時間點。</li>'
-      + '<li>美容與住宿客人離店時，依美容師觀察到的皮膚、耳朵、牙齒狀況做對應推薦。</li></ul>'
-      + '<div class="script"><b>話術：</b>「他今年幾歲了？七歲以後關節開始退化，很多客人會加這一罐保養，一天一顆就好，先帶小罐回去試，他願意吃我們再換大罐。」</div>'
-      + '<p>檢核方式：每天晨會看昨日自營保健成交筆數，沒達標就復盤是哪個時段漏問。</p>' },
-  { title: '金銀卡推廣', intro: '金銀卡賣的不是卡，是讓客人一年都回來找你的理由。',
-    body: '<p>推卡失敗多半是開口太晚或只講價格。正確時機是客人買大包飼料、結帳金額高、或第一次來店印象好的時候，當下算給他聽：今天這筆辦卡先省多少、一年回來幾次就回本。</p>'
-      + '<ul><li>結帳金額達門檻必開口：先講今天立刻省的金額，再講一年的權益。</li>'
-      + '<li>老客回購飼料時提醒續卡優惠，續卡比新辦更容易，別放掉。</li>'
-      + '<li>贈銀卡名單逐一打電話邀約回店體驗，體驗完再談升金卡，不要電話裡硬推。</li>'
-      + '<li>櫃台放一張試算小卡：每月買兩千、一年省多少，讓客人自己看數字。</li></ul>'
-      + '<div class="script"><b>話術：</b>「你今天這筆辦銀卡先折下來，之後每次來都有會員價。你大概一個月來一次的話，不到三個月就回本了，要不要我先幫你開通？」</div>'
-      + '<p>檢核方式：每週看推卡張數與開口率，進度 0% 的店先從「結帳必問」開始練。</p>' },
-  { title: '美容實作提升', intro: '美容業績靠預約排程與回店週期，不是靠等客人上門。',
-    body: '<p>美容實作要穩，關鍵是把客人鎖進固定週期。離店當下就約好下次時間，包月方案把單次消費變成穩定收入，空檔時段用優惠補滿。</p>'
-      + '<ul><li>離店必約下次：依毛孩毛長與品種建議三到四週回來，當場寫進預約表。</li>'
-      + '<li>推包月與次數方案：單次價格換算給客人聽，強調固定美容師了解毛孩狀況。</li>'
-      + '<li>平日空檔推加值服務：護毛、牙齒清潔、足部保養，提高單次實作金額。</li>'
-      + '<li>美容後主動回報狀況並拍照傳給飼主，信任感直接帶動回店與轉介紹。</li></ul>'
-      + '<div class="script"><b>話術：</b>「他毛長得快，我建議三週後回來修一次，毛才不會打結。今天先幫你約好那個週六早上，時間不行再跟我改就好。」</div>'
-      + '<p>檢核方式：看預約回店率與包月占比，空檔超過兩成就要主動打電話邀約老客。</p>' },
-  { title: '有效來客提升', intro: '來客數是所有指標的源頭，先讓人走進來，其他才有機會。',
-    body: '<p>來客下滑通常不是商圈問題，是老客流失沒被發現。先把沉睡客找回來，再用活動與在地曝光拉新客，兩條線一起做。</p>'
-      + '<ul><li>每月撈出三個月沒回來的會員名單，逐一電話或訊息關心毛孩狀況再邀約。</li>'
-      + '<li>門口與櫥窗每週換主題：試吃、量體重、免費健檢諮詢，給路過的人進門理由。</li>'
-      + '<li>在地社群與里民活動曝光：認養會、寵物講座、與附近獸醫院互相轉介。</li>'
-      + '<li>新客第一次來店務必留資料並加會員，否則下次還是陌生客。</li></ul>'
-      + '<div class="script"><b>電話話術：</b>「您好，我是東森寵物○○店，好久沒看到小寶了，他最近還好嗎？這週六我們有免費體重與皮膚檢查，帶他來看看，順便補飼料也有活動。」</div>'
-      + '<p>檢核方式：每週看來客數與新客占比，老客回流名單要有人負責打完。</p>' },
-  { title: '加購率提升', intro: '加購率就是結帳前多問一句的紀律，目標 20% 靠流程不靠運氣。',
-    body: '<p>加購率低於 18% 的店，通常是結帳太快、沒人開口。把加購商品放在結帳動線上，依客人買的主商品配一句對應推薦，每筆交易都問。</p>'
-      + '<ul><li>配對推薦：買飼料配罐頭或零食、買貓砂配除臭、買洗毛精配護毛或梳子。</li>'
-      + '<li>櫃台小物區每週換主題：潔牙、化毛、除蚤，價格帶抓客人不用想就能加的區間。</li>'
-      + '<li>結帳 SOP：掃完主商品先問一句再報總金額，順序不能反過來。</li>'
-      + '<li>晨會公布昨日加購率，低的時段點名復盤，是漏問還是商品沒補齊。</li></ul>'
-      + '<div class="script"><b>話術：</b>「飼料幫你結好了，要不要順便帶一包潔牙骨？最近很多客人搭配著買，一天一根，牙結石比較不會累積。」</div>'
-      + '<p>檢核方式：加購率每日看，連續三天低於 18% 就要調整櫃台陳列與開口話術。</p>' },
-  { title: '毛利率改善', intro: '毛利率守不住，多半是折扣給太鬆、自營佔比太低。',
-    body: '<p>毛利率未達 34.5% 先查三件事：特價與出清占比是否過高、折扣是否隨手給、自營商品佔比是否被外購品牌稀釋。賣得多不如賣得對。</p>'
-      + '<ul><li>折扣紀律：非活動期間不隨意給折，給折要換條件，例如加購或辦卡。</li>'
-      + '<li>主推自營與高毛利品項：陳列位置、試吃、話術都優先給自營商品。</li>'
-      + '<li>滯銷品及早處理：該調撥調撥、該出清出清，不要等到過期全損。</li>'
-      + '<li>活體與美容等高毛利服務維持品質與價格，不要用降價搶量。</li></ul>'
-      + '<div class="script"><b>話術：</b>「這款是我們自營的，成分跟大品牌同等級，價格少兩成，毛孩吃得習慣的話，長期下來省很多。」</div>'
-      + '<p>檢核方式：每期對照 9–11 月均值，長期偏低與本月下滑的處理方式不同，先分清楚再下手。</p>' },
-  { title: '客單價提升', intro: '客單價 = 來客品質 × 推薦深度，把每位客人的需求問完整。',
-    body: '<p>客單價低於 820 元，通常是客人只買一樣就走。做法不是硬推貴的，而是把毛孩的完整需求問出來：主食、保健、清潔、用品，一次補齊。</p>'
-      + '<ul><li>結帳前快速健檢式提問：年齡、體重、皮膚、腸胃，問出潛在需求再推薦。</li>'
-      + '<li>大包裝與組合包試算：每月用量算給客人聽，大包單價低、回店次數少。</li>'
-      + '<li>美容、住宿、商品交叉推薦：來美容的客人順便補用品，買商品的客人約美容。</li>'
-      + '<li>高單價商品要有體驗與保證說明，降低客人怕買錯的心理門檻。</li></ul>'
-      + '<div class="script"><b>話術：</b>「他一個月大概吃兩公斤，買大包平均一天少八塊，還不用一直跑。效期到明年中，不用擔心吃不完。」</div>'
-      + '<p>檢核方式：客單價與加購率一起看，加購率上來客單價通常跟著上來。</p>' },
-  { title: '晨會經營', intro: '晨會十分鐘，決定一整天的開口紀律與目標感。',
-    body: '<p>有效的晨會只做三件事：看昨日數字、定今日目標、練一句話術。不要開成檢討大會，重點是讓每個人知道今天要主攻什麼。</p>'
-      + '<ul><li>數字三分鐘：昨日營收、加購率、推卡張數，達標的公開肯定，落後的講原因。</li>'
-      + '<li>目標三分鐘：今日主攻一項就好，例如金銀卡開口率或加購率，寫在白板上。</li>'
-      + '<li>演練四分鐘：兩人一組練今日話術，店長示範一次，夥伴互練一次。</li>'
-      + '<li>收尾確認：今日排班、活動檔期、缺貨商品，讓大家資訊一致再開門。</li></ul>'
-      + '<div class="script"><b>開場範例：</b>「昨天加購率 17%，差目標三個百分點，今天結帳每一筆都要問潔牙骨。來，我們先練一次怎麼開口。」</div>'
-      + '<p>檢核方式：晨會有沒有開、目標有沒有寫下來，區經理巡店時直接看白板。</p>' }
+/* ---------- 銷售教室（門市銷售實戰指南 V1.6・79 頁） ---------- */
+var CHAPTERS = [
+  { title: '開場：為什麼要學、十大心法', start: 1, end: 5 },
+  { title: '01 銷售基礎：迎問推搭留', start: 6, end: 9 },
+  { title: '02 關聯銷售：加購', start: 10, end: 15 },
+  { title: '03 自營商品與保健品', start: 16, end: 21 },
+  { title: '04 會員經營：金銀卡', start: 22, end: 27 },
+  { title: '05 成交與回購、美容 × 零售', start: 28, end: 32 },
+  { title: '05 門市視覺銷售・AI POP', start: 33, end: 41 },
+  { title: 'POP 通用範本 15 款', start: 42, end: 57 },
+  { title: '06 店長管理：診斷與帶訓', start: 58, end: 68 },
+  { title: '07 情境驗收', start: 69, end: 72 },
+  { title: '附錄：理論來源、POP A4 合版', start: 73, end: 79 }
+];
+/* KPI → 對應教材章節（CHAPTERS 索引） */
+var KPI_CHAPTER = { '業績': 8, '自營保健品': 3, '金銀卡': 4, '美容實作': 5, '有效來客': 1,
+  '加購率': 2, '客單價': 2, '毛利率': 8, '自營佔比': 3 };
+
+var COACH_QUESTIONS = [
+  '客人說金卡太貴，我要怎麼回？',
+  '同仁不敢開口推保健品怎麼辦？',
+  '客單價一直掉，今天可以做什麼？',
+  '客人說網路比較便宜',
+  '加購率上不去，怎麼帶同仁？'
 ];
 
+/* 晨會主題依星期輪替（索引 = Date.getDay()，0 週日 … 6 週六）；週六為原版內容 */
+function genericMorningFlow(pagesLabel) {
+  return [
+    { t: '3 分鐘知識', d: '看教材' + pagesLabel + '重點，店長提問確認' },
+    { t: '3 分鐘演練', d: '兩人一組輪流演練今日主題話術' },
+    { t: '2 分鐘修正', d: '先肯定一個做得好的地方，再給一句具體改善句立刻重說' },
+    { t: '2 分鐘目標', d: '每人說出今天要做到的一件事' }
+  ];
+}
+var MORNING_THEMES = [
+  { label: '週日・門市視覺銷售・AI POP', start: 33, end: 41, chapter: 6, flow: genericMorningFlow('第 33–41 頁') },
+  { label: '週一・銷售基礎・迎問推搭留', start: 6, end: 9, chapter: 1, flow: genericMorningFlow('第 6–9 頁') },
+  { label: '週二・關聯銷售・加購', start: 10, end: 15, chapter: 2, flow: genericMorningFlow('第 10–15 頁') },
+  { label: '週三・自營商品與保健品', start: 16, end: 21, chapter: 3, flow: genericMorningFlow('第 16–21 頁') },
+  { label: '週四・會員經營・金銀卡', start: 22, end: 27, chapter: 4, flow: genericMorningFlow('第 22–27 頁') },
+  { label: '週五・成交與回購・美容×零售', start: 28, end: 32, chapter: 5, flow: genericMorningFlow('第 28–32 頁') },
+  { label: '週六・情境演練・B 比較自營', start: 69, end: 70, chapter: 9, flow: [
+    { t: '3 分鐘知識', d: '每組 2 分鐘，店長只觀察行為是否做到' },
+    { t: '3 分鐘演練', d: '拿一款自營與同類商品說明可驗證差異，觀察正確、客觀、尊重預算' },
+    { t: '2 分鐘修正', d: '先肯定一個做得好的地方，再給一句具體改善句立刻重說' },
+    { t: '2 分鐘目標', d: '每位同仁演練一次，五步驟各 20 分，80 分以上合格' }
+  ] }
+];
+function todayMorning() { return MORNING_THEMES[new Date().getDay()]; }
+function morningAiMessage(theme) {
+  return '請你扮演晨會帶領者，依今日主題「' + theme.label + '」與教材第 ' + theme.start + '–' + theme.end
+    + ' 頁，產出 10 分鐘晨會流程，包含開場一句話、知識重點、演練任務與觀察重點、修正話術、目標設定，'
+    + '用店長可直接照唸的口吻。';
+}
+
+/* 教材圖片：fetch textbook/pXX.txt（base64）組 data URI，快取已載入頁面 */
+var pageImgCache = {};
+function pageTxtPath(page) {
+  return 'textbook/p' + (page < 10 ? '0' : '') + page + '.txt';
+}
+function loadPageImage(page) {
+  if (pageImgCache[page]) return Promise.resolve(pageImgCache[page]);
+  return fetch(pageTxtPath(page))
+    .then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.text();
+    })
+    .then(function (b64) {
+      var uri = 'data:image/jpeg;base64,' + b64.trim();
+      pageImgCache[page] = uri;
+      return uri;
+    });
+}
+
 function renderClass() {
-  var period = state.currentPeriod;
-  var pd = state.periodData[period];
-  var html = '<div class="card"><h2>🤖 AI 教練</h2>'
-    + '<p class="muted" style="margin-bottom:10px">產生一段提示文字，複製後貼到你慣用的 AI 工具，依本期數字給你改善建議。</p>'
-    + '<label class="flabel">選擇門市</label><select id="coachStore">'
-    + pd.stores.map(function (s) { return '<option value="' + esc(s.name) + '">' + esc(s.name) + '</option>'; }).join('')
-    + '</select>'
-    + '<div class="mt"><button class="btn" id="coachBtn">產生 AI 教練提示並複製</button></div></div>'
-    + '<div class="card"><h2>🌅 晨會卡</h2>'
-    + '<p class="muted" style="margin-bottom:10px">依本期落後項目產生今日晨會重點提示文字，可複製貼到 AI 工具產出晨會稿，或直接照著開。</p>'
-    + '<label class="flabel">選擇門市</label><select id="morningStore">'
-    + pd.stores.map(function (s) { return '<option value="' + esc(s.name) + '">' + esc(s.name) + '</option>'; }).join('')
-    + '</select>'
-    + '<div class="mt"><button class="btn" id="morningBtn">產生晨會提示並複製</button></div></div>'
-    + '<h2 style="margin:6px 2px 12px; font-size:17px">📚 教材（8 章）</h2>'
-    + '<div class="class-grid">'
-    + LESSONS.map(function (ls, i) {
-        return '<div class="class-card" data-lesson="' + i + '"><h3>' + (i + 1) + '. ' + esc(ls.title) + '</h3>'
-          + '<p>' + esc(ls.intro) + '</p></div>';
+  var theme = todayMorning();
+  var html = '<div class="class-head">'
+    + '<button class="btn ghost small" id="classBackBtn">←回全區總覽</button>'
+    + '<h2>📚 銷售教室</h2>'
+    + '<div class="sub">門市銷售實戰指南 V1.6・79 頁</div>'
+    + '<p class="desc">不知道怎麼改善？先問 AI 教練，或翻到對應章節。所有內容以公司最新公告與商品標示為準。</p>'
+    + '</div>'
+    + '<div class="card"><h2>🤖 AI 銷售教練</h2>'
+    + '<p class="muted">把現場狀況打字或用說的輸入，AI 依教材與門市數據給一句話術、今天能做的動作、教材頁碼。</p>'
+    + '<div class="coach-q">'
+    + COACH_QUESTIONS.map(function (q, i) {
+        return '<button type="button" class="coach-q-btn" data-q="' + i + '">' + esc(q) + '</button>';
       }).join('')
-    + '</div>';
+    + '</div>'
+    + '<button class="btn" id="coachStartBtn">開始提問</button></div>'
+    + '<div class="card"><h2>☀️ 今日 10 分鐘晨會</h2>'
+    + '<div class="morning-theme">' + esc(theme.label) + '</div>'
+    + '<ol class="morning-flow">'
+    + theme.flow.map(function (f) {
+        return '<li><b>' + esc(f.t) + '</b>：' + esc(f.d) + '</li>';
+      }).join('')
+    + '</ol>'
+    + '<div class="flex-row">'
+    + '<button class="btn ghost small" id="morningBookBtn">📖 看教材第 ' + theme.start + '–' + theme.end + ' 頁</button>'
+    + '<button class="btn small" id="morningAiBtn">🤖 請 AI 幫我準備今天晨會</button>'
+    + '</div></div>'
+    + '<h2 style="margin:6px 2px 12px; font-size:17px">章節</h2>'
+    + '<div class="chapter-grid">'
+    + CHAPTERS.map(function (ch, i) {
+        return '<div class="chapter-card" data-chapter="' + i + '">'
+          + '<div class="chapter-thumb" data-thumb-page="' + ch.start + '">載入中…</div>'
+          + '<div class="chapter-meta"><div class="t">' + esc(ch.title) + '</div>'
+          + '<div class="p">第 ' + ch.start + '–' + ch.end + ' 頁</div></div></div>';
+      }).join('')
+    + '</div>'
+    + '<p class="class-foot">POP 範本：在第 42–57 頁與附錄第 76–79 頁（A4 合版）。手機長按圖片可以儲存。</p>';
   $('main').innerHTML = html;
 
-  $('coachBtn').addEventListener('click', function () {
-    copyText(buildCoachPrompt($('coachStore').value), 'AI 教練提示已複製，貼到 AI 工具即可');
-  });
-  $('morningBtn').addEventListener('click', function () {
-    copyText(buildMorningPrompt($('morningStore').value), '晨會提示已複製');
-  });
-  Array.prototype.forEach.call(document.querySelectorAll('.class-card'), function (el) {
-    el.addEventListener('click', function () {
-      var ls = LESSONS[Number(el.getAttribute('data-lesson'))];
-      openModal('<h2>' + esc(ls.title) + '</h2><div class="lesson-body">' + ls.body + '</div>');
+  $('classBackBtn').addEventListener('click', function () { setView('overview'); });
+  $('coachStartBtn').addEventListener('click', function () { openCoach({}); });
+  Array.prototype.forEach.call(document.querySelectorAll('.coach-q-btn'), function (btn) {
+    btn.addEventListener('click', function () {
+      openCoach({ question: COACH_QUESTIONS[Number(btn.getAttribute('data-q'))] });
     });
   });
+  $('morningBookBtn').addEventListener('click', function () {
+    openTextbook(theme.chapter, theme.start);
+  });
+  $('morningAiBtn').addEventListener('click', function () {
+    openCoach({ question: morningAiMessage(theme), autoSend: true });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.chapter-card'), function (el) {
+    el.addEventListener('click', function () {
+      openTextbook(Number(el.getAttribute('data-chapter')));
+    });
+  });
+  lazyLoadThumbs();
+}
+
+/* 章節首頁縮圖懶載入 */
+function lazyLoadThumbs() {
+  var thumbs = Array.prototype.slice.call(document.querySelectorAll('[data-thumb-page]'));
+  function load(el) {
+    var page = Number(el.getAttribute('data-thumb-page'));
+    loadPageImage(page).then(function (uri) {
+      el.innerHTML = '<img alt="第 ' + page + ' 頁" src="' + uri + '">';
+    }).catch(function () {
+      el.textContent = '第 ' + page + ' 頁';
+    });
+  }
+  if (!('IntersectionObserver' in window)) { thumbs.forEach(load); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) { io.unobserve(en.target); load(en.target); }
+    });
+  }, { rootMargin: '200px' });
+  thumbs.forEach(function (el) { io.observe(el); });
+}
+
+/* 教材全螢幕彈窗：本章單頁翻頁 / 看整本連續捲動 */
+function openTextbook(chapterIdx, startPage) {
+  var ch = CHAPTERS[chapterIdx];
+  if (!ch) return;
+  var page = startPage && startPage >= ch.start && startPage <= ch.end ? startPage : ch.start;
+  var wholeBook = false;
+
+  var mask = document.createElement('div');
+  mask.className = 'tb-mask';
+  mask.innerHTML = '<div class="tb-head"><span class="t">' + esc(ch.title) + '</span>'
+    + '<span class="p">第 ' + ch.start + '–' + ch.end + ' 頁</span>'
+    + '<button class="x" aria-label="關閉">✕</button></div>'
+    + '<div class="tb-body"></div>'
+    + '<div class="tb-foot">'
+    + '<button class="tb-prev">上一頁</button>'
+    + '<span class="tb-count"></span>'
+    + '<button class="tb-next">下一頁</button>'
+    + '<button class="tb-toggle">看整本</button>'
+    + '</div>';
+  document.body.appendChild(mask);
+  document.body.style.overflow = 'hidden';
+
+  var body = mask.querySelector('.tb-body');
+  var count = mask.querySelector('.tb-count');
+  var prevBtn = mask.querySelector('.tb-prev');
+  var nextBtn = mask.querySelector('.tb-next');
+  var toggleBtn = mask.querySelector('.tb-toggle');
+  var bookObserver = null;
+
+  function close() {
+    if (bookObserver) bookObserver.disconnect();
+    document.body.removeChild(mask);
+    document.body.style.overflow = '';
+  }
+  mask.querySelector('.x').addEventListener('click', close);
+
+  function renderSingle() {
+    wholeBook = false;
+    if (bookObserver) { bookObserver.disconnect(); bookObserver = null; }
+    toggleBtn.textContent = '看整本';
+    prevBtn.style.display = '';
+    nextBtn.style.display = '';
+    prevBtn.disabled = page <= ch.start;
+    nextBtn.disabled = page >= ch.end;
+    count.textContent = '第 ' + page + ' / 79 頁';
+    body.innerHTML = '<p style="color:#f7f0dd">載入第 ' + page + ' 頁…</p>';
+    body.scrollTop = 0;
+    var thisPage = page;
+    loadPageImage(thisPage).then(function (uri) {
+      if (wholeBook || page !== thisPage) return;
+      body.innerHTML = '<img alt="教材第 ' + thisPage + ' 頁" src="' + uri + '">';
+    }).catch(function () {
+      if (wholeBook || page !== thisPage) return;
+      body.innerHTML = '<p style="color:#f7f0dd">第 ' + thisPage + ' 頁載入失敗，請確認網路後再試。</p>';
+    });
+  }
+
+  function renderWholeBook() {
+    wholeBook = true;
+    toggleBtn.textContent = '只看本章';
+    prevBtn.style.display = 'none';
+    nextBtn.style.display = 'none';
+    count.textContent = '第 1–79 頁';
+    var imgs = '';
+    for (var p = 1; p <= 79; p++) {
+      imgs += '<img alt="教材第 ' + p + ' 頁" data-book-page="' + p + '">';
+    }
+    body.innerHTML = '<div class="tb-book">' + imgs + '</div>';
+    body.scrollTop = 0;
+    var els = Array.prototype.slice.call(body.querySelectorAll('[data-book-page]'));
+    function load(el) {
+      var p = Number(el.getAttribute('data-book-page'));
+      loadPageImage(p).then(function (uri) { el.src = uri; }).catch(function () { /* 留空 */ });
+    }
+    if (!('IntersectionObserver' in window)) { els.forEach(load); return; }
+    bookObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { bookObserver.unobserve(en.target); load(en.target); }
+      });
+    }, { root: body, rootMargin: '600px' });
+    els.forEach(function (el) { bookObserver.observe(el); });
+  }
+
+  prevBtn.addEventListener('click', function () {
+    if (page > ch.start) { page--; renderSingle(); }
+  });
+  nextBtn.addEventListener('click', function () {
+    if (page < ch.end) { page++; renderSingle(); }
+  });
+  toggleBtn.addEventListener('click', function () {
+    if (wholeBook) { renderSingle(); } else { renderWholeBook(); }
+  });
+
+  renderSingle();
+}
+
+/* ---------- AI 銷售教練對話 ---------- */
+function storeNamesForCoach() {
+  var pd = state.periodData[state.currentPeriod];
+  var stores = pd && pd.stores.length ? pd.stores : DEMO.stores;
+  return stores.map(function (s) { return s.name; });
+}
+function storeContext(storeName) {
+  var pd = state.periodData[state.currentPeriod];
+  if (!pd || !storeName) return '';
+  var store = pd.stores.filter(function (s) { return s.name === storeName; })[0];
+  if (!store) return '';
+  var lagging = KPI_NAMES.filter(function (kpi) { return kpiInfo(store, kpi).lagging; });
+  return '門市：東森寵物' + store.name + '（' + store.type + '）。'
+    + '期別：' + state.currentPeriod + '（數據 ' + pd.dataAsOf + '，第 ' + pd.dayOfMonth + '/' + pd.daysInMonth + ' 天）。'
+    + '業績進度 ' + fmtPct(store.revProgress) + '（累計營收 ' + fmtInt(store.revCumulative) + ' 元，客單價 '
+    + fmtInt(ticketOf(store)) + ' 元）。'
+    + '九項 KPI：' + storeKpiSummary(store) + '。'
+    + '落後項目：' + (lagging.length ? lagging.join('、') : '無') + '。'
+    + '燈號規則：進度 <80% 紅、80–90% 黃、≥90% 綠；加購率目標 20%、毛利率門檻 34.5%、自營佔比門檻 23%、客單價門檻 820 元。';
+}
+
+function openCoach(opts) {
+  opts = opts || {};
+  var history = [];   // [{role:'user'|'assistant', content:'...'}]
+  var sending = false;
+
+  var mask = document.createElement('div');
+  mask.className = 'chat-mask';
+  mask.innerHTML = '<div class="chat-panel">'
+    + '<div class="chat-head"><h2>🤖 AI 銷售教練</h2>'
+    + '<button class="x" aria-label="關閉">✕</button></div>'
+    + '<p class="muted">依「門市銷售實戰指南 V1.6」教材與門市數據回答，給你一句話術、今天能做的動作、教材頁碼。</p>'
+    + '<label class="flabel">你的門市（選填，AI 會帶入該店數據）</label>'
+    + '<select class="chat-store"><option value="">不指定門市</option>'
+    + storeNamesForCoach().map(function (n) {
+        return '<option value="' + esc(n) + '"' + (opts.store === n ? ' selected' : '') + '>' + esc(n) + '</option>';
+      }).join('')
+    + '</select>'
+    + '<div class="chat-msgs"></div>'
+    + '<div class="chat-input-row">'
+    + '<textarea class="chat-input" rows="2" placeholder="例：客人說金卡太貴，我要怎麼回？"></textarea>'
+    + '<button class="btn ghost chat-mic" type="button">🎤 用說的</button>'
+    + '<button class="btn chat-send" type="button" disabled>送出</button>'
+    + '</div></div>';
+  document.body.appendChild(mask);
+  document.body.style.overflow = 'hidden';
+
+  var msgsEl = mask.querySelector('.chat-msgs');
+  var inputEl = mask.querySelector('.chat-input');
+  var sendBtn = mask.querySelector('.chat-send');
+  var micBtn = mask.querySelector('.chat-mic');
+  var storeSel = mask.querySelector('.chat-store');
+
+  function close() {
+    document.body.removeChild(mask);
+    document.body.style.overflow = '';
+  }
+  mask.querySelector('.x').addEventListener('click', close);
+  mask.addEventListener('click', function (e) { if (e.target === mask) close(); });
+
+  function addMsg(role, text) {
+    var div = document.createElement('div');
+    div.className = 'chat-msg ' + (role === 'user' ? 'user' : 'ai');
+    div.textContent = text;
+    msgsEl.appendChild(div);
+    msgsEl.scrollTop = msgsEl.scrollHeight;
+    return div;
+  }
+  function syncSend() {
+    sendBtn.disabled = sending || !inputEl.value.trim();
+  }
+  inputEl.addEventListener('input', syncSend);
+  inputEl.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); }
+  });
+  sendBtn.addEventListener('click', send);
+
+  /* 語音輸入（Web Speech API，zh-TW）；不支援就隱藏按鈕 */
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
+    micBtn.style.display = 'none';
+  } else {
+    micBtn.addEventListener('click', function () {
+      var rec = new SR();
+      rec.lang = 'zh-TW';
+      rec.interimResults = false;
+      micBtn.disabled = true;
+      micBtn.textContent = '🎤 聆聽中…';
+      rec.onresult = function (ev) {
+        var text = ev.results[0][0].transcript;
+        inputEl.value = (inputEl.value ? inputEl.value + ' ' : '') + text;
+        syncSend();
+      };
+      rec.onerror = function () { toast('語音辨識失敗，請改用打字'); };
+      rec.onend = function () {
+        micBtn.disabled = false;
+        micBtn.textContent = '🎤 用說的';
+      };
+      try { rec.start(); } catch (e) { micBtn.disabled = false; micBtn.textContent = '🎤 用說的'; }
+    });
+  }
+
+  function send() {
+    var text = inputEl.value.trim();
+    if (!text || sending) return;
+    inputEl.value = '';
+    history.push({ role: 'user', content: text });
+    addMsg('user', text);
+    if (!API_URL) {
+      var demoReply = 'AI 教練尚未啟用：等區經理部署後台並設定 AI 金鑰後即可在 App 內對話。';
+      history.push({ role: 'assistant', content: demoReply });
+      addMsg('assistant', demoReply);
+      syncSend();
+      return;
+    }
+    sending = true;
+    syncSend();
+    var waitEl = addMsg('assistant', '思考中…');
+    var storeName = storeSel.value;
+    fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: 'chat',
+        passcode: state.passcode,
+        store: storeName,
+        context: storeContext(storeName),
+        messages: history
+      })
+    }).then(function (res) { return res.json(); })
+      .then(function (json) {
+        if (!json.ok) throw new Error(json.error || '後台錯誤');
+        history.push({ role: 'assistant', content: json.reply });
+        waitEl.textContent = json.reply;
+      })
+      .catch(function (e) {
+        waitEl.textContent = '⚠️ ' + e.message;
+      })
+      .then(function () {
+        sending = false;
+        syncSend();
+        msgsEl.scrollTop = msgsEl.scrollHeight;
+      });
+  }
+
+  if (opts.question) {
+    inputEl.value = opts.question;
+    syncSend();
+    if (opts.autoSend) { send(); }
+  }
+  if (!opts.autoSend) inputEl.focus();
 }
 
 function storeKpiSummary(store) {
@@ -1471,22 +1822,6 @@ function storeKpiSummary(store) {
     var info = kpiInfo(store, kpi);
     return kpi + ' ' + info.display + (info.lagging ? '（落後）' : '');
   }).join('、');
-}
-function buildCoachPrompt(storeName) {
-  var pd = state.periodData[state.currentPeriod];
-  var store = pd.stores.filter(function (s) { return s.name === storeName; })[0];
-  return '你是寵物零售門市的營運教練。我的門市是東森寵物' + storeName + '（' + store.type + '），'
-    + state.currentPeriod + '數據（' + pd.dataAsOf + '，第 ' + pd.dayOfMonth + '/' + pd.daysInMonth + ' 天）：'
-    + storeKpiSummary(store) + '。燈號規則：進度 <80% 紅、80–90% 黃、≥90% 綠；加購率目標 20%、毛利率門檻 34.5%、自營佔比門檻 23%、客單價門檻 820 元。'
-    + '請針對落後項目，逐項給我：可能原因、未來五天具體改善做法（做什麼、怎麼做、做到多少）、負責人建議與檢核方式。用繁體中文、條列式，不要口號。';
-}
-function buildMorningPrompt(storeName) {
-  var pd = state.periodData[state.currentPeriod];
-  var store = pd.stores.filter(function (s) { return s.name === storeName; })[0];
-  var lagging = KPI_NAMES.filter(function (kpi) { return kpiInfo(store, kpi).lagging; });
-  return '請幫我寫一份十分鐘晨會稿，門市是東森寵物' + storeName + '，' + state.currentPeriod + '目前數字：'
-    + storeKpiSummary(store) + '。本期落後項目：' + (lagging.length ? lagging.join('、') : '無')
-    + '。晨會結構：昨日數字回顧、今日主攻目標（一項就好）、一句話術演練、排班與活動確認。用繁體中文，口語、直接，店長照著唸就可以。';
 }
 
 /* ---------- 彈窗 ---------- */
