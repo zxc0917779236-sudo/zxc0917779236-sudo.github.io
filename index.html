@@ -197,6 +197,30 @@
   .morning-theme{font-weight:800; font-size:16.5px; margin-bottom:10px; color:#b45a1b; padding-right:70px;}
   .morning-flow{margin:0 0 14px 22px; font-size:14.5px;}
   .morning-flow li{margin-bottom:7px;}
+  .morning-chips{display:flex; gap:8px; overflow-x:auto; padding:2px 2px 10px; margin:0 -2px;
+    -webkit-overflow-scrolling:touch; scrollbar-width:none;}
+  .morning-chips::-webkit-scrollbar{display:none;}
+  .morning-chip{flex:0 0 auto; background:#ffffff; border:1.5px solid #e5e7eb; color:var(--ink);
+    border-radius:999px; padding:8px 14px; font-size:14px; font-weight:700; cursor:pointer;
+    font-family:inherit; position:relative;}
+  .morning-chip.on{background:var(--accent,#e07840); border-color:var(--accent,#e07840); color:#fff;}
+  .morning-chip .dot{display:inline-block; width:8px; height:8px; border-radius:50%;
+    background:#dc2626; margin-left:6px; vertical-align:2px;}
+  .morning-chip.on .dot{background:#fff;}
+  .morning-chip .today-tag{font-size:11px; font-weight:800; margin-left:6px; color:#b45a1b;}
+  .morning-chip.on .today-tag{color:#ffe9d6;}
+  .morning-store-row{display:flex; align-items:center; gap:9px; flex-wrap:wrap; margin-bottom:10px;}
+  .morning-store-row select{padding:8px 10px; border:1.5px solid #e5e7eb; border-radius:10px;
+    font-size:14.5px; font-family:inherit; background:#fff; color:var(--ink);}
+  .morning-focus{background:#f9fafb; border:1px solid #e5e7eb; border-radius:14px;
+    padding:12px 14px; margin-bottom:14px; font-size:14.5px;}
+  .morning-focus .mf-title{font-weight:800; margin-bottom:8px;}
+  .mf-row{display:flex; flex-wrap:wrap; gap:6px 14px; margin-bottom:6px;}
+  .mf-metric b{font-size:15.5px;}
+  .mf-metric .bad{color:#dc2626;} .mf-metric .good{color:#15803d;}
+  .mf-actions{margin:8px 0 0 20px;} .mf-actions li{margin-bottom:5px;}
+  .mf-fire{display:inline-block; background:#fef2f2; color:#b91c1c; border:1px solid #fecaca;
+    border-radius:999px; padding:2px 10px; font-size:12.5px; font-weight:800; margin-left:8px;}
   .chapter-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
   @media(min-width:720px){ .chapter-grid{grid-template-columns:repeat(3,1fr);} }
   .chapter-card{background:var(--card); border-radius:20px; overflow:hidden; cursor:pointer;
@@ -1850,13 +1874,20 @@ function genericMorningFlow(pagesLabel) {
   ];
 }
 var MORNING_THEMES = [
-  { label: '週日・門市視覺銷售・AI POP', start: 49, end: 57, chapter: 6, flow: genericMorningFlow('第 49–57 頁') },
-  { label: '週一・銷售基礎・迎問推搭留', start: 8, end: 13, chapter: 1, flow: genericMorningFlow('第 8–13 頁') },
-  { label: '週二・關聯銷售・加購', start: 14, end: 19, chapter: 2, flow: genericMorningFlow('第 14–19 頁') },
-  { label: '週三・自營商品與保健品', start: 20, end: 33, chapter: 3, flow: genericMorningFlow('第 20–33 頁') },
-  { label: '週四・會員經營・金銀卡', start: 34, end: 42, chapter: 4, flow: genericMorningFlow('第 34–42 頁') },
-  { label: '週五・成交與回購・美容×零售', start: 43, end: 48, chapter: 5, flow: genericMorningFlow('第 43–48 頁') },
-  { label: '週六・情境演練・B 比較自營', start: 89, end: 90, chapter: 9, flow: [
+  { short: '視覺POP', label: '門市視覺銷售・AI POP', start: 49, end: 57, chapter: 6,
+    metrics: ['業績', '客單價'], flow: genericMorningFlow('第 49–57 頁') },
+  { short: '銷售基礎', label: '銷售基礎・迎問推搭留', start: 8, end: 13, chapter: 1,
+    metrics: ['有效來客', '客單價'], flow: genericMorningFlow('第 8–13 頁') },
+  { short: '關聯加購', label: '關聯銷售・加購', start: 14, end: 19, chapter: 2,
+    metrics: ['加購率', '客單價'], flow: genericMorningFlow('第 14–19 頁') },
+  { short: '自營保健', label: '自營商品與保健品', start: 20, end: 33, chapter: 3,
+    metrics: ['自營保健品', '自營佔比'], flow: genericMorningFlow('第 20–33 頁') },
+  { short: '金銀卡', label: '會員經營・金銀卡', start: 34, end: 42, chapter: 4,
+    metrics: ['金銀卡', '有效來客'], flow: genericMorningFlow('第 34–42 頁') },
+  { short: '成交回購', label: '成交與回購・美容×零售', start: 43, end: 48, chapter: 5,
+    metrics: ['美容實作', '有效來客'], flow: genericMorningFlow('第 43–48 頁') },
+  { short: '情境演練', label: '情境演練・B 比較自營', start: 89, end: 90, chapter: 9,
+    metrics: ['自營保健品', '加購率'], flow: [
     { t: '3 分鐘知識', d: '每組 2 分鐘，店長只觀察行為是否做到' },
     { t: '3 分鐘演練', d: '拿一款自營與同類商品說明可驗證差異，觀察正確、客觀、尊重預算' },
     { t: '2 分鐘修正', d: '先肯定一個做得好的地方，再給一句具體改善句立刻重說' },
@@ -1914,10 +1945,201 @@ var READINGS = [
       chapter: '晨會分享素材' }
   ] }
 ];
-function morningAiMessage(theme) {
-  return '請你扮演晨會帶領者，依今日主題「' + theme.label + '」與教材第 ' + theme.start + '–' + theme.end
+function morningAiMessage(theme, storeName, focusText) {
+  var msg = '請你扮演晨會帶領者，依主題「' + theme.label + '」與教材第 ' + theme.start + '–' + theme.end
     + ' 頁，產出 10 分鐘晨會流程，包含開場一句話、知識重點、演練任務與觀察重點、修正話術、目標設定，'
     + '用店長可直接照唸的口吻。';
+  if (storeName) msg += '門市：' + storeName + '。';
+  if (focusText) msg += '當期數據重點（請把作法對準這些數字）：' + focusText;
+  return msg;
+}
+
+/* ---------- 晨會卡：7 大主題自選 + 當期數據重點 ---------- */
+var morningSel = { themeIdx: null, storeName: '' }; /* storeName 空 = 全區 */
+var MORNING_KPI_TARGET = { '加購率': THRESHOLDS.addOn, '毛利率': THRESHOLDS.margin,
+  '自營佔比': THRESHOLDS.ownShare, '客單價': THRESHOLDS.ticket };
+var MORNING_KPI_UNIT = { '加購率': '%', '毛利率': '%', '自營佔比': '%', '客單價': ' 元' };
+function morningPeriod() { return state.periodData[state.currentPeriod] || null; }
+function morningStore() {
+  var pd = morningPeriod();
+  if (!pd || !pd.stores || !pd.stores.length) return null;
+  if (morningSel.storeName) {
+    for (var i = 0; i < pd.stores.length; i++) {
+      if (pd.stores[i].name === morningSel.storeName) return pd.stores[i];
+    }
+  }
+  return regionAggregateStore(pd.stores);
+}
+/* 全區彙總：營收/來客加總（客單價正確），比率與任務進度取有數據門市平均 */
+function regionAggregateStore(stores) {
+  function avg(vals) {
+    var v = vals.filter(function (x) { return x != null && !isNaN(x); });
+    return v.length ? v.reduce(function (a, b) { return a + b; }, 0) / v.length : null;
+  }
+  var agg = { name: '全區（' + stores.length + ' 店平均）', type: '',
+    revProgress: avg(stores.map(function (s) { return s.revProgress; })),
+    revCumulative: stores.reduce(function (a, s) { return a + (s.revCumulative || 0); }, 0),
+    visitors: stores.reduce(function (a, s) { return a + (s.visitors || 0); }, 0),
+    margin: avg(stores.map(function (s) { return s.margin; })),
+    marginAvg: avg(stores.map(function (s) { return s.marginAvg; })),
+    ownShare: avg(stores.map(function (s) { return s.ownShare; })),
+    ownShareMom: null, tasks: {} };
+  TASK_NAMES.forEach(function (tn) {
+    if (tn === '加購率') {
+      agg.tasks[tn] = { progress: avg(stores.map(function (s) { return s.tasks[tn] && s.tasks[tn].progress; })),
+        actual: avg(stores.map(function (s) { return s.tasks[tn] && s.tasks[tn].actual; })),
+        target: THRESHOLDS.addOn };
+    } else {
+      agg.tasks[tn] = { progress: avg(stores.map(function (s) { return s.tasks[tn] && s.tasks[tn].progress; })),
+        monthTarget: avg(stores.map(function (s) { return s.tasks[tn] && s.tasks[tn].monthTarget; })) };
+    }
+  });
+  return agg;
+}
+/* 指標落後分數：0=達標，越大越落後（相對差距） */
+function morningMetricGap(store, kpi) {
+  var info = kpiInfo(store, kpi);
+  if (info.value == null) return null;
+  var target = MORNING_KPI_TARGET[kpi];
+  if (target != null) return { info: info, target: target,
+    gap: info.value - target, score: Math.max(0, (target - info.value) / target) };
+  /* 任務進度類：90% 為落後門檻（與 kpiInfo lagging 一致） */
+  return { info: info, target: 90, gap: info.value - 90,
+    score: Math.max(0, (90 - info.value) / 90), isProgress: true };
+}
+function morningThemeScore(store, theme) {
+  var best = 0, has = false;
+  theme.metrics.forEach(function (kpi) {
+    var g = morningMetricGap(store, kpi);
+    if (g) { has = true; if (g.score > best) best = g.score; }
+  });
+  return has ? best : null;
+}
+function morningActionLine(store, kpi, g) {
+  var who = morningSel.storeName ? '本店' : '全區';
+  var v = g.info.value, t = g.target;
+  function n1(x) { return (Math.round(x * 10) / 10).toString(); }
+  if (g.score <= 0) {
+    return kpi + '已達標（' + g.info.display + '），今天維持節奏，把做法分享給還沒達標的夥伴。';
+  }
+  switch (kpi) {
+    case '加購率':
+      return who + '加購率 ' + n1(v) + '%，距目標 ' + n1(t) + '% 差 ' + n1(t - v)
+        + ' 個百分點，今天每筆結帳多問一句搭配（買飼料問潔牙、買貓砂問落砂墊），加購品放收銀台旁。';
+    case '客單價':
+      return who + '客單價 ' + fmtInt(v) + ' 元，距門檻 ' + fmtInt(t) + ' 元差 ' + fmtInt(t - v)
+        + ' 元，今天主推組合包與滿額贈，結帳時算給客人看差多少就達標。';
+    case '自營佔比':
+      return who + '自營佔比 ' + n1(v) + '%，距門檻 ' + n1(t) + '% 差 ' + n1(t - v)
+        + ' 個百分點，今天同類商品先推自營（森悅/紐沛），用功效對應話術不要先講價格。';
+    case '毛利率':
+      return who + '毛利率 ' + n1(v) + '%，距門檻 ' + n1(t) + '% 差 ' + n1(t - v)
+        + ' 個百分點，今天少做全面折扣，改推自營與高毛利組合。';
+    case '業績':
+      return who + '業績進度 ' + n1(v) + '%，落後 90% 門檻，今天晨會公布昨日業績與今日目標，會員日/假日主推大宗飼料整包＋罐頭組合。';
+    case '自營保健品':
+      return who + '自營保健進度 ' + n1(v) + '%，落後 90% 門檻，今天每位夥伴至少開口推薦 3 次保健品（333），依客人訊號對應產品。';
+    case '金銀卡':
+      return who + '金銀卡進度 ' + n1(v) + '%，落後 90% 門檻，今天每人 3 次會員介紹，用回本試算（金卡月消費 1,250 元回本）讓客人自己算。';
+    case '美容實作':
+      return who + '美容實作進度 ' + n1(v) + '%，落後 90% 門檻，今天結帳主動邀約美容/住宿新客，推官方 LINE 預約與包月。';
+    case '有效來客':
+      return who + '有效來客進度 ' + n1(v) + '%，落後 90% 門檻，今天盯消費 800 元門檻，差一點的客人用加購湊滿，合併加購率一起檢討。';
+  }
+  return kpi + '目前 ' + g.info.display + '，今天晨會定一個具體動作，下班前回報。';
+}
+/* 回傳 {html, text}：text 給 AI 帶入 */
+function morningFocus(store, theme) {
+  if (!store) return { html: '<p class="muted">尚無當期數據，更新數據後這裡會自動帶入本期重點。</p>', text: '' };
+  var rows = theme.metrics.map(function (kpi) {
+    return { kpi: kpi, g: morningMetricGap(store, kpi) };
+  }).filter(function (r) { return r.g; });
+  if (!rows.length) return { html: '<p class="muted">尚無當期數據（此主題指標本期無數據）。</p>', text: '' };
+  var pd = morningPeriod();
+  var metricHtml = rows.map(function (r) {
+    var bad = r.g.score > 0;
+    var targetLabel = r.g.isProgress ? '門檻 90%' : '目標 ' + r.g.target + (MORNING_KPI_UNIT[r.kpi] || '%');
+    return '<span class="mf-metric">' + esc(r.kpi) + ' <b class="' + (bad ? 'bad' : 'good') + '">'
+      + esc(r.g.info.display) + '</b> <span class="muted">（' + targetLabel + (bad ? '，落後' : '，達標') + '）</span></span>';
+  }).join('');
+  var sorted = rows.slice().sort(function (a, b) { return b.g.score - a.g.score; });
+  var actions = sorted.slice(0, 3).map(function (r) { return morningActionLine(store, r.kpi, r.g); });
+  var text = (morningSel.storeName || '全區') + '本期（' + state.currentPeriod + '）：'
+    + rows.map(function (r) { return r.kpi + ' ' + r.g.info.display; }).join('、')
+    + '。作法：' + actions.join(' ');
+  var html = '<div class="mf-title">📊 本期數據重點'
+    + '<span class="muted" style="font-weight:600">（' + esc(state.currentPeriod)
+    + (pd && pd.dataAsOf ? '・數據日期 ' + esc(pd.dataAsOf) : '') + '）</span></div>'
+    + '<div class="mf-row">' + metricHtml + '</div>'
+    + '<ol class="mf-actions">' + actions.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ol>';
+  return { html: html, text: text };
+}
+function morningCardHtml() {
+  var todayIdx = new Date().getDay();
+  if (morningSel.themeIdx == null) morningSel.themeIdx = todayIdx;
+  var theme = MORNING_THEMES[morningSel.themeIdx];
+  var pd = morningPeriod();
+  var store = morningStore();
+  var scores = MORNING_THEMES.map(function (th) { return store ? morningThemeScore(store, th) : null; });
+  var maxScore = 0, maxIdx = -1;
+  scores.forEach(function (sc, i) { if (sc != null && sc > maxScore) { maxScore = sc; maxIdx = i; } });
+  var chips = MORNING_THEMES.map(function (th, i) {
+    var lag = scores[i] != null && scores[i] > 0;
+    return '<button type="button" class="morning-chip' + (i === morningSel.themeIdx ? ' on' : '')
+      + '" data-morning-theme="' + i + '">' + esc(th.short)
+      + (i === todayIdx ? '<span class="today-tag">今日建議</span>' : '')
+      + (lag ? '<span class="dot" title="此主題指標落後"></span>' : '') + '</button>';
+  }).join('');
+  var storeOpts = '<option value="">全區</option>' + (pd && pd.stores ? pd.stores.map(function (s) {
+    return '<option value="' + esc(s.name) + '"'
+      + (s.name === morningSel.storeName ? ' selected' : '') + '>' + esc(s.name) + '</option>';
+  }).join('') : '');
+  var focus = morningFocus(store, theme);
+  return '<span class="zoa-avatar zoa-56 zoa-corner" role="img" aria-label="Zoa"></span>'
+    + '<h2>☀️ 10 分鐘晨會・7 大主題自己選</h2>'
+    + '<p class="muted" style="margin-bottom:8px">🌞 選今天要練的主題，作法會跟著當期數據自動更新。紅點＝該主題指標本期落後。</p>'
+    + '<div class="morning-chips">' + chips + '</div>'
+    + '<div class="morning-store-row"><label for="morningStoreSel" style="font-weight:700">門市</label>'
+    + '<select id="morningStoreSel">' + storeOpts + '</select>'
+    + (maxIdx === morningSel.themeIdx && maxScore > 0
+        ? '<span class="mf-fire">🔥 ' + (morningSel.storeName ? '本店' : '全區') + '最需要練的主題</span>' : '')
+    + '</div>'
+    + '<div class="morning-theme">' + esc(theme.label)
+    + (morningSel.themeIdx === todayIdx ? '（今日建議）' : '') + '</div>'
+    + '<div class="morning-focus">' + focus.html + '</div>'
+    + '<ol class="morning-flow">'
+    + theme.flow.map(function (f) { return '<li><b>' + esc(f.t) + '</b>：' + esc(f.d) + '</li>'; }).join('')
+    + '</ol>'
+    + '<div class="flex-row">'
+    + '<button class="btn ghost small" id="morningBookBtn">📖 看教材第 ' + theme.start + '–' + theme.end + ' 頁</button>'
+    + '<button class="btn small" id="morningAiBtn">🤖 請 AI 幫我準備晨會</button>'
+    + '</div>';
+}
+function bindMorningCard() {
+  var card = $('morningCard');
+  if (!card) return;
+  Array.prototype.forEach.call(card.querySelectorAll('[data-morning-theme]'), function (btn) {
+    btn.addEventListener('click', function () {
+      morningSel.themeIdx = Number(btn.getAttribute('data-morning-theme'));
+      card.innerHTML = morningCardHtml();
+      bindMorningCard();
+    });
+  });
+  var sel = $('morningStoreSel');
+  if (sel) sel.addEventListener('change', function () {
+    morningSel.storeName = sel.value;
+    card.innerHTML = morningCardHtml();
+    bindMorningCard();
+  });
+  var theme = MORNING_THEMES[morningSel.themeIdx == null ? new Date().getDay() : morningSel.themeIdx];
+  $('morningBookBtn').addEventListener('click', function () {
+    openTextbook(theme.chapter, theme.start);
+  });
+  $('morningAiBtn').addEventListener('click', function () {
+    var focus = morningFocus(morningStore(), theme);
+    openCoach({ store: morningSel.storeName || undefined,
+      question: morningAiMessage(theme, morningSel.storeName || '全區', focus.text), autoSend: true });
+  });
 }
 
 /* 教材圖片：Cache API 快取 textbook.zip，JSZip 解壓後逐頁 blob URL 快取。
@@ -2000,7 +2222,6 @@ function loadPageImage(page) {
 }
 
 function renderClass() {
-  var theme = todayMorning();
   var html = '<div class="class-head">'
     + '<button class="btn ghost small" id="classBackBtn">←回全區總覽</button>'
     + '<h2>📚 銷售教室 🐶🐱</h2>'
@@ -2017,19 +2238,7 @@ function renderClass() {
       }).join('')
     + '</div>'
     + '<button class="btn" id="coachStartBtn">💬 開始提問</button></div>'
-    + '<div class="card morning-card"><span class="zoa-avatar zoa-56 zoa-corner" role="img" aria-label="Zoa"></span>'
-    + '<h2>☀️ 今日 10 分鐘晨會</h2>'
-    + '<p class="muted" style="margin-bottom:8px">🌞 一天從晨會開始，先對齊今天要做的事。</p>'
-    + '<div class="morning-theme">' + esc(theme.label) + '</div>'
-    + '<ol class="morning-flow">'
-    + theme.flow.map(function (f) {
-        return '<li><b>' + esc(f.t) + '</b>：' + esc(f.d) + '</li>';
-      }).join('')
-    + '</ol>'
-    + '<div class="flex-row">'
-    + '<button class="btn ghost small" id="morningBookBtn">📖 看教材第 ' + theme.start + '–' + theme.end + ' 頁</button>'
-    + '<button class="btn small" id="morningAiBtn">🤖 請 AI 幫我準備今天晨會</button>'
-    + '</div></div>'
+    + '<div class="card morning-card" id="morningCard">' + morningCardHtml() + '</div>'
     + '<div class="card"><h2>🎬 好團隊，需要五種動物（50 秒）</h2>'
     + '<p class="muted" style="margin-bottom:10px">🐾 晨會播放，帶人先分動物：狗靠歸屬、虎靠舞台、鷹靠授權、兔靠被需要、狼靠獎金。教材第 88 頁。</p>'
     + '<div style="position:relative; border-radius:16px; overflow:hidden; background:#111827">'
@@ -2086,12 +2295,7 @@ function renderClass() {
       openCoach({ question: COACH_QUESTIONS[qIdx], presetIndex: qIdx });
     });
   });
-  $('morningBookBtn').addEventListener('click', function () {
-    openTextbook(theme.chapter, theme.start);
-  });
-  $('morningAiBtn').addEventListener('click', function () {
-    openCoach({ question: morningAiMessage(theme), autoSend: true });
-  });
+  bindMorningCard();
   var searchInput = $('textbookSearch');
   var searchResults = $('textbookSearchResults');
   searchInput.addEventListener('input', function () {
