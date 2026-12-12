@@ -891,6 +891,87 @@ function benchmarkHtml(period, stores) {
   }).join('');
 }
 
+/* ---------- 期別對比 ---------- */
+/* 全區營收進度（與總覽大字卡同一算法）：全區累計 ÷ 全區到期應達成 */
+function regionProgressOf(pd) {
+  if (!pd) return null;
+  if (pd.regionProgressOverride != null) return pd.regionProgressOverride;
+  var totalRev = 0, totalDue = 0;
+  pd.stores.forEach(function (s) {
+    if (s.revCumulative != null && s.revProgress) {
+      totalRev += s.revCumulative;
+      totalDue += s.revCumulative / (s.revProgress / 100);
+    }
+  });
+  return totalDue ? (totalRev / totalDue * 100) : null;
+}
+/* 五大任務全區進度：無既有全區算法，用有數據門市的進度%平均（null 不計、不當 0） */
+function regionTaskAvg(pd, taskName) {
+  if (!pd) return null;
+  var vals = pd.stores.map(function (s) { return s.tasks[taskName].progress; })
+    .filter(function (v) { return v != null; });
+  if (!vals.length) return null;
+  return vals.reduce(function (a, b) { return a + b; }, 0) / vals.length;
+}
+/* 增減顯示：百分點，🟢▲ 進步、🔴▼ 退步、➖ 持平（±0.5 內）；缺值顯示 — */
+function deltaHtml(prev, cur) {
+  if (prev == null || cur == null) return '<span class="muted">—</span>';
+  var d = cur - prev;
+  if (Math.abs(d) <= 0.5) return '<span class="muted">➖ ' + (d > 0 ? '+' : '') + d.toFixed(1) + 'pp</span>';
+  return d > 0
+    ? '<span class="pos">🟢▲ +' + d.toFixed(1) + 'pp</span>'
+    : '<span class="neg">🔴▼ ' + d.toFixed(1) + 'pp</span>';
+}
+function periodCompareHtml(period) {
+  var prevPeriod = prevPeriodOf(period);
+  var html = '<div class="card"><h2>📊 期別對比（上期 → 本期）</h2>';
+  if (!prevPeriod) {
+    return html + '<p class="muted">尚無上期可對比，累積兩期數據後自動顯示增減 🐾</p></div>';
+  }
+  var curPd = state.periodData[period];
+  var prevPd = state.periodData[prevPeriod];
+  html += '<p class="muted" style="margin-bottom:8px">' + esc(prevPeriod) + ' → ' + esc(period)
+    + '｜增減為百分點（pp），±0.5pp 內視為持平</p>';
+
+  /* 全區列：營收進度＋五大任務 */
+  var regionRows = [{ name: '📈 全區營收進度', prev: regionProgressOf(prevPd), cur: regionProgressOf(curPd) }]
+    .concat(TASK_NAMES.map(function (t) {
+      return { name: t, prev: regionTaskAvg(prevPd, t), cur: regionTaskAvg(curPd, t) };
+    }));
+  html += '<div class="table-scroll"><table><tr><th>全區指標</th><th>上期</th><th>本期</th><th>增減</th></tr>'
+    + regionRows.map(function (r) {
+      return '<tr><td>' + esc(r.name) + '</td><td>' + fmtPct(r.prev) + '</td><td><b>'
+        + fmtPct(r.cur) + '</b></td><td>' + deltaHtml(r.prev, r.cur) + '</td></tr>';
+    }).join('')
+    + '</table></div>'
+    + '<p class="muted mt">全區營收進度＝全區累計÷到期應達成（與上方大字卡同算法）；五大任務為有數據門市進度%平均。</p>';
+
+  /* 13 店逐店：依進度增減由大到小 */
+  var storeRows = curPd.stores.map(function (s) {
+    var prev = storeInPeriod(prevPeriod, s.name);
+    var prevVal = prev ? prev.revProgress : null;
+    return {
+      name: s.name, prev: prevVal, cur: s.revProgress,
+      delta: (prevVal != null && s.revProgress != null) ? s.revProgress - prevVal : null
+    };
+  }).sort(function (a, b) {
+    if (a.delta == null && b.delta == null) return 0;
+    if (a.delta == null) return 1;
+    if (b.delta == null) return -1;
+    return b.delta - a.delta;
+  });
+  html += '<h3>🏪 13 店進度增減（進步最多在上）</h3>'
+    + '<div class="table-scroll"><table><tr><th>門市</th><th>上期進度</th><th>本期進度</th><th>增減</th></tr>'
+    + storeRows.map(function (r) {
+      var down = r.delta != null && r.delta < -0.5;
+      return '<tr><td' + (down ? ' class="neg"' : '') + '>' + esc(r.name) + '</td><td>'
+        + fmtPct(r.prev) + '</td><td><b>' + fmtPct(r.cur) + '</b></td><td>'
+        + deltaHtml(r.prev, r.cur) + '</td></tr>';
+    }).join('')
+    + '</table></div></div>';
+  return html;
+}
+
 /* ---------- 全區總覽 ---------- */
 function renderOverview() {
 var period = state.currentPeriod;
@@ -966,6 +1047,9 @@ html += '<div class="card"><h2>📈 全區營收進度達成率</h2>'
 return statBox(taskBadCount[t] + ' 店', t);
 }).join('')
 + '</div></div>';
+
+/* 期別對比表（上期 → 本期） */
+html += periodCompareHtml(period);
 
 /* 月底預估表 */
 html += '<div class="card"><h2>🔮 月底預估（預估未達標門市）</h2>';
@@ -1305,6 +1389,9 @@ function renderStore() {
     + (state.demo ? '<span class="muted">展示模式：儲存不會寫入後台</span>' : '')
     + '</div></div>';
 
+  /* 本店期別對比（上期 → 本期，九項 KPI） */
+  html += storeCompareHtml(period, store);
+
   /* 歷史走勢 */
   html += '<div class="card"><h2>📉 歷史走勢</h2>' + historyTable(store.name) + '</div>';
 
@@ -1344,6 +1431,39 @@ function renderStore() {
       openTextbook(KPI_CHAPTER[kpiName], KPI_PAGE[kpiName]);
     });
   });
+}
+
+/* 本店期別對比卡：九項 KPI 上期 → 本期（業績即進度達成）；客單價單位元、其餘百分點 */
+function storeCompareHtml(period, store) {
+  var html = '<div class="card"><h2>📊 本店期別對比（上期 → 本期）</h2>';
+  var prevPeriod = prevPeriodOf(period);
+  if (!prevPeriod) {
+    return html + '<p class="muted">尚無上期可對比，累積兩期數據後自動顯示增減 🐾</p></div>';
+  }
+  var prevStore = storeInPeriod(prevPeriod, store.name);
+  html += '<p class="muted" style="margin-bottom:8px">' + esc(prevPeriod) + ' → ' + esc(period)
+    + '｜增減 ±0.5 內視為持平，缺值顯示「—」</p>'
+    + '<div class="table-scroll"><table><tr><th>項目</th><th>上期</th><th>本期</th><th>增減</th></tr>'
+    + KPI_NAMES.map(function (kpi) {
+      var cur = kpiInfo(store, kpi);
+      var prev = prevStore ? kpiInfo(prevStore, kpi) : { value: null, display: '—' };
+      var label = kpi === '業績' ? '業績（進度達成）' : kpi;
+      var delta;
+      if (prev.value == null || cur.value == null) {
+        delta = '<span class="muted">—</span>';
+      } else if (kpi === '客單價') {
+        var d = cur.value - prev.value;
+        delta = Math.abs(d) <= 0.5 ? '<span class="muted">➖ 0元</span>'
+          : (d > 0 ? '<span class="pos">🟢▲ +' + fmtInt(d) + '元</span>'
+                   : '<span class="neg">🔴▼ ' + fmtInt(d) + '元</span>');
+      } else {
+        delta = deltaHtml(prev.value, cur.value);
+      }
+      return '<tr><td>' + esc(label) + '</td><td>' + esc(prev.display) + '</td><td><b>'
+        + esc(cur.display) + '</b></td><td>' + delta + '</td></tr>';
+    }).join('')
+    + '</table></div></div>';
+  return html;
 }
 
 function parseTrack(raw) {
