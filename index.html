@@ -1313,7 +1313,8 @@ function renderStore() {
   });
   Array.prototype.forEach.call(document.querySelectorAll('.btn-lesson'), function (btn) {
     btn.addEventListener('click', function () {
-      openTextbook(KPI_CHAPTER[btn.getAttribute('data-kpi')]);
+      var kpiName = btn.getAttribute('data-kpi');
+      openTextbook(KPI_CHAPTER[kpiName], KPI_PAGE[kpiName]);
     });
   });
 }
@@ -1517,8 +1518,10 @@ var CHAPTER_VISUALS = [
   { icon: '📎', tag: '理論與合版工具', c1: '#e9e4d8', c2: '#d8cdb8' }
 ];
 /* KPI → 對應教材章節（CHAPTERS 索引） */
-var KPI_CHAPTER = { '業績': 8, '自營保健品': 3, '金銀卡': 4, '美容實作': 5, '有效來客': 1,
+var KPI_CHAPTER = { '業績': 8, '自營保健品': 3, '金銀卡': 4, '美容實作': 8, '有效來客': 5,
   '加購率': 2, '客單價': 2, '毛利率': 8, '自營佔比': 3 };
+/* KPI 直接跳到對應頁（V1.7 新增頁）：美容新客推廣第 84 頁、有效來客打法第 47 頁 */
+var KPI_PAGE = { '美容實作': 84, '有效來客': 47 };
 
 var COACH_QUESTIONS = [
   '客人說金卡太貴，我要怎麼回？',
