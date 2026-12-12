@@ -1464,6 +1464,56 @@ var MORNING_THEMES = [
   ] }
 ];
 function todayMorning() { return MORNING_THEMES[new Date().getDay()]; }
+
+/* 商周延伸閱讀（2026-12-12 編入，全部免費直接觀看） */
+var READINGS = [
+  { group: '給店長（帶人、經營）', items: [
+    { title: '能力佳、態度差的老鳥，怎麼帶？', author: '森泰造（前日本肯德基店長）',
+      url: 'https://www.businessweekly.com.tw/management/blog/3003422',
+      point: '帶資深部屬硬碰硬沒用，商量口吻請他幫忙、給他發揮經驗的舞台，反而變得力助手。',
+      chapter: '對應教材 06 店長管理（第 58–68 頁）' },
+    { title: '阿財米糕風波：大量負評湧入，品牌如何應戰？', author: '商業周刊',
+      url: 'https://www.businessweekly.com.tw/focus/blog/3003148',
+      point: '客訴核心：重視每個評論、快速且正確解決；檯面下要解答、檯面上要聽眾，先同理再回應。',
+      chapter: '對應教材 05 成交與回購（第 28–32 頁）' },
+    { title: 'AI 時代最危險的主管，可能是公司裡最忙的那一個', author: '郭奕伶',
+      url: 'https://www.businessweekly.com.tw/management/blog/3023584',
+      point: '忙於協調傳話的主管價值被 AI 取代；主管的價值在判斷、帶人與做決定。',
+      chapter: '對應教材 06 店長管理（第 58–68 頁）' },
+    { title: '一分鐘講重點，五分講邏輯，二十分鐘講結構', author: '郭奕伶',
+      url: 'https://www.businessweekly.com.tw/management/blog/3021952',
+      point: '領導者講話分層次，先結論再邏輯；晨會先講今天重點，不要從背景講起。',
+      chapter: '對應教材 06 店長管理、晨會帶領' },
+    { title: '許文龍打造幸福企業的 7 個心法', author: '商業周刊',
+      url: 'https://www.businessweekly.com.tw/management/blog/3013982',
+      point: '不拚第一、拚第一幸福；主管更要願意倒茶水，員工幸福顧客才幸福。',
+      chapter: '對應教材開場十大心法（第 1–5 頁）' }
+  ] },
+  { group: '給銷售顧問（現場銷售）', items: [
+    { title: '5 種客戶類型溝通技巧', author: '黃明楓',
+      url: 'https://wealth.businessweekly.com.tw/AArticlePrint.aspx?id=ARTL003016167',
+      point: '分享型引導回主題、安靜型給安全感、價格敏感給性價比、猶豫型先找顧慮、專業型不爭執。',
+      chapter: '對應教材 01 銷售基礎（第 6–9 頁）、拒絕處理（第 28 頁）' },
+    { title: '平平是商旅，有送上麥當勞就差很多', author: '蔡志浩',
+      url: 'https://www.businessweekly.com.tw/style/blog/2093',
+      point: '服務是與顧客共創價值，先懂顧客生活裡的問題，再談產品。',
+      chapter: '對應教材開場十大心法（第 1–5 頁）' },
+    { title: '不靠價格戰也能養出高回購', author: 'Relove 案例',
+      url: 'https://www.businessweekly.com.tw/business/indep/1006995',
+      point: '會員二次回購率 74%，回頭客才是關鍵；價格戰只有短期轉換。',
+      chapter: '對應教材 04 金銀卡（第 22–27 頁）、05 回購' },
+    { title: 'Kipling 以 OMO 經營創造品牌成長', author: '商業周刊',
+      url: 'https://www.businessweekly.com.tw/business/indep/1004712',
+      point: '店員認同是成敗關鍵；用會員紀錄精準推薦，名單交店員主動聯繫。',
+      chapter: '對應教材 04 金銀卡、贈銀卡名單運用' }
+  ] },
+  { group: '心靈', items: [
+    { title: '大無畏的「鈍感力」：神經大條讓你人生更幸福', author: '洪雪珍',
+      url: 'https://www.businessweekly.com.tw/careers/blog/22456',
+      point: '敏感過頭先被恐懼打敗；鈍感一點，面對拒絕與業績壓力才走得長久。',
+      chapter: '晨會分享素材' }
+  ] }
+];
 function morningAiMessage(theme) {
   return '請你扮演晨會帶領者，依今日主題「' + theme.label + '」與教材第 ' + theme.start + '–' + theme.end
     + ' 頁，產出 10 分鐘晨會流程，包含開場一句話、知識重點、演練任務與觀察重點、修正話術、目標設定，'
@@ -1548,7 +1598,21 @@ function renderClass() {
           + '<div class="p">第 ' + ch.start + '–' + ch.end + ' 頁</div></div></div>';
       }).join('')
     + '</div>'
-    + '<p class="class-foot">POP 範本：在第 42–57 頁與附錄第 76–79 頁（A4 合版）。手機長按圖片可以儲存。</p>';
+    + '<h2 style="margin:18px 2px 12px; font-size:17px">📰 商周延伸閱讀</h2>'
+    + READINGS.map(function (g) {
+        return '<div class="card"><h2>' + esc(g.group) + '</h2>'
+          + g.items.map(function (r) {
+              return '<div style="padding:10px 0; border-bottom:1px solid #eee">'
+                + '<a href="' + r.url + '" target="_blank" rel="noopener" '
+                + 'style="font-weight:700; color:inherit; text-decoration:none">'
+                + esc(r.title) + ' ↗</a>'
+                + '<div class="muted" style="margin-top:2px">' + esc(r.author) + '・' + esc(r.chapter) + '</div>'
+                + '<div style="margin-top:4px">' + esc(r.point) + '</div></div>';
+            }).join('')
+          + '</div>';
+      }).join('')
+    + '<p class="class-foot">POP 範本：在第 42–57 頁與附錄第 76–79 頁（A4 合版）。手機長按圖片可以儲存。'
+    + '延伸閱讀為商業周刊免費文章，點標題開啟原文。</p>';
   $('main').innerHTML = html;
 
   $('classBackBtn').addEventListener('click', function () { setView('overview'); });
