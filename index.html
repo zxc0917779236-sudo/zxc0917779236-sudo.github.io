@@ -354,8 +354,8 @@ var LEGACY_CARD_PROJECT = {
   '2026年12月第2期': { current: 21, target: 92,
     zeroStores: ['彰化中正店','田中福安店','北斗中華店','斗六民生南店','西螺公正店'] }
 };
-var CARD_ACTION_POINTS = '話術統一用「60／30倍」：300元一般會員1點，金卡一般品60點、特價品30點；年費3,000元，試算後由客人決定。每人每天3次會員介紹（333）；每週一在群組回報介紹人數、成交、拒絕原因。辦卡贈品：滯銷或即期品，1,000元內，先找區經理核准。寵點數2月底到期，12–2月是辦卡旺季。教材第33–41頁。';
-var MARGIN_ACTION_POINTS = '本月下滑的店查這個月的大宗促銷、折扣單、退貨；長期偏低的店調整商品組合，同類主推自營與高毛利品；滯銷、即期品用小禮包或金卡贈品去化，不全面降價。教材第41、68、73頁。';
+var CARD_ACTION_POINTS = '話術統一用「60／30倍」：300元一般會員1點，金卡一般品60點、特價品30點；年費3,000元，試算後由客人決定。每人每天3次會員介紹（333）；每週一在群組回報介紹人數、成交、拒絕原因。辦卡贈品：滯銷或即期品，1,000元內，先找區經理核准。寵點數2月底到期，12–2月是辦卡旺季。教材第34–42頁。';
+var MARGIN_ACTION_POINTS = '本月下滑的店查這個月的大宗促銷、折扣單、退貨；長期偏低的店調整商品組合，同類主推自營與高毛利品；滯銷、即期品用小禮包或金卡贈品去化，不全面降價。教材第42、69、74頁。';
 
 /* 內建展示數據：2026 年 12 月第 1 期（12/01–12/05 累計，第 5/31 天，時間進度 16.1%，全區進度 97.7%）
    來源：原 Claude 版 App；第 1 期無 MoM，顯示「—」。PSD＝累計÷5÷10000。 */
@@ -797,7 +797,7 @@ function improvementReminder(kpi, store, pd, stores) {
     return '金銀卡約' + (estCurrent == null ? '—' : estCurrent) + '張（進度'
       + fmtPct(store.tasks['金銀卡'].progress, 0) + '），目標約'
       + (estTarget == null ? '—' : estTarget) + '張，差約'
-      + (estGap == null ? '—' : estGap) + '張。話術用60/30倍試算，333每天介紹3人；教材第33–41頁。';
+      + (estGap == null ? '—' : estGap) + '張。話術用60/30倍試算，333每天介紹3人；教材第34–42頁。';
   }
   if (kpi === '客單價') {
     var tk = ticketOf(store);
@@ -808,7 +808,7 @@ function improvementReminder(kpi, store, pd, stores) {
   if (kpi === '毛利率') {
     return '毛利率' + fmtPct(store.margin) + '，差目標34.5%共'
       + (store.margin == null ? '—' : (THRESHOLDS.margin - store.margin).toFixed(1) + 'pp')
-      + '。同類主推自營與高毛利品，促銷折扣先算毛利；教材第41、68、73頁。';
+      + '。同類主推自營與高毛利品，促銷折扣先算毛利；教材第42、69、74頁。';
   }
   if (kpi === '自營佔比') {
     return '自營佔比' + fmtPct(store.ownShare) + '，差目標23%共'
@@ -1139,6 +1139,7 @@ html += '<p class="muted">全區毛利率皆達門檻。</p>';
 html += '<p class="muted mt"><b>行動要點：</b>' + esc(MARGIN_ACTION_POINTS) + '</p>';
 html += '</div>';
 
+html += '<p class="muted" style="margin:2px 2px 10px">🎯 本月先贏哪一場？主攻 1–2 項就好，不要每項都做一點。</p>';
 /* 回填追蹤：未完成門市名單＋LINE 催填文字 */
 var notDoneStores = stores.filter(function (s) { return completions[s.name].status !== 'done'; });
 var fillDeadline = '';
@@ -1637,19 +1638,19 @@ function postToBackend(type, rows) {
     });
 }
 
-/* ---------- 銷售教室（門市銷售實戰指南 V1.7・98 頁） ---------- */
+/* ---------- 銷售教室（門市銷售實戰指南 V1.7・101 頁） ---------- */
 var CHAPTERS = [
   { title: '開場：為什麼要學、十大心法', start: 1, end: 7 },
-  { title: '01 銷售基礎：迎問推搭留', start: 8, end: 12 },
-  { title: '02 關聯銷售：加購', start: 13, end: 18 },
-  { title: '03 自營商品與保健品', start: 19, end: 32 },
-  { title: '04 會員經營：金銀卡', start: 33, end: 41 },
-  { title: '05 成交與回購、美容 × 零售', start: 42, end: 47 },
-  { title: '05 門市視覺銷售・AI POP', start: 48, end: 56 },
-  { title: 'POP 通用範本 15 款', start: 57, end: 72 },
-  { title: '06 店長管理：診斷與帶訓', start: 73, end: 86 },
-  { title: '07 情境驗收', start: 87, end: 90 },
-  { title: '附錄：理論來源、POP A4 合版', start: 91, end: 98 }
+  { title: '01 銷售基礎：迎問推搭留、非來不可的理由', start: 8, end: 13 },
+  { title: '02 關聯銷售：加購', start: 14, end: 19 },
+  { title: '03 自營商品與保健品', start: 20, end: 33 },
+  { title: '04 會員經營：金銀卡', start: 34, end: 42 },
+  { title: '05 成交與回購、美容 × 零售', start: 43, end: 48 },
+  { title: '05 門市視覺銷售・AI POP', start: 49, end: 57 },
+  { title: 'POP 通用範本 15 款', start: 58, end: 73 },
+  { title: '06 店長管理：診斷、帶訓、五種動物帶人法', start: 74, end: 88 },
+  { title: '07 情境驗收', start: 89, end: 92 },
+  { title: '附錄：理論來源、POP A4 合版、市場危機感', start: 93, end: 101 }
 ];
 /* 章節封面視覺：漸層＋圖示（純 CSS/emoji，離線可顯示） */
 var CHAPTER_VISUALS = [
@@ -1668,8 +1669,9 @@ var CHAPTER_VISUALS = [
 /* KPI → 對應教材章節（CHAPTERS 索引） */
 var KPI_CHAPTER = { '業績': 8, '自營保健品': 3, '金銀卡': 4, '美容實作': 8, '有效來客': 5,
   '加購率': 2, '客單價': 2, '毛利率': 8, '自營佔比': 3 };
-/* KPI 直接跳到對應頁（V1.7 新增頁）：美容新客推廣第 84 頁、有效來客打法第 47 頁 */
-var KPI_PAGE = { '美容實作': 84, '有效來客': 47 };
+/* KPI 直接跳到對應頁（101 頁版）：業績/毛利 74、自營 20、金銀卡 34、美容新客推廣 85、有效來客打法 48、加購/客單 14 */
+var KPI_PAGE = { '業績': 74, '自營保健品': 20, '金銀卡': 34, '美容實作': 85, '有效來客': 48,
+  '加購率': 14, '客單價': 14, '毛利率': 74, '自營佔比': 20 };
 
 var COACH_QUESTIONS = [
   '客人貓咪一直吐毛球，我要怎麼推薦？',
@@ -1683,19 +1685,19 @@ var COACH_QUESTIONS = [
 var COACH_PRESET_ANSWERS = [
   '一句話術：「貓咪常吐毛球，可以試試森悅毛順排，雙重膳食纖維加酵素，幫助毛球順順排出來，拌在濕食裡很好餵。」\n'
     + '今天動作：先問是長毛貓、換毛季還是最近吐得特別頻繁；示範每週 3–5 次、飯後拌常溫濕食，搭配充足飲水與梳毛。若持續嘔吐或食慾異常，先建議看獸醫。\n'
-    + '教材頁碼：第 19–32 頁（03 自營商品與保健品）',
+    + '教材頁碼：第 20–33 頁（03 自營商品與保健品）',
   '一句話術：「金卡年費 3,000 元，聽起來多，但每月消費約 1,250 元，光 20% 回饋就賺回年費，還送價值 2,000 元健檢和 600 元電商券。」\n'
     + '今天動作：先問客人每月飼料用品大約花多少，現場用他的金額試算；超過 1,250 元就把回本數字寫給他看，不硬推、讓數字說話。\n'
-    + '教材頁碼：第 40 頁（金卡回本試算）',
+    + '教材頁碼：第 41 頁（金卡回本試算）',
   '一句話術：「您家毛孩平常有固定洗澡美容嗎？第一次體驗有優惠，洗完還會檢查耳朵和指甲，要不要幫您約這週？」\n'
     + '今天動作：結帳時每位同仁至少開口邀約 5 次；官方 LINE 推新客首洗與住宿體驗；社群發一則美容前後對比照，帶門市地點與預約連結。\n'
-    + '教材頁碼：第 84–86 頁（美容新客推廣）',
+    + '教材頁碼：第 85–87 頁（美容新客推廣）',
   '一句話術：「您已經有銀卡了，每月消費只要約 1,282 元以上，升金卡多賺的 13% 回饋就超過年費差額，還多送健檢和電商券。」\n'
     + '今天動作：從贈銀卡名單挑出月消費較高的客人，用 LINE 或電話先問每月花費，再用回本試算切入，不要一開口就推卡。\n'
-    + '教材頁碼：第 40 頁（銀升金回本試算）',
+    + '教材頁碼：第 41 頁（銀升金回本試算）',
   '一句話術：「您這次差一點就滿 800 元，要不要順便帶一盒保健品或日常用品，湊滿比較划算？」\n'
     + '今天動作：每位客人結帳前先看購物籃金額，主攻差 100–300 元的客人，用加購、保健品或金卡回饋湊單；有效來客與加購率合併檢討。\n'
-    + '教材頁碼：第 47 頁（有效來客打法）'
+    + '教材頁碼：第 48 頁（有效來客打法）'
 ];
 
 /* 晨會主題依星期輪替（索引 = Date.getDay()，0 週日 … 6 週六）；週六為原版內容 */
@@ -1708,13 +1710,13 @@ function genericMorningFlow(pagesLabel) {
   ];
 }
 var MORNING_THEMES = [
-  { label: '週日・門市視覺銷售・AI POP', start: 48, end: 56, chapter: 6, flow: genericMorningFlow('第 48–56 頁') },
-  { label: '週一・銷售基礎・迎問推搭留', start: 8, end: 12, chapter: 1, flow: genericMorningFlow('第 8–12 頁') },
-  { label: '週二・關聯銷售・加購', start: 13, end: 18, chapter: 2, flow: genericMorningFlow('第 13–18 頁') },
-  { label: '週三・自營商品與保健品', start: 19, end: 32, chapter: 3, flow: genericMorningFlow('第 19–32 頁') },
-  { label: '週四・會員經營・金銀卡', start: 33, end: 41, chapter: 4, flow: genericMorningFlow('第 33–41 頁') },
-  { label: '週五・成交與回購・美容×零售', start: 42, end: 47, chapter: 5, flow: genericMorningFlow('第 42–47 頁') },
-  { label: '週六・情境演練・B 比較自營', start: 87, end: 88, chapter: 9, flow: [
+  { label: '週日・門市視覺銷售・AI POP', start: 49, end: 57, chapter: 6, flow: genericMorningFlow('第 49–57 頁') },
+  { label: '週一・銷售基礎・迎問推搭留', start: 8, end: 13, chapter: 1, flow: genericMorningFlow('第 8–13 頁') },
+  { label: '週二・關聯銷售・加購', start: 14, end: 19, chapter: 2, flow: genericMorningFlow('第 14–19 頁') },
+  { label: '週三・自營商品與保健品', start: 20, end: 33, chapter: 3, flow: genericMorningFlow('第 20–33 頁') },
+  { label: '週四・會員經營・金銀卡', start: 34, end: 42, chapter: 4, flow: genericMorningFlow('第 34–42 頁') },
+  { label: '週五・成交與回購・美容×零售', start: 43, end: 48, chapter: 5, flow: genericMorningFlow('第 43–48 頁') },
+  { label: '週六・情境演練・B 比較自營', start: 89, end: 90, chapter: 9, flow: [
     { t: '3 分鐘知識', d: '每組 2 分鐘，店長只觀察行為是否做到' },
     { t: '3 分鐘演練', d: '拿一款自營與同類商品說明可驗證差異，觀察正確、客觀、尊重預算' },
     { t: '2 分鐘修正', d: '先肯定一個做得好的地方，再給一句具體改善句立刻重說' },
@@ -1729,15 +1731,15 @@ var READINGS = [
     { title: '能力佳、態度差的老鳥，怎麼帶？', author: '森泰造（前日本肯德基店長）',
       url: 'https://www.businessweekly.com.tw/management/blog/3003422',
       point: '帶資深部屬硬碰硬沒用，商量口吻請他幫忙、給他發揮經驗的舞台，反而變得力助手。',
-      chapter: '對應教材 06 店長管理（第 73–86 頁）' },
+      chapter: '對應教材 06 店長管理（第 74–88 頁）' },
     { title: '阿財米糕風波：大量負評湧入，品牌如何應戰？', author: '商業周刊',
       url: 'https://www.businessweekly.com.tw/focus/blog/3003148',
       point: '客訴核心：重視每個評論、快速且正確解決；檯面下要解答、檯面上要聽眾，先同理再回應。',
-      chapter: '對應教材 05 成交與回購（第 42–47 頁）' },
+      chapter: '對應教材 05 成交與回購（第 43–48 頁）' },
     { title: 'AI 時代最危險的主管，可能是公司裡最忙的那一個', author: '郭奕伶',
       url: 'https://www.businessweekly.com.tw/management/blog/3023584',
       point: '忙於協調傳話的主管價值被 AI 取代；主管的價值在判斷、帶人與做決定。',
-      chapter: '對應教材 06 店長管理（第 73–86 頁）' },
+      chapter: '對應教材 06 店長管理（第 74–88 頁）' },
     { title: '一分鐘講重點，五分講邏輯，二十分鐘講結構', author: '郭奕伶',
       url: 'https://www.businessweekly.com.tw/management/blog/3021952',
       point: '領導者講話分層次，先結論再邏輯；晨會先講今天重點，不要從背景講起。',
@@ -1751,7 +1753,7 @@ var READINGS = [
     { title: '5 種客戶類型溝通技巧', author: '黃明楓',
       url: 'https://wealth.businessweekly.com.tw/AArticlePrint.aspx?id=ARTL003016167',
       point: '分享型引導回主題、安靜型給安全感、價格敏感給性價比、猶豫型先找顧慮、專業型不爭執。',
-      chapter: '對應教材 01 銷售基礎（第 6–9 頁）、拒絕處理（第 28 頁）' },
+      chapter: '對應教材 01 銷售基礎（第 8–13 頁）、05 成交與回購（第 43–48 頁）' },
     { title: '平平是商旅，有送上麥當勞就差很多', author: '蔡志浩',
       url: 'https://www.businessweekly.com.tw/style/blog/2093',
       point: '服務是與顧客共創價值，先懂顧客生活裡的問題，再談產品。',
@@ -1759,7 +1761,7 @@ var READINGS = [
     { title: '不靠價格戰也能養出高回購', author: 'Relove 案例',
       url: 'https://www.businessweekly.com.tw/business/indep/1006995',
       point: '會員二次回購率 74%，回頭客才是關鍵；價格戰只有短期轉換。',
-      chapter: '對應教材 04 金銀卡（第 22–27 頁）、05 回購' },
+      chapter: '對應教材 04 金銀卡（第 34–42 頁）、05 回購（第 43–48 頁）' },
     { title: 'Kipling 以 OMO 經營創造品牌成長', author: '商業周刊',
       url: 'https://www.businessweekly.com.tw/business/indep/1004712',
       point: '店員認同是成敗關鍵；用會員紀錄精準推薦，名單交店員主動聯繫。',
@@ -1780,7 +1782,7 @@ function morningAiMessage(theme) {
 
 /* 教材圖片：Cache API 快取 textbook.zip，JSZip 解壓後逐頁 blob URL 快取。
    教材換版時只要改 TEXTBOOK_VERSION，舊快取即失效。 */
-var TEXTBOOK_VERSION = 'v1.7-hd';
+var TEXTBOOK_VERSION = 'v1.7.1-hd';
 var TEXTBOOK_CACHE_KEY = 'textbook-' + TEXTBOOK_VERSION + '.zip';
 var pageImgCache = {};
 var textbookPromise = null;
@@ -1833,7 +1835,7 @@ function ensureTextbook() {
     })
     .then(function (zip) {
       var jobs = [];
-      for (var p = 1; p <= 98; p++) {
+      for (var p = 1; p <= 101; p++) {
         (function (page) {
           var name = 'p' + (page < 10 ? '0' : '') + page + '.jpg';
           var file = zip.file(name);
@@ -1862,7 +1864,7 @@ function renderClass() {
   var html = '<div class="class-head">'
     + '<button class="btn ghost small" id="classBackBtn">←回全區總覽</button>'
     + '<h2>📚 銷售教室 🐶🐱</h2>'
-    + '<div class="sub">門市銷售實戰指南 V1.7・98 頁</div>'
+    + '<div class="sub">門市銷售實戰指南 V1.7・101 頁</div>'
     + '<p class="desc">💪 不知道怎麼改善？先問 AI 教練，或翻到對應章節。所有內容以公司最新公告與商品標示為準。</p>'
     + '</div>'
     + '<div class="card coach-card"><div class="coach-head">'
@@ -1888,6 +1890,12 @@ function renderClass() {
     + '<button class="btn ghost small" id="morningBookBtn">📖 看教材第 ' + theme.start + '–' + theme.end + ' 頁</button>'
     + '<button class="btn small" id="morningAiBtn">🤖 請 AI 幫我準備今天晨會</button>'
     + '</div></div>'
+    + '<div class="card"><h2>🎬 好團隊，需要五種動物（50 秒）</h2>'
+    + '<p class="muted" style="margin-bottom:10px">🐾 晨會播放，帶人先分動物：狗靠歸屬、虎靠舞台、鷹靠授權、兔靠被需要、狼靠獎金。教材第 88 頁。</p>'
+    + '<div style="position:relative; border-radius:16px; overflow:hidden; background:linear-gradient(135deg,#ffe9b8,#ffd6e0)">'
+    + '<span class="zoa-avatar zoa-72" role="img" aria-label="Zoa" style="position:absolute; right:14px; top:14px; z-index:1; pointer-events:none"></span>'
+    + '<video controls preload="none" src="five-animals.mp4" playsinline '
+    + 'style="display:block; width:100%; aspect-ratio:16/9; background:#2b2118"></video></div></div>'
     + '<div id="textbookStatus"></div>'
     + '<h2 class="section-title">📖 教材章節<span class="hint">點一張卡就打開那一章，慢慢看、不用一次讀完 🐾</span></h2>'
     + '<div class="chapter-grid">'
@@ -1919,9 +1927,9 @@ function renderClass() {
           + '</div>';
       }).join('')
     + '<div style="text-align:center; margin:18px 0 4px">'
-    + '<a class="btn" href="textbook.zip" download="門市銷售實戰指南V1.7.zip" style="display:inline-block; text-decoration:none">⬇️ 下載完整教科書 V1.7（98 頁）</a>'
-    + '<div class="muted" style="margin-top:7px">下載後解壓縮，p01–p98 依序翻頁；離線也能看 🐾</div></div>'
-    + '<p class="class-foot">🐾 POP 範本：在第 57–72 頁與附錄第 94–97 頁（A4 合版）。手機長按圖片可以儲存。<br>📱 加入主畫面更快開：iPhone Safari 按分享 → 加入主畫面；Android Chrome 按選單 → 加到主畫面。'
+    + '<a class="btn" href="textbook.zip" download="門市銷售實戰指南V1.7.zip" style="display:inline-block; text-decoration:none">⬇️ 下載完整教科書 V1.7（101 頁）</a>'
+    + '<div class="muted" style="margin-top:7px">下載後解壓縮，p01–p101 依序翻頁；離線也能看 🐾</div></div>'
+    + '<p class="class-foot">🐾 POP 範本：在第 58–73 頁與附錄第 96–99 頁（A4 合版）。手機長按圖片可以儲存。<br>📱 加入主畫面更快開：iPhone Safari 按分享 → 加入主畫面；Android Chrome 按選單 → 加到主畫面。'
     + '延伸閱讀為商業周刊免費文章，點標題開啟原文。</p>';
   $('main').innerHTML = html;
 
@@ -2023,7 +2031,7 @@ function openTextbook(chapterIdx, startPage) {
     nextBtn.style.display = '';
     prevBtn.disabled = page <= ch.start;
     nextBtn.disabled = page >= ch.end;
-    count.textContent = '第 ' + page + ' / 98 頁';
+    count.textContent = '第 ' + page + ' / 101 頁';
     body.innerHTML = '<p style="color:#f7f0dd">' + (textbookReady ? '載入第 ' + page + ' 頁…' : '教材載入中…') + '</p>';
     body.scrollTop = 0;
     var thisPage = page;
@@ -2043,9 +2051,9 @@ function openTextbook(chapterIdx, startPage) {
     toggleBtn.textContent = '只看本章';
     prevBtn.style.display = 'none';
     nextBtn.style.display = 'none';
-    count.textContent = '第 1–98 頁';
+    count.textContent = '第 1–101 頁';
     var imgs = '';
-    for (var p = 1; p <= 98; p++) {
+    for (var p = 1; p <= 101; p++) {
       imgs += '<img alt="教材第 ' + p + ' 頁" data-book-page="' + p + '">';
     }
     body.innerHTML = '<div class="tb-book-status"></div><div class="tb-book">' + imgs + '</div>';
