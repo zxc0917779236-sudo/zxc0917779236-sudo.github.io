@@ -228,6 +228,7 @@
 
 <div id="toast"></div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 'use strict';
 /* ============================================================
@@ -1469,23 +1470,45 @@ function morningAiMessage(theme) {
     + '用店長可直接照唸的口吻。';
 }
 
-/* 教材圖片：fetch textbook/pXX.txt（base64）組 data URI，快取已載入頁面 */
+/* 教材圖片：fetch textbook.zip（內含 p01.jpg~p79.jpg），JSZip 解壓後逐頁 blob URL 快取 */
 var pageImgCache = {};
-function pageTxtPath(page) {
-  return 'textbook/p' + (page < 10 ? '0' : '') + page + '.txt';
+var textbookPromise = null;
+var textbookReady = false;
+function ensureTextbook() {
+  if (textbookPromise) return textbookPromise;
+  textbookPromise = fetch('textbook.zip')
+    .then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.arrayBuffer();
+    })
+    .then(function (buf) {
+      if (typeof JSZip === 'undefined') throw new Error('JSZip 未載入');
+      return JSZip.loadAsync(buf);
+    })
+    .then(function (zip) {
+      var jobs = [];
+      for (var p = 1; p <= 79; p++) {
+        (function (page) {
+          var name = 'p' + (page < 10 ? '0' : '') + page + '.jpg';
+          var file = zip.file(name);
+          if (!file) return;
+          jobs.push(file.async('blob').then(function (blob) {
+            pageImgCache[page] = URL.createObjectURL(blob);
+          }));
+        })(p);
+      }
+      return Promise.all(jobs);
+    })
+    .then(function () { textbookReady = true; });
+  textbookPromise.catch(function () { textbookPromise = null; });
+  return textbookPromise;
 }
 function loadPageImage(page) {
   if (pageImgCache[page]) return Promise.resolve(pageImgCache[page]);
-  return fetch(pageTxtPath(page))
-    .then(function (res) {
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return res.text();
-    })
-    .then(function (b64) {
-      var uri = 'data:image/jpeg;base64,' + b64.trim();
-      pageImgCache[page] = uri;
-      return uri;
-    });
+  return ensureTextbook().then(function () {
+    if (!pageImgCache[page]) throw new Error('教材缺少第 ' + page + ' 頁');
+    return pageImgCache[page];
+  });
 }
 
 function renderClass() {
@@ -1515,6 +1538,7 @@ function renderClass() {
     + '<button class="btn ghost small" id="morningBookBtn">📖 看教材第 ' + theme.start + '–' + theme.end + ' 頁</button>'
     + '<button class="btn small" id="morningAiBtn">🤖 請 AI 幫我準備今天晨會</button>'
     + '</div></div>'
+    + '<div id="textbookStatus"></div>'
     + '<h2 style="margin:6px 2px 12px; font-size:17px">章節</h2>'
     + '<div class="chapter-grid">'
     + CHAPTERS.map(function (ch, i) {
@@ -1546,6 +1570,18 @@ function renderClass() {
     });
   });
   lazyLoadThumbs();
+  var tbStatus = $('textbookStatus');
+  if (!textbookReady) {
+    tbStatus.innerHTML = '<p class="muted">教材載入中…</p>';
+    ensureTextbook().then(function () {
+      if (document.body.contains(tbStatus)) tbStatus.innerHTML = '';
+    }).catch(function () {
+      if (!document.body.contains(tbStatus)) return;
+      tbStatus.innerHTML = '<p class="muted">教材載入失敗，請確認網路後再試。'
+        + ' <button type="button" class="btn ghost small" id="textbookRetryBtn">重試</button></p>';
+      $('textbookRetryBtn').addEventListener('click', function () { renderClass(); });
+    });
+  }
 }
 
 /* 章節首頁縮圖懶載入 */
@@ -1613,7 +1649,7 @@ function openTextbook(chapterIdx, startPage) {
     prevBtn.disabled = page <= ch.start;
     nextBtn.disabled = page >= ch.end;
     count.textContent = '第 ' + page + ' / 79 頁';
-    body.innerHTML = '<p style="color:#f7f0dd">載入第 ' + page + ' 頁…</p>';
+    body.innerHTML = '<p style="color:#f7f0dd">' + (textbookReady ? '載入第 ' + page + ' 頁…' : '教材載入中…') + '</p>';
     body.scrollTop = 0;
     var thisPage = page;
     loadPageImage(thisPage).then(function (uri) {
@@ -1621,7 +1657,9 @@ function openTextbook(chapterIdx, startPage) {
       body.innerHTML = '<img alt="教材第 ' + thisPage + ' 頁" src="' + uri + '">';
     }).catch(function () {
       if (wholeBook || page !== thisPage) return;
-      body.innerHTML = '<p style="color:#f7f0dd">第 ' + thisPage + ' 頁載入失敗，請確認網路後再試。</p>';
+      body.innerHTML = '<p style="color:#f7f0dd">教材載入失敗，請確認網路後再試。</p>'
+        + '<button type="button" class="btn small tb-retry">重試</button>';
+      body.querySelector('.tb-retry').addEventListener('click', renderSingle);
     });
   }
 
@@ -1635,8 +1673,20 @@ function openTextbook(chapterIdx, startPage) {
     for (var p = 1; p <= 79; p++) {
       imgs += '<img alt="教材第 ' + p + ' 頁" data-book-page="' + p + '">';
     }
-    body.innerHTML = '<div class="tb-book">' + imgs + '</div>';
+    body.innerHTML = '<div class="tb-book-status"></div><div class="tb-book">' + imgs + '</div>';
     body.scrollTop = 0;
+    var bookStatus = body.querySelector('.tb-book-status');
+    if (!textbookReady) {
+      bookStatus.innerHTML = '<p style="color:#f7f0dd">教材載入中…</p>';
+      ensureTextbook().then(function () {
+        if (wholeBook) bookStatus.innerHTML = '';
+      }).catch(function () {
+        if (!wholeBook) return;
+        bookStatus.innerHTML = '<p style="color:#f7f0dd">教材載入失敗，請確認網路後再試。</p>'
+          + '<button type="button" class="btn small tb-retry">重試</button>';
+        bookStatus.querySelector('.tb-retry').addEventListener('click', renderWholeBook);
+      });
+    }
     var els = Array.prototype.slice.call(body.querySelectorAll('[data-book-page]'));
     function load(el) {
       var p = Number(el.getAttribute('data-book-page'));
