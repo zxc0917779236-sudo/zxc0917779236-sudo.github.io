@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>彰雲區五日檢討</title>
+<style>
+  :root{
+    --bg:#f7f0dd; --card:#ffffff; --ink:#3d2c1e; --muted:#8a7a63;
+    --red:#d63a2f; --red-bg:#fdecea; --yellow:#e8a100; --yellow-bg:#fff6e0;
+    --green:#1e9e57; --green-bg:#e7f6ec; --grey-bg:#f1ede2; --line:#e7dcc3;
+    --accent:#b5651d; --dark:#3d2c1e;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{background:var(--bg); color:var(--ink);
+    font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;
+    font-size:15px; line-height:1.55; padding-bottom:48px;}
+  header{background:var(--dark); color:#f7f0dd; padding:14px 16px;
+    display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+    position:sticky; top:0; z-index:50;}
+  header h1{font-size:19px; letter-spacing:1px;}
+  header nav{margin-left:auto; display:flex; gap:8px;}
+  header nav button{background:transparent; color:#f7f0dd; border:1px solid #7a6a52;
+    border-radius:999px; padding:6px 14px; font-size:14px; cursor:pointer;}
+  header nav button.active{background:#f7f0dd; color:var(--dark); font-weight:700;}
+  .wrap{max-width:1080px; margin:0 auto; padding:16px 12px;}
+  .banner{background:var(--yellow-bg); border:1px solid var(--yellow); color:#7a5800;
+    border-radius:10px; padding:10px 14px; margin-bottom:14px; font-size:14px;}
+  .card{background:var(--card); border-radius:14px; padding:16px;
+    box-shadow:0 1px 4px rgba(61,44,30,.10); margin-bottom:14px;}
+  .card h2{font-size:17px; margin-bottom:10px; color:var(--dark);}
+  .card h3{font-size:15px; margin:12px 0 8px;}
+  select,input[type=text],input[type=password],input[type=date],textarea{
+    width:100%; padding:9px 11px; border:1px solid var(--line); border-radius:9px;
+    font-size:15px; font-family:inherit; background:#fffdf7; color:var(--ink);}
+  textarea{min-height:72px; resize:vertical;}
+  label.flabel{display:block; font-size:13px; color:var(--muted); margin:10px 0 4px; font-weight:700;}
+  .btn{display:inline-block; background:var(--accent); color:#fff; border:none;
+    border-radius:10px; padding:10px 20px; font-size:15px; font-weight:700; cursor:pointer;}
+  .btn:disabled{opacity:.45; cursor:not-allowed;}
+  .btn.ghost{background:#fff; color:var(--accent); border:1.5px solid var(--accent);}
+  .btn.small{padding:6px 14px; font-size:13.5px;}
+  .big-num{font-size:52px; font-weight:800; line-height:1.1;}
+  .stat-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; margin-top:12px;}
+  .stat{background:var(--grey-bg); border-radius:10px; padding:10px 12px; text-align:center;}
+  .stat .v{font-size:22px; font-weight:800;}
+  .stat .k{font-size:12.5px; color:var(--muted);}
+  .badge{display:inline-block; border-radius:999px; padding:2px 10px; font-size:12.5px; font-weight:700;}
+  .badge.red{background:var(--red-bg); color:var(--red);}
+  .badge.yellow{background:var(--yellow-bg); color:#9a6d00;}
+  .badge.green{background:var(--green-bg); color:var(--green);}
+  .badge.grey{background:var(--grey-bg); color:var(--muted);}
+  .badge.dark{background:var(--dark); color:#f7f0dd;}
+  table{width:100%; border-collapse:collapse; font-size:14px;}
+  th,td{padding:8px 6px; border-bottom:1px solid var(--line); text-align:right; white-space:nowrap;}
+  th:first-child,td:first-child{text-align:left;}
+  th{color:var(--muted); font-size:12.5px;}
+  .table-scroll{overflow-x:auto;}
+  .store-grid{display:grid; grid-template-columns:1fr; gap:12px;}
+  @media(min-width:720px){ .store-grid{grid-template-columns:1fr 1fr;} }
+  .store-card{background:var(--card); border-radius:14px; padding:14px 16px;
+    box-shadow:0 1px 4px rgba(61,44,30,.10); cursor:pointer; border-left:6px solid var(--line);}
+  .store-card.red{border-left-color:var(--red);}
+  .store-card.yellow{border-left-color:var(--yellow);}
+  .store-card.green{border-left-color:var(--green);}
+  .store-head{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+  .store-head .name{font-size:17px; font-weight:800;}
+  .store-head .type{color:var(--muted); font-size:13px;}
+  .store-metrics{display:flex; gap:14px; flex-wrap:wrap; margin:8px 0; font-size:13.5px; color:var(--muted);}
+  .store-metrics b{color:var(--ink); font-size:15px;}
+  .task-row{display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin-top:8px;}
+  .task-cell{background:var(--grey-bg); border-radius:8px; padding:6px 2px; text-align:center;}
+  .task-cell .tk{font-size:11.5px; color:var(--muted);}
+  .task-cell .tv{font-size:16px; font-weight:800;}
+  .task-cell.bad{background:var(--red-bg);}
+  .task-cell.bad .tv{color:var(--red);}
+  .task-cell.good .tv{color:var(--green);}
+  .task-cell.none .tv{color:var(--muted);}
+  .done-line{margin-top:10px; font-size:13.5px;}
+  .kpi-card{border:1px solid var(--line); border-left:6px solid var(--line);
+    border-radius:12px; padding:14px; margin-bottom:12px; background:#fffdf7;}
+  .kpi-card.red{border-left-color:var(--red); background:#fff8f7;}
+  .kpi-card.yellow{border-left-color:var(--yellow);}
+  .kpi-card.green{border-left-color:var(--green);}
+  .kpi-head{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+  .kpi-head .kname{font-size:16px; font-weight:800;}
+  .kpi-head .kval{font-size:22px; font-weight:800; margin-left:auto;}
+  .kpi-sub{font-size:13px; color:var(--muted); margin-top:2px;}
+  .check-row{display:flex; flex-wrap:wrap; gap:8px 16px; margin:6px 0;}
+  .check-row label{display:flex; align-items:center; gap:5px; font-size:14.5px; cursor:pointer;}
+  .check-row input{width:17px; height:17px;}
+  details.opt{margin-top:10px;}
+  details.opt summary{cursor:pointer; color:var(--accent); font-weight:700; font-size:14px;}
+  .track-item{border:1px dashed var(--line); border-radius:10px; padding:10px 12px; margin-bottom:10px;}
+  .modal-mask{position:fixed; inset:0; background:rgba(40,28,16,.55); z-index:100;
+    display:none; align-items:flex-end; justify-content:center;}
+  .modal-mask.open{display:flex;}
+  .modal{background:#fff; width:100%; max-width:680px; max-height:88vh; overflow-y:auto;
+    border-radius:16px 16px 0 0; padding:20px 18px 28px;}
+  @media(min-width:720px){ .modal-mask{align-items:center;} .modal{border-radius:16px;} }
+  .modal h2{font-size:18px; margin-bottom:12px;}
+  .modal .close-x{float:right; background:none; border:none; font-size:22px; cursor:pointer; color:var(--muted);}
+  .lesson-body p{margin-bottom:10px;}
+  .lesson-body ul{margin:0 0 10px 20px;}
+  .lesson-body .script{background:var(--grey-bg); border-radius:10px; padding:10px 14px; margin-bottom:10px;}
+  .class-grid{display:grid; grid-template-columns:1fr; gap:12px;}
+  @media(min-width:720px){ .class-grid{grid-template-columns:1fr 1fr;} }
+  .class-card{background:var(--card); border-radius:14px; padding:16px; cursor:pointer;
+    box-shadow:0 1px 4px rgba(61,44,30,.10);}
+  .class-card h3{margin:0 0 6px; font-size:16px;}
+  .class-card p{color:var(--muted); font-size:13.5px;}
+  #toast{position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(80px);
+    background:var(--dark); color:#f7f0dd; padding:11px 22px; border-radius:999px;
+    font-size:14.5px; z-index:200; transition:transform .25s; max-width:92vw; text-align:center;}
+  #toast.show{transform:translateX(-50%) translateY(0);}
+  .pass-box{max-width:380px; margin:12vh auto 0; text-align:center;}
+  .pass-box .card{padding:28px 24px;}
+  .muted{color:var(--muted); font-size:13.5px;}
+  .pos{color:var(--green); font-weight:700;}
+  .neg{color:var(--red); font-weight:700;}
+  .flex-row{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+  .mt{margin-top:14px;}
+</style>
+</head>
+<body>
+
+<div id="passScreen" style="display:none">
+  <div class="wrap">
+    <div class="pass-box">
+      <div class="card">
+        <h2 style="font-size:20px">彰雲區五日檢討</h2>
+        <p class="muted" style="margin-bottom:16px">請輸入通關密碼</p>
+        <input type="password" id="passInput" placeholder="通關密碼" autocomplete="current-password">
+        <p id="passError" class="neg" style="display:none; margin-top:10px"></p>
+        <button class="btn" id="passBtn" style="width:100%; margin-top:16px">進入</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="appScreen" style="display:none">
+  <header>
+    <h1>彰雲區五日檢討</h1>
+    <nav>
+      <button id="navOverview" class="active">全區總覽</button>
+      <button id="navClass">銷售教室</button>
+    </nav>
+  </header>
+  <div class="wrap">
+    <div id="demoBanner" class="banner" style="display:none">展示模式，尚未連接後台：目前顯示內建的 2026 年 12 月第 2 期數據，填寫內容不會保存。</div>
+    <main id="main"></main>
+  </div>
+</div>
+
+<div class="modal-mask" id="modalMask">
+  <div class="modal">
+    <button class="close-x" id="modalClose">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+'use strict';
+/* ============================================================
+   設定：部署 Apps Script 後，把 Web App URL 貼到 API_URL。
+   留空 = 展示模式（唯讀，使用內建數據）。
+   ============================================================ */
+var API_URL = '';
+
+var THRESHOLDS = { addOn: 20.0, margin: 34.5, ownShare: 23.0, ticket: 820 };
+var TASK_NAMES = ['自營保健', '金銀卡', '美容實作', '有效來客', '加購率'];
+var KPI_NAMES = ['業績', '自營保健品', '金銀卡', '美容實作', '有效來客', '加購率', '毛利率', '自營佔比', '客單價'];
+var REASON_OPTIONS = ['人員', '客流', '商品缺貨', '陳列', '活動促銷', '其他'];
+var TRACK_STATUS = ['未開始', '進行中', '已完成', '卡住需協助'];
+
+/* 內建展示數據：2026 年 12 月第 2 期（12/01–12/10 累計，第 10/31 天）
+   來源：門市巡店清單，13 店合計營收 5,282,115、來客 6,321 */
+var DEMO = {
+  period: '2026年12月第2期', dataAsOf: '2026-12-10', dayOfMonth: 10, daysInMonth: 31,
+  stores: [
+    {name:'彰化中山店',type:'大型店',revProgress:79.6,revCumulative:385254,psd:3.9,revMom:-15,margin:31.9,marginAvg:32.0,ownShare:17.3,ownShareMom:-1.1,visitors:477,tasks:{'自營保健':{progress:79,monthTarget:25.6},'金銀卡':{progress:62,monthTarget:20.0},'美容實作':{progress:140,monthTarget:45.2},'有效來客':{progress:92,monthTarget:29.8},'加購率':{progress:102,actual:20.5,target:20.0}}},
+    {name:'員林三民東店',type:'大型店',revProgress:85.1,revCumulative:447267,psd:4.5,revMom:14,margin:37.2,marginAvg:34.0,ownShare:25.2,ownShareMom:-1.6,visitors:562,tasks:{'自營保健':{progress:75,monthTarget:24.2},'金銀卡':{progress:207,monthTarget:66.7},'美容實作':{progress:222,monthTarget:71.5},'有效來客':{progress:91,monthTarget:29.3},'加購率':{progress:86,actual:17.3,target:20.0}}},
+    {name:'田中福安店',type:'標準型店',revProgress:86.0,revCumulative:366015,psd:3.7,revMom:-3,margin:33.9,marginAvg:34.6,ownShare:26.9,ownShareMom:3.6,visitors:511,tasks:{'自營保健':{progress:59,monthTarget:18.9},'金銀卡':{progress:0,monthTarget:0.0},'美容實作':{progress:141,monthTarget:45.4},'有效來客':{progress:94,monthTarget:30.3},'加購率':{progress:90,actual:18.0,target:20.0}}},
+    {name:'西螺公正店',type:'小型店',revProgress:89.1,revCumulative:229818,psd:2.3,revMom:-7,margin:36.5,marginAvg:34.7,ownShare:30.1,ownShareMom:3.6,visitors:288,tasks:{'自營保健':{progress:155,monthTarget:49.9},'金銀卡':{progress:0,monthTarget:0.0},'美容實作':{progress:170,monthTarget:54.9},'有效來客':{progress:104,monthTarget:33.5},'加購率':{progress:127,actual:25.3,target:20.0}}},
+    {name:'彰化中正店',type:'大型店',revProgress:90.5,revCumulative:411429,psd:4.1,revMom:-10,margin:34.0,marginAvg:34.4,ownShare:16.5,ownShareMom:-4.6,visitors:433,tasks:{'自營保健':{progress:54,monthTarget:17.4},'金銀卡':{progress:0,monthTarget:0.0},'美容實作':{progress:117,monthTarget:37.6},'有效來客':{progress:99,monthTarget:32.0},'加購率':{progress:101,actual:20.2,target:20.0}}},
+    {name:'斗六民生南店',type:'小型店',revProgress:92.7,revCumulative:373605,psd:3.7,revMom:-11,margin:38.8,marginAvg:36.4,ownShare:24.4,ownShareMom:0.6,visitors:419,tasks:{'自營保健':{progress:135,monthTarget:43.7},'金銀卡':{progress:0,monthTarget:0.0},'美容實作':{progress:155,monthTarget:50.1},'有效來客':{progress:116,monthTarget:37.5},'加購率':{progress:110,actual:22.0,target:20.0}}},
+    {name:'麥寮中興店',type:'小型店',revProgress:93.1,revCumulative:310419,psd:3.1,revMom:1,margin:35.3,marginAvg:34.9,ownShare:19.5,ownShareMom:-1.7,visitors:383,tasks:{'自營保健':{progress:105,monthTarget:33.9},'金銀卡':{progress:155,monthTarget:50.0},'美容實作':{progress:null,monthTarget:null},'有效來客':{progress:94,monthTarget:30.3},'加購率':{progress:86,actual:17.3,target:20.0}}},
+    {name:'斗南延平店',type:'小型店',revProgress:97.0,revCumulative:253549,psd:2.5,revMom:2,margin:32.2,marginAvg:34.6,ownShare:27.4,ownShareMom:2.5,visitors:277,tasks:{'自營保健':{progress:72,monthTarget:23.3},'金銀卡':{progress:155,monthTarget:50.0},'美容實作':{progress:231,monthTarget:74.6},'有效來客':{progress:102,monthTarget:32.8},'加購率':{progress:85,actual:17.0,target:20.0}}},
+    {name:'北港民享店',type:'大型店',revProgress:98.5,revCumulative:744433,psd:7.4,revMom:10,margin:32.4,marginAvg:31.7,ownShare:24.2,ownShareMom:2.3,visitors:917,tasks:{'自營保健':{progress:149,monthTarget:47.9},'金銀卡':{progress:116,monthTarget:37.5},'美容實作':{progress:null,monthTarget:null},'有效來客':{progress:104,monthTarget:33.5},'加購率':{progress:110,actual:22.0,target:20.0}}},
+    {name:'虎尾林森店',type:'小型店',revProgress:104.6,revCumulative:382537,psd:3.8,revMom:-18,margin:35.8,marginAvg:35.5,ownShare:22.9,ownShareMom:-5.7,visitors:436,tasks:{'自營保健':{progress:179,monthTarget:57.6},'金銀卡':{progress:44,monthTarget:14.3},'美容實作':{progress:null,monthTarget:null},'有效來客':{progress:99,monthTarget:32.0},'加購率':{progress:104,actual:20.7,target:20.0}}},
+    {name:'和美彰美店',type:'標準型店',revProgress:107.1,revCumulative:725320,psd:7.3,revMom:-6,margin:36.0,marginAvg:35.2,ownShare:21.4,ownShareMom:-0.9,visitors:875,tasks:{'自營保健':{progress:65,monthTarget:21.0},'金銀卡':{progress:72,monthTarget:23.1},'美容實作':{progress:142,monthTarget:45.8},'有效來客':{progress:108,monthTarget:34.7},'加購率':{progress:117,actual:23.5,target:20.0}}},
+    {name:'北斗中華店',type:'標準型店',revProgress:108.0,revCumulative:289159,psd:2.9,revMom:24,margin:37.7,marginAvg:37.8,ownShare:32.0,ownShareMom:6.7,visitors:319,tasks:{'自營保健':{progress:66,monthTarget:21.4},'金銀卡':{progress:0,monthTarget:0.0},'美容實作':{progress:null,monthTarget:null},'有效來客':{progress:93,monthTarget:30.0},'加購率':{progress:114,actual:22.9,target:20.0}}},
+    {name:'溪湖彰水店',type:'小型店',revProgress:122.4,revCumulative:363310,psd:3.6,revMom:7,margin:33.3,marginAvg:34.2,ownShare:26.8,ownShareMom:3.6,visitors:424,tasks:{'自營保健':{progress:65,monthTarget:20.8},'金銀卡':{progress:52,monthTarget:16.7},'美容實作':{progress:181,monthTarget:58.4},'有效來客':{progress:112,monthTarget:36.2},'加購率':{progress:102,actual:20.4,target:20.0}}}
+  ]
+};
+
+/* ---------- 全域狀態 ---------- */
+var state = {
+  demo: !API_URL,
+  passcode: '',
+  periods: [],          // 期別清單（依數據列出現順序）
+  periodData: {},       // period -> {dataAsOf, dayOfMonth, daysInMonth, stores:[...]}
+  fillRows: [],         // 回填列（物件陣列，中文欄名）
+  summaryRows: [],      // 總結列
+  currentPeriod: '',
+  view: 'overview',     // overview | store | class
+  currentStore: ''
+};
+
+/* ---------- 工具 ---------- */
+function $(id) { return document.getElementById(id); }
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function num(v) {
+  if (v === '' || v == null) return null;
+  var n = Number(v);
+  return isNaN(n) ? null : n;
+}
+function fmtInt(n) {
+  if (n == null || isNaN(n)) return '—';
+  return Math.round(n).toLocaleString('en-US');
+}
+function fmtPct(n, digits) {
+  if (n == null || isNaN(n)) return '—';
+  return n.toFixed(digits == null ? 1 : digits) + '%';
+}
+function fmtSigned(n, suffix) {
+  if (n == null || isNaN(n)) return '—';
+  var s = (n > 0 ? '+' : '') + n;
+  return s + (suffix || '');
+}
+function toast(msg) {
+  var t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(function () { t.classList.remove('show'); }, 2600);
+}
+function copyText(text, okMsg) {
+  function done() { toast(okMsg || '已複製'); }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+  } else { fallbackCopy(text); done(); }
+}
+function fallbackCopy(text) {
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); } catch (e) { /* ignore */ }
+  document.body.removeChild(ta);
+}
+
+/* 燈號：進度 <80 紅、80–90 黃、≥90 綠 */
+function lightOf(progress) {
+  if (progress == null) return 'grey';
+  if (progress < 80) return 'red';
+  if (progress < 90) return 'yellow';
+  return 'green';
+}
+function lightLabel(light) {
+  return { red: '紅燈', yellow: '黃燈', green: '綠燈', grey: '無數據' }[light] || '';
+}
+
+/* 客單價 = 累計營收 ÷ 累計來客（四捨五入） */
+function ticketOf(store) {
+  if (!store.visitors) return null;
+  return Math.round(store.revCumulative / store.visitors);
+}
+
+/* 九項 KPI 的目前數值、顯示文字、是否落後（必填） */
+function kpiInfo(store, kpi) {
+  var t = store.tasks;
+  switch (kpi) {
+    case '業績':
+      return { value: store.revProgress, display: fmtPct(store.revProgress),
+        sub: '累計營收 ' + fmtInt(store.revCumulative) + ' 元',
+        lagging: store.revProgress != null && store.revProgress < 90,
+        light: lightOf(store.revProgress) };
+    case '自營保健品':
+      return taskKpi(t['自營保健']);
+    case '金銀卡':
+      return taskKpi(t['金銀卡']);
+    case '美容實作':
+      return taskKpi(t['美容實作']);
+    case '有效來客':
+      return taskKpi(t['有效來客']);
+    case '加購率': {
+      var a = t['加購率'];
+      return { value: a.actual, display: fmtPct(a.actual),
+        sub: '目標 ' + fmtPct(a.target, 1) + '｜進度 ' + fmtPct(a.progress, 0),
+        lagging: a.actual != null && a.actual < THRESHOLDS.addOn,
+        light: a.actual == null ? 'grey' : (a.actual >= THRESHOLDS.addOn ? 'green' : (a.actual >= 18 ? 'yellow' : 'red')) };
+    }
+    case '毛利率':
+      return { value: store.margin, display: fmtPct(store.margin),
+        sub: '門檻 ' + THRESHOLDS.margin + '%｜9–11月均 ' + fmtPct(store.marginAvg),
+        lagging: store.margin != null && store.margin < THRESHOLDS.margin,
+        light: store.margin == null ? 'grey' : (store.margin >= THRESHOLDS.margin ? 'green' : 'red') };
+    case '自營佔比':
+      return { value: store.ownShare, display: fmtPct(store.ownShare),
+        sub: '門檻 ' + THRESHOLDS.ownShare + '%｜MoM ' + fmtSigned(store.ownShareMom, 'pp'),
+        lagging: store.ownShare != null && store.ownShare < THRESHOLDS.ownShare,
+        light: store.ownShare == null ? 'grey' : (store.ownShare >= THRESHOLDS.ownShare ? 'green' : 'red') };
+    case '客單價': {
+      var tk = ticketOf(store);
+      return { value: tk, display: tk == null ? '—' : fmtInt(tk) + ' 元',
+        sub: '門檻 ' + THRESHOLDS.ticket + ' 元（累計營收÷累計來客）',
+        lagging: tk != null && tk < THRESHOLDS.ticket,
+        light: tk == null ? 'grey' : (tk >= THRESHOLDS.ticket ? 'green' : 'red') };
+    }
+  }
+  return { value: null, display: '—', sub: '', lagging: false, light: 'grey' };
+}
+function taskKpi(task) {
+  if (!task || task.progress == null) {
+    return { value: null, display: '—', sub: '無數據', lagging: false, light: 'grey' };
+  }
+  return { value: task.progress, display: fmtPct(task.progress, 0),
+    sub: '月目標達成 ' + fmtPct(task.monthTarget),
+    lagging: task.progress < 90, light: lightOf(task.progress) };
+}
+
+/* ---------- 後台資料轉換 ---------- */
+/* 數據分頁列（中文欄名）→ 內部 store 物件，並依期別分組 */
+function ingestBackend(payload) {
+  state.periods = [];
+  state.periodData = {};
+  (payload.data || []).forEach(function (r) {
+    var period = String(r['期別'] || '').trim();
+    if (!period) return;
+    if (!state.periodData[period]) {
+      state.periodData[period] = {
+        dataAsOf: String(r['數據日期'] || ''),
+        dayOfMonth: num(r['第幾天']),
+        daysInMonth: num(r['當月天數']),
+        stores: []
+      };
+      state.periods.push(period);
+    }
+    state.periodData[period].stores.push({
+      name: String(r['門市'] || ''),
+      type: String(r['店型'] || ''),
+      revProgress: num(r['營收進度達成%']),
+      revCumulative: num(r['累計營收']),
+      psd: num(r['營收PSD(萬/日)']),
+      revMom: num(r['營收MoM%']),
+      margin: num(r['毛利率%']),
+      marginAvg: num(r['9-11月毛利率均%']),
+      ownShare: num(r['自營佔比%']),
+      ownShareMom: num(r['自營佔比MoM(pp)']),
+      visitors: num(r['累計來客']),
+      tasks: {
+        '自營保健': { progress: num(r['自營保健進度%']), monthTarget: num(r['自營保健月目標%']) },
+        '金銀卡': { progress: num(r['金銀卡進度%']), monthTarget: num(r['金銀卡月目標%']) },
+        '美容實作': { progress: num(r['美容進度%']), monthTarget: num(r['美容月目標%']) },
+        '有效來客': { progress: num(r['有效來客進度%']), monthTarget: num(r['有效來客月目標%']) },
+        '加購率': { progress: num(r['加購率進度%']), actual: num(r['加購率實際%']), target: num(r['加購率目標%']) }
+      }
+    });
+  });
+  state.fillRows = payload.fill || [];
+  state.summaryRows = payload.summary || [];
+  state.currentPeriod = state.periods[state.periods.length - 1] || '';
+}
+
+function ingestDemo() {
+  state.periods = [DEMO.period];
+  state.periodData = {};
+  state.periodData[DEMO.period] = {
+    dataAsOf: DEMO.dataAsOf, dayOfMonth: DEMO.dayOfMonth,
+    daysInMonth: DEMO.daysInMonth, stores: DEMO.stores
+  };
+  state.fillRows = [];
+  state.summaryRows = [];
+  state.currentPeriod = DEMO.period;
+}
+
+/* ---------- 回填 / 總結查詢 ---------- */
+function fillRow(period, storeName, kpi) {
+  for (var i = 0; i < state.fillRows.length; i++) {
+    var r = state.fillRows[i];
+    if (String(r['期別']) === period && String(r['門市']) === storeName && String(r['檢討項目']) === kpi) return r;
+  }
+  return null;
+}
+function summaryRow(period, storeName) {
+  for (var i = 0; i < state.summaryRows.length; i++) {
+    var r = state.summaryRows[i];
+    if (String(r['期別']) === period && String(r['門市']) === storeName) return r;
+  }
+  return null;
+}
+function prevPeriodOf(period) {
+  var idx = state.periods.indexOf(period);
+  return idx > 0 ? state.periods[idx - 1] : null;
+}
+
+/* 必填項目是否填完：主因、改善做法、數字目標、負責人、下次檢核日期 */
+function fillItemDone(row) {
+  if (!row) return false;
+  return ['主因說明', '改善做法', '數字目標', '負責人', '下次檢核日期'].every(function (f) {
+    return String(row[f] || '').trim() !== '';
+  });
+}
+/* 門市完成狀態：{status:'done'|'empty'|'partial', missing:n, required:n} */
+function storeCompletion(period, store) {
+  var required = 0, doneCount = 0, anyFilled = false;
+  KPI_NAMES.forEach(function (kpi) {
+    var info = kpiInfo(store, kpi);
+    var row = fillRow(period, store.name, kpi);
+    if (row && (String(row['主因說明'] || '').trim() || String(row['改善做法'] || '').trim())) anyFilled = true;
+    if (info.lagging) {
+      required++;
+      if (fillItemDone(row)) doneCount++;
+    }
+  });
+  if (required === 0 || doneCount === required) return { status: 'done', missing: 0, required: required };
+  if (!anyFilled && doneCount === 0) return { status: 'empty', missing: required, required: required };
+  return { status: 'partial', missing: required - doneCount, required: required };
+}
+function completionBadge(comp) {
+  if (comp.status === 'done') return '<span class="badge green">✅ 檢討完成</span>';
+  if (comp.status === 'empty') return '<span class="badge red">尚未填寫</span>';
+  return '<span class="badge yellow">尚缺 ' + comp.missing + ' 項必填</span>';
+}
+
+/* ---------- 全區總覽 ---------- */
+function renderOverview() {
+var period = state.currentPeriod;
+var pd = state.periodData[period];
+if (!pd) { $('main').innerHTML = '<div class="card">尚無數據</div>'; return;}
+var stores = pd.stores.slice().sort(function (a, b) {
+return (a.revProgress == null? 999: a.revProgress) - (b.revProgress == null? 999: b.revProgress);
+});
+var timeProgress = (pd.dayOfMonth && pd.daysInMonth)? pd.dayOfMonth / pd.daysInMonth: null;
+
+/* 全區營收進度 = 全區累計 ÷ 全區到期應達成（各店累計÷進度%反推加總） */
+var totalRev = 0, totalDue = 0;
+stores.forEach(function (s) {
+if (s.revCumulative!= null && s.revProgress) {
+totalRev += s.revCumulative;
+totalDue += s.revCumulative / (s.revProgress / 100);
+}
+});
+var regionProgress = totalDue? (totalRev / totalDue * 100): null;
+
+var lightCount = { red: 0, yellow: 0, green: 0};
+stores.forEach(function (s) { var l = lightOf(s.revProgress); if (lightCount[l]!= null) lightCount[l]++;});
+
+var completions = {};
+var doneStores = 0;
+stores.forEach(function (s) {
+completions[s.name] = storeCompletion(period, s);
+if (completions[s.name].status === 'done') doneStores++;
+});
+
+var taskBadCount = {};
+TASK_NAMES.forEach(function (t) {
+taskBadCount[t] = stores.filter(function (s) {
+var p = s.tasks[t].progress;
+return p!= null && p < 80;
+}).length;
+});
+
+var html = '';
+
+/* 期別選擇 */
+html += '<div class="card"><div class="flex-row">'
++ '<div style="flex:1; min-width:200px"><label class="flabel" style="margin-top:0">檢討期別</label>'
++ '<select id="periodSelect">'
++ state.periods.map(function (p) {
+return '<option value="' + esc(p) + '"' + (p === period? ' selected': '') + '>' + esc(p) + '</option>';
+}).join('')
++ '</select></div>'
++ '<div class="muted">數據日期：' + esc(pd.dataAsOf)
++ (pd.dayOfMonth? '（第 ' + pd.dayOfMonth + '/' + pd.daysInMonth + ' 天）': '') + '</div>'
++ '</div></div>';
+
+/* 全區大字卡 */
+html += '<div class="card"><h2>全區營收進度達成率</h2>'
++ '<div class="big-num" style="color:var(--' + lightOf(regionProgress) + ')">' + fmtPct(regionProgress) + '</div>'
++ '<div class="muted">全區累計營收 ' + fmtInt(totalRev) + ' 元｜到期應達成 ' + fmtInt(totalDue) + ' 元</div>'
++ '<div class="stat-grid">'
++ statBox(timeProgress == null? '—': fmtPct(timeProgress * 100), '時間進度')
++ statBox('🔴 ' + lightCount.red + ' 店', '紅燈（<80%）')
++ statBox('🟡 ' + lightCount.yellow + ' 店', '黃燈（80–90%）')
++ statBox('🟢 ' + lightCount.green + ' 店', '綠燈（≥90%）')
++ statBox(doneStores + ' / ' + stores.length, '檢討完成')
++ '</div>'
++ '<h3>五大任務進度 &lt;80% 店數</h3><div class="stat-grid">'
++ TASK_NAMES.map(function (t) {
+return statBox(taskBadCount[t] + ' 店', t);
+}).join('')
++ '</div></div>';
+
+/* 月底預估表 */
+html += '<div class="card"><h2>月底預估（預估未達標門市）</h2>';
+if (timeProgress) {
+var remainDays = pd.daysInMonth - pd.dayOfMonth;
+var forecast = stores.map(function (s) {
+if (!s.revProgress || s.revCumulative == null) return null;
+var monthTarget = s.revCumulative / ((s.revProgress / 100) * timeProgress);
+var estRevenue = s.revCumulative / timeProgress;
+var estPct = estRevenue / monthTarget * 100;
+return {
+name: s.name, estRevenue: estRevenue, estPct: estPct,
+gap: monthTarget - estRevenue,
+dailyNeed: remainDays > 0? (monthTarget - s.revCumulative) / remainDays: null
+};
+}).filter(function (f) { return f && f.estPct < 100;})
+.sort(function (a, b) { return a.estPct - b.estPct;});
+if (forecast.length) {
+html += '<div class="table-scroll"><table><tr><th>門市</th><th>預估月底營收</th><th>預估達成</th><th>預估缺口</th><th>剩餘每日需做</th></tr>'
++ forecast.map(function (f) {
+return '<tr><td>' + esc(f.name) + '</td><td>' + fmtInt(f.estRevenue) + '</td>'
++ '<td class="' + (f.estPct < 90? 'neg': '') + '">' + fmtPct(f.estPct) + '</td>'
++ '<td>' + fmtInt(f.gap) + '</td><td>' + fmtInt(f.dailyNeed) + '</td></tr>';
+}).join('')
++ '</table></div><p class="muted mt">預估月底營收＝累計÷時間進度；月目標由累計÷（進度%×時間進度）反推；剩餘每日需做＝（月目標－累計）÷剩餘 ' + remainDays + ' 天。</p>';
+} else {
+html += '<p class="muted">全區門市預估皆可達標 🎉</p>';
+}
+} else {
+html += '<p class="muted">缺時間進度資料，無法預估。</p>';
+}
+html += '</div>';
+
+/* 標竿店做法分享 */
+html += '<div class="card"><h2>🏆 標竿店做法分享</h2>';
+var shares = [];
+stores.forEach(function (s) {
+KPI_NAMES.forEach(function (kpi) {
+var info = kpiInfo(s, kpi);
+var row = fillRow(period, s.name, kpi);
+var action = row? String(row['改善做法'] || '').trim(): '';
+var isBenchmark = (kpi === '業績' || TASK_NAMES.indexOf(kpi) >= 0 || kpi === '自營保健品')
+? (info.value!= null && info.value >= 100 && kpi!== '加購率')
+: false;
+if (kpi === '加購率') isBenchmark = info.value!= null && info.value >= THRESHOLDS.addOn;
+if (isBenchmark && action) shares.push({ store: s.name, kpi: kpi, display: info.display, action: action});
+});
+});
+if (shares.length) {
+html += shares.map(function (sh) {
+return '<div class="track-item"><b>' + esc(sh.store) + '</b>｜' + esc(sh.kpi)
++ ' <span class="badge green">' + esc(sh.display) + '</span>'
++ '<div style="margin-top:6px">' + esc(sh.action) + '</div></div>';
+}).join('');
+} else {
+html += '<p class="muted">尚無標竿店分享（進度 ≥100% 的項目填寫改善做法後會自動彙整到這裡）。</p>';
+}
+html += '</div>';
+
+/* 全區專案 */
+var cardZero = stores.filter(function (s) { return s.tasks['金銀卡'].progress === 0;})
+.map(function (s) { return s.name;});
+var marginBad = stores.filter(function (s) { return s.margin!= null && s.margin < THRESHOLDS.margin;});
+html += '<div class="card"><h2>全區專案</h2>'
++ '<h3>金銀卡推廣</h3>'
++ '<div class="table-scroll"><table><tr><th>門市</th><th>進度</th><th>月目標達成</th></tr>'
++ stores.map(function (s) {
+var p = s.tasks['金銀卡'].progress;
+return '<tr><td>' + esc(s.name) + '</td><td class="' + (p!= null && p < 80? 'neg': (p >= 100? 'pos': '')) + '">'
++ fmtPct(p, 0) + '</td><td>' + fmtPct(s.tasks['金銀卡'].monthTarget) + '</td></tr>';
+}).join('')
++ '</table></div>'
++ '<p class="mt">' + (cardZero.length
+? '⚠️ 進度 0% 門市：<b>' + cardZero.map(esc).join('、') + '</b>'
+: '✅ 無 0% 門市') + '</p>'
++ '<h3>毛利率改善（未達 ' + THRESHOLDS.margin + '%）</h3>';
+if (marginBad.length) {
+html += '<div class="table-scroll"><table><tr><th>門市</th><th>本期毛利率</th><th>9–11月均</th><th>判斷</th></tr>'
++ marginBad.map(function (s) {
+var judge = (s.marginAvg!= null && s.marginAvg < THRESHOLDS.margin)
+? '長期偏低'
+: '本月下滑 ' + (s.marginAvg!= null? (s.marginAvg - s.margin).toFixed(1): '—') + ' pp';
+return '<tr><td>' + esc(s.name) + '</td><td class="neg">' + fmtPct(s.margin) + '</td><td>'
++ fmtPct(s.marginAvg) + '</td><td style="text-align:left">' + judge + '</td></tr>';
+}).join('')
++ '</table></div>';
+} else {
+html += '<p class="muted">全區毛利率皆達門檻。</p>';
+}
+html += '</div>';
+
+/* LINE 佈達 */
+html += '<div class="card"><h2>📣 LINE 佈達文字</h2>'
++ '<p class="muted" style="margin-bottom:10px">一鍵產生提醒店長回填的訊息，複製後貼到 LINE 群。</p>'
++ '<button class="btn" id="lineBtn">產生並複製佈達文字</button></div>';
+
+/* 13 店卡片牆 */
+html += '<h2 style="margin:6px 2px 12px; font-size:17px">門市檢討（紅燈優先）</h2><div class="store-grid">';
+stores.forEach(function (s) {
+var light = lightOf(s.revProgress);
+var comp = completions[s.name];
+html += '<div class="store-card ' + light + '" data-store="' + esc(s.name) + '">'
++ '<div class="store-head"><span class="name">' + esc(s.name) + '</span>'
++ '<span class="type">' + esc(s.type) + '</span>'
++ '<span class="badge ' + light + '">' + lightLabel(light) + '</span>'
++ (s.revProgress!= null && s.revProgress < 90? '<span class="badge dark">未達標檢討</span>': '')
++ '</div>'
++ '<div class="flex-row" style="align-items:baseline; gap:8px">'
++ '<span style="font-size:30px; font-weight:800; color:var(--' + light + ')">' + fmtPct(s.revProgress) + '</span>'
++ '<span class="muted">營收進度</span></div>'
++ '<div class="store-metrics">'
++ '<span>累計 <b>' + fmtInt(s.revCumulative) + '</b></span>'
++ '<span>PSD <b>' + (s.psd == null? '—': s.psd.toFixed(1) + '萬/日') + '</b></span>'
++ '<span>MoM <b class="' + (s.revMom < 0? 'neg': 'pos') + '">' + fmtSigned(s.revMom, '%') + '</b></span>'
++ '<span>毛利率 <b>' + fmtPct(s.margin) + '</b></span>'
++ '<span>自營佔比 <b>' + fmtPct(s.ownShare) + '</b></span>'
++ '<span>來客 <b>' + fmtInt(s.visitors) + '</b></span>'
++ '</div>'
++ '<div class="task-row">'
++ TASK_NAMES.map(function (t) {
+var p = s.tasks[t].progress;
+var cls = p == null? 'none': (p < 80? 'bad': (p >= 100? 'good': ''));
+return '<div class="task-cell ' + cls + '"><div class="tk">' + t + '</div>'
++ '<div class="tv">' + (p == null? '—': fmtPct(p, 0)) + '</div></div>';
+}).join('')
++ '</div>'
++ '<div class="done-line">' + completionBadge(comp) + '</div>'
++ '</div>';
+});
+html += '</div>';
+
+$('main').innerHTML = html;
+
+$('periodSelect').addEventListener('change', function () {
+state.currentPeriod = this.value;
+renderOverview();
+window.scrollTo(0, 0);
+});
+$('lineBtn').addEventListener('click', function () {
+copyText(buildLineMessage(period, pd, stores, completions), '佈達文字已複製，貼到 LINE 群即可');
+});
+Array.prototype.forEach.call(document.querySelectorAll('.store-card'), function (el) {
+el.addEventListener('click', function () {
+state.currentStore = el.getAttribute('data-store');
+state.view = 'store';
+renderStore();
+window.scrollTo(0, 0);
+});
+});
+}
+
+function statBox(v, k) {
+return '<div class="stat"><div class="v">' + v + '</div><div class="k">' + k + '</div></div>';
+}
+
+function buildLineMessage(period, pd, stores, completions) {
+var notDone = stores.filter(function (s) { return completions[s.name].status!== 'done';})
+.map(function (s) { return s.name;});
+var deadline = '';
+if (pd.dataAsOf) {
+var d = new Date(pd.dataAsOf + 'T00:00:00');
+if (!isNaN(d)) {
+d.setDate(d.getDate() + 1);
+deadline = (d.getMonth() + 1) + '/' + d.getDate() + ' 打烊前';
+}
+}
+var lines = [];
+lines.push('【五日檢討回填提醒】' + period);
+lines.push('數據日期：' + pd.dataAsOf + '（第 ' + pd.dayOfMonth + '/' + pd.daysInMonth + ' 天）');
+if (notDone.length) {
+lines.push('尚未完成回填：' + notDone.join('、'));
+lines.push('請以上門市於' + (deadline || '資料日隔天打烊前') + '完成檢討回填：落後項目必填落後原因、主因說明、改善做法、數字目標、負責人與下次檢核日期。');
+} else {
+lines.push('13 店皆已完成回填，謝謝大家。');
+}
+lines.push('回填連結：' + location.href.split('#')[0]);
+return lines.join('\n');
+}
+
+/* ---------- 門市檢討頁 ---------- */
+function renderStore() {
+  var period = state.currentPeriod;
+  var pd = state.periodData[period];
+  var store = null;
+  pd.stores.forEach(function (s) { if (s.name === state.currentStore) store = s; });
+  if (!store) { state.view = 'overview'; renderOverview(); return; }
+  var light = lightOf(store.revProgress);
+  var comp = storeCompletion(period, store);
+  var summary = summaryRow(period, store.name) || {};
+  var prevPeriod = prevPeriodOf(period);
+
+  var html = '<button class="btn ghost small" id="backBtn">← 回全區總覽</button>'
+    + '<div class="card mt"><div class="store-head">'
+    + '<span class="name" style="font-size:20px; font-weight:800">' + esc(store.name) + '</span>'
+    + '<span class="type">' + esc(store.type) + '</span>'
+    + '<span class="badge ' + light + '">' + lightLabel(light) + '</span>'
+    + (store.revProgress != null && store.revProgress < 90 ? '<span class="badge dark">未達標檢討</span>' : '')
+    + '</div>'
+    + '<div class="flex-row" style="align-items:baseline; gap:8px; margin-top:6px">'
+    + '<span style="font-size:34px; font-weight:800; color:var(--' + light + ')">' + fmtPct(store.revProgress) + '</span>'
+    + '<span class="muted">營收進度｜' + esc(period) + '｜數據 ' + esc(pd.dataAsOf) + '</span></div>'
+    + '<div class="store-metrics">'
+    + '<span>累計營收 <b>' + fmtInt(store.revCumulative) + '</b></span>'
+    + '<span>PSD <b>' + (store.psd == null ? '—' : store.psd.toFixed(1) + '萬/日') + '</b></span>'
+    + '<span>營收MoM <b class="' + (store.revMom < 0 ? 'neg' : 'pos') + '">' + fmtSigned(store.revMom, '%') + '</b></span>'
+    + '<span>累計來客 <b>' + fmtInt(store.visitors) + '</b></span>'
+    + '<span>客單價 <b>' + fmtInt(ticketOf(store)) + ' 元</b></span>'
+    + '</div>'
+    + '<div class="done-line">' + completionBadge(comp) + '</div>'
+    + '</div>';
+
+  /* 上期行動追蹤 */
+  html += '<div class="card"><h2>上期行動追蹤</h2>';
+  var prevActions = [];
+  if (prevPeriod) {
+    KPI_NAMES.forEach(function (kpi) {
+      var r = fillRow(prevPeriod, store.name, kpi);
+      var action = r ? String(r['改善做法'] || '').trim() : '';
+      if (action) prevActions.push({ kpi: kpi, action: action, target: String(r['數字目標'] || '') });
+    });
+  }
+  var trackSaved = parseTrack(summary['上期行動追蹤']);
+  if (!prevPeriod) {
+    html += '<p class="muted">尚無上期數據。</p>';
+  } else if (!prevActions.length) {
+    html += '<p class="muted">上期（' + esc(prevPeriod) + '）未填改善行動。</p>';
+  } else {
+    html += prevActions.map(function (pa, i) {
+      var saved = trackSaved.filter(function (t) { return t.item === pa.kpi; })[0] || {};
+      return '<div class="track-item" data-track-item="' + esc(pa.kpi) + '">'
+        + '<b>' + esc(pa.kpi) + '</b>（上期承諾）'
+        + '<div style="margin:6px 0">' + esc(pa.action)
+        + (pa.target ? '<br><span class="muted">數字目標：' + esc(pa.target) + '</span>' : '') + '</div>'
+        + '<label class="flabel">目前狀態</label>'
+        + '<select class="track-status">'
+        + TRACK_STATUS.map(function (st) {
+            return '<option value="' + st + '"' + (saved.status === st ? ' selected' : '') + '>' + st + '</option>';
+          }).join('')
+        + '</select>'
+        + '<label class="flabel">目前進度／卡住原因</label>'
+        + '<textarea class="track-note" placeholder="進度到哪、卡在哪">' + esc(saved.note || '') + '</textarea>'
+        + '</div>';
+    }).join('');
+  }
+  html += '</div>';
+
+  /* 九項 KPI */
+  html += '<div class="card"><h2>九項 KPI 檢討</h2>'
+    + '<p class="muted" style="margin-bottom:12px">落後項目必填；達標項目可選填說明。美容實作無數據顯示「—」，不列必填。</p>';
+  KPI_NAMES.forEach(function (kpi) {
+    var info = kpiInfo(store, kpi);
+    var row = fillRow(period, store.name, kpi) || {};
+    var reasons = String(row['落後原因分類'] || '').split(/[、,，]/).map(function (x) { return x.trim(); });
+    var fields = '<label class="flabel">落後原因分類（可複選）</label>'
+      + '<div class="check-row">'
+      + REASON_OPTIONS.map(function (opt) {
+          return '<label><input type="checkbox" class="f-reason" value="' + opt + '"'
+            + (reasons.indexOf(opt) >= 0 ? ' checked' : '') + '>' + opt + '</label>';
+        }).join('')
+      + '</div>'
+      + '<label class="flabel">主因說明' + (info.lagging ? '（必填）' : '') + '</label>'
+      + '<textarea class="f-cause" placeholder="為什麼落後，講具體事實">' + esc(row['主因說明'] || '') + '</textarea>'
+      + '<label class="flabel">改善做法（做什麼、怎麼做、做到多少）' + (info.lagging ? '（必填）' : '') + '</label>'
+      + '<textarea class="f-action" placeholder="具體行動，不要寫口號">' + esc(row['改善做法'] || '') + '</textarea>'
+      + '<label class="flabel">數字目標' + (info.lagging ? '（必填）' : '') + '</label>'
+      + '<input type="text" class="f-target" placeholder="例：下期進度拉到 95%" value="' + esc(row['數字目標'] || '') + '">'
+      + '<label class="flabel">負責人' + (info.lagging ? '（必填）' : '') + '</label>'
+      + '<input type="text" class="f-owner" placeholder="負責人姓名" value="' + esc(row['負責人'] || '') + '">'
+      + '<label class="flabel">下次檢核日期' + (info.lagging ? '（必填）' : '') + '</label>'
+      + '<input type="date" class="f-checkdate" value="' + esc(String(row['下次檢核日期'] || '').slice(0, 10)) + '">';
+
+    html += '<div class="kpi-card ' + info.light + '" data-kpi="' + esc(kpi) + '">'
+      + '<div class="kpi-head"><span class="kname">' + esc(kpi) + '</span>'
+      + (info.lagging ? '<span class="badge red">落後・必填</span>'
+          : (info.value == null ? '<span class="badge grey">無數據</span>' : '<span class="badge green">達標</span>'))
+      + '<span class="kval" style="color:var(--' + (info.light === 'grey' ? 'muted' : info.light) + ')">' + esc(info.display) + '</span></div>'
+      + '<div class="kpi-sub">' + esc(info.sub) + '</div>';
+    if (info.lagging) {
+      html += fields;
+    } else if (info.value != null) {
+      var hasContent = String(row['主因說明'] || '').trim() || String(row['改善做法'] || '').trim();
+      html += '<details class="opt"' + (hasContent ? ' open' : '') + '><summary>寫說明（選填）</summary>' + fields + '</details>';
+    }
+    html += '</div>';
+  });
+  html += '</div>';
+
+  /* 總結區 */
+  html += '<div class="card"><h2>門市總結</h2>'
+    + '<label class="flabel">門市總結</label>'
+    + '<textarea id="sumText" placeholder="本期整體狀況與下期重點">' + esc(summary['門市總結'] || '') + '</textarea>'
+    + '<label class="flabel">需要區經理協助的事項</label>'
+    + '<textarea id="sumHelp" placeholder="需要區經理協助什麼">' + esc(summary['需要區經理協助的事項'] || '') + '</textarea>'
+    + '<label class="flabel">區經理回覆（區經理填）</label>'
+    + '<textarea id="sumReply" placeholder="區經理回覆">' + esc(summary['區經理回覆'] || '') + '</textarea>'
+    + '<div class="mt flex-row"><button class="btn" id="saveBtn">儲存檢討</button>'
+    + (state.demo ? '<span class="muted">展示模式：儲存不會寫入後台</span>' : '')
+    + '</div></div>';
+
+  /* 歷史走勢 */
+  html += '<div class="card"><h2>歷史走勢</h2>' + historyTable(store.name) + '</div>';
+
+  $('main').innerHTML = html;
+  $('backBtn').addEventListener('click', function () {
+    state.view = 'overview';
+    renderOverview();
+    window.scrollTo(0, 0);
+  });
+  $('saveBtn').addEventListener('click', function () { saveStore(period, store); });
+}
+
+function parseTrack(raw) {
+  if (!raw) return [];
+  try {
+    var v = JSON.parse(raw);
+    return Array.isArray(v) ? v : [];
+  } catch (e) { return []; }
+}
+
+/* 歷史走勢表：各期營收進度與五大任務進度，含與上期 pp 變化 */
+function historyTable(storeName) {
+  if (state.periods.length < 2) {
+    return '<p class="muted">尚無上期數據（目前只有 ' + esc(state.periods[0] || '') + ' 一期，下一期起顯示對照）。</p>';
+  }
+  var rowsDef = [{ label: '營收進度', get: function (s) { return s.revProgress; } }]
+    .concat(TASK_NAMES.map(function (t) {
+      return { label: t, get: function (s) { return s.tasks[t].progress; } };
+    }));
+  var html = '<div class="table-scroll"><table><tr><th>項目</th>'
+    + state.periods.map(function (p) { return '<th>' + esc(p) + '</th>'; }).join('') + '</tr>';
+  rowsDef.forEach(function (rd) {
+    html += '<tr><td>' + rd.label + '</td>';
+    var prevVal = null;
+    state.periods.forEach(function (p) {
+      var st = null;
+      state.periodData[p].stores.forEach(function (s) { if (s.name === storeName) st = s; });
+      var v = st ? rd.get(st) : null;
+      var delta = '';
+      if (v != null && prevVal != null) {
+        var d = v - prevVal;
+        delta = ' <span class="' + (d >= 0 ? 'pos' : 'neg') + '">(' + fmtSigned(Math.round(d * 10) / 10, 'pp') + ')</span>';
+      }
+      html += '<td>' + (v == null ? '—' : fmtPct(v, 0)) + delta + '</td>';
+      if (v != null) prevVal = v;
+    });
+    html += '</tr>';
+  });
+  return html + '</table></div>';
+}
+
+/* ---------- 儲存 ---------- */
+function collectStoreRows(period, store) {
+  var fill = [];
+  Array.prototype.forEach.call(document.querySelectorAll('.kpi-card'), function (card) {
+    var kpi = card.getAttribute('data-kpi');
+    var info = kpiInfo(store, kpi);
+    function val(sel) {
+      var el = card.querySelector(sel);
+      return el ? el.value.trim() : '';
+    }
+    var reasons = [];
+    Array.prototype.forEach.call(card.querySelectorAll('.f-reason:checked'), function (cb) {
+      reasons.push(cb.value);
+    });
+    var row = {
+      '期別': period,
+      '門市': store.name,
+      '檢討項目': kpi,
+      '目前數值': info.value == null ? '' : info.value,
+      '是否必填': info.lagging ? '必填' : '選填',
+      '落後原因分類': reasons.join('、'),
+      '主因說明': val('.f-cause'),
+      '改善做法': val('.f-action'),
+      '數字目標': val('.f-target'),
+      '負責人': val('.f-owner'),
+      '下次檢核日期': val('.f-checkdate'),
+      '填寫狀態': ''
+    };
+    row['填寫狀態'] = !info.lagging ? '選填'
+      : (fillItemDone(row) ? '已完成' : '未完成');
+    fill.push(row);
+  });
+
+  var track = [];
+  Array.prototype.forEach.call(document.querySelectorAll('.track-item[data-track-item]'), function (el) {
+    track.push({
+      item: el.getAttribute('data-track-item'),
+      status: el.querySelector('.track-status').value,
+      note: el.querySelector('.track-note').value.trim()
+    });
+  });
+  var now = new Date();
+  var summary = [{
+    '期別': period,
+    '門市': store.name,
+    '門市總結': $('sumText').value.trim(),
+    '需要區經理協助的事項': $('sumHelp').value.trim(),
+    '區經理回覆': $('sumReply').value.trim(),
+    '上期行動追蹤': JSON.stringify(track),
+    '最後更新': now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate())
+      + ' ' + pad2(now.getHours()) + ':' + pad2(now.getMinutes())
+  }];
+  return { fill: fill, summary: summary };
+}
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+function saveStore(period, store) {
+  var rows = collectStoreRows(period, store);
+  if (state.demo) {
+    applyLocalSave(rows);
+    toast('展示模式：已暫存在畫面，未寫入後台');
+    renderStore();
+    return;
+  }
+  var btn = $('saveBtn');
+  btn.disabled = true;
+  btn.textContent = '儲存中…';
+  postToBackend('fill', rows.fill)
+    .then(function () { return postToBackend('summary', rows.summary); })
+    .then(function () {
+      applyLocalSave(rows);
+      toast('已儲存');
+      renderStore();
+    })
+    .catch(function (err) {
+      btn.disabled = false;
+      btn.textContent = '儲存檢討';
+      toast('儲存失敗：' + err.message);
+    });
+}
+
+/* 把剛儲存的內容同步回本機狀態，總覽完成狀態即時更新 */
+function applyLocalSave(rows) {
+  rows.fill.forEach(function (r) {
+    var existing = fillRow(r['期別'], r['門市'], r['檢討項目']);
+    if (existing) { Object.assign(existing, r); } else { state.fillRows.push(r); }
+  });
+  rows.summary.forEach(function (r) {
+    var existing = summaryRow(r['期別'], r['門市']);
+    if (existing) { Object.assign(existing, r); } else { state.summaryRows.push(r); }
+  });
+}
+
+function postToBackend(type, rows) {
+  return fetch(API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ passcode: state.passcode, type: type, rows: rows })
+  }).then(function (res) { return res.json(); })
+    .then(function (json) {
+      if (!json.ok) throw new Error(json.error || '後台錯誤');
+      return json;
+    });
+}
+
+/* ---------- 銷售教室 ---------- */
+var LESSONS = [
+  { title: '自營保健品推廣', intro: '把保健品從「順便賣」變成每位客人必問的一句話。',
+    body: '<p>自營保健品是毛利與回購的關鍵，客人不是不買，是沒被提醒。核心做法是把推薦綁進結帳流程：結帳前依寵物年齡與狀況問一句，而不是等客人自己走到保健品區。</p>'
+      + '<ul><li>結帳必問：看到飼料就問腸胃、看到老犬老貓就問關節與腎臟、換毛季問皮膚毛髮。</li>'
+      + '<li>櫃台放試吃與小包裝體驗組，降低第一次購買門檻，先讓毛孩吃得下去再談大包裝。</li>'
+      + '<li>建立回購提醒：購買當下告知一包吃多久，約好下次回來補貨的時間點。</li>'
+      + '<li>美容與住宿客人離店時，依美容師觀察到的皮膚、耳朵、牙齒狀況做對應推薦。</li></ul>'
+      + '<div class="script"><b>話術：</b>「他今年幾歲了？七歲以後關節開始退化，很多客人會加這一罐保養，一天一顆就好，先帶小罐回去試，他願意吃我們再換大罐。」</div>'
+      + '<p>檢核方式：每天晨會看昨日自營保健成交筆數，沒達標就復盤是哪個時段漏問。</p>' },
+  { title: '金銀卡推廣', intro: '金銀卡賣的不是卡，是讓客人一年都回來找你的理由。',
+    body: '<p>推卡失敗多半是開口太晚或只講價格。正確時機是客人買大包飼料、結帳金額高、或第一次來店印象好的時候，當下算給他聽：今天這筆辦卡先省多少、一年回來幾次就回本。</p>'
+      + '<ul><li>結帳金額達門檻必開口：先講今天立刻省的金額，再講一年的權益。</li>'
+      + '<li>老客回購飼料時提醒續卡優惠，續卡比新辦更容易，別放掉。</li>'
+      + '<li>贈銀卡名單逐一打電話邀約回店體驗，體驗完再談升金卡，不要電話裡硬推。</li>'
+      + '<li>櫃台放一張試算小卡：每月買兩千、一年省多少，讓客人自己看數字。</li></ul>'
+      + '<div class="script"><b>話術：</b>「你今天這筆辦銀卡先折下來，之後每次來都有會員價。你大概一個月來一次的話，不到三個月就回本了，要不要我先幫你開通？」</div>'
+      + '<p>檢核方式：每週看推卡張數與開口率，進度 0% 的店先從「結帳必問」開始練。</p>' },
+  { title: '美容實作提升', intro: '美容業績靠預約排程與回店週期，不是靠等客人上門。',
+    body: '<p>美容實作要穩，關鍵是把客人鎖進固定週期。離店當下就約好下次時間，包月方案把單次消費變成穩定收入，空檔時段用優惠補滿。</p>'
+      + '<ul><li>離店必約下次：依毛孩毛長與品種建議三到四週回來，當場寫進預約表。</li>'
+      + '<li>推包月與次數方案：單次價格換算給客人聽，強調固定美容師了解毛孩狀況。</li>'
+      + '<li>平日空檔推加值服務：護毛、牙齒清潔、足部保養，提高單次實作金額。</li>'
+      + '<li>美容後主動回報狀況並拍照傳給飼主，信任感直接帶動回店與轉介紹。</li></ul>'
+      + '<div class="script"><b>話術：</b>「他毛長得快，我建議三週後回來修一次，毛才不會打結。今天先幫你約好那個週六早上，時間不行再跟我改就好。」</div>'
+      + '<p>檢核方式：看預約回店率與包月占比，空檔超過兩成就要主動打電話邀約老客。</p>' },
+  { title: '有效來客提升', intro: '來客數是所有指標的源頭，先讓人走進來，其他才有機會。',
+    body: '<p>來客下滑通常不是商圈問題，是老客流失沒被發現。先把沉睡客找回來，再用活動與在地曝光拉新客，兩條線一起做。</p>'
+      + '<ul><li>每月撈出三個月沒回來的會員名單，逐一電話或訊息關心毛孩狀況再邀約。</li>'
+      + '<li>門口與櫥窗每週換主題：試吃、量體重、免費健檢諮詢，給路過的人進門理由。</li>'
+      + '<li>在地社群與里民活動曝光：認養會、寵物講座、與附近獸醫院互相轉介。</li>'
+      + '<li>新客第一次來店務必留資料並加會員，否則下次還是陌生客。</li></ul>'
+      + '<div class="script"><b>電話話術：</b>「您好，我是東森寵物○○店，好久沒看到小寶了，他最近還好嗎？這週六我們有免費體重與皮膚檢查，帶他來看看，順便補飼料也有活動。」</div>'
+      + '<p>檢核方式：每週看來客數與新客占比，老客回流名單要有人負責打完。</p>' },
+  { title: '加購率提升', intro: '加購率就是結帳前多問一句的紀律，目標 20% 靠流程不靠運氣。',
+    body: '<p>加購率低於 18% 的店，通常是結帳太快、沒人開口。把加購商品放在結帳動線上，依客人買的主商品配一句對應推薦，每筆交易都問。</p>'
+      + '<ul><li>配對推薦：買飼料配罐頭或零食、買貓砂配除臭、買洗毛精配護毛或梳子。</li>'
+      + '<li>櫃台小物區每週換主題：潔牙、化毛、除蚤，價格帶抓客人不用想就能加的區間。</li>'
+      + '<li>結帳 SOP：掃完主商品先問一句再報總金額，順序不能反過來。</li>'
+      + '<li>晨會公布昨日加購率，低的時段點名復盤，是漏問還是商品沒補齊。</li></ul>'
+      + '<div class="script"><b>話術：</b>「飼料幫你結好了，要不要順便帶一包潔牙骨？最近很多客人搭配著買，一天一根，牙結石比較不會累積。」</div>'
+      + '<p>檢核方式：加購率每日看，連續三天低於 18% 就要調整櫃台陳列與開口話術。</p>' },
+  { title: '毛利率改善', intro: '毛利率守不住，多半是折扣給太鬆、自營佔比太低。',
+    body: '<p>毛利率未達 34.5% 先查三件事：特價與出清占比是否過高、折扣是否隨手給、自營商品佔比是否被外購品牌稀釋。賣得多不如賣得對。</p>'
+      + '<ul><li>折扣紀律：非活動期間不隨意給折，給折要換條件，例如加購或辦卡。</li>'
+      + '<li>主推自營與高毛利品項：陳列位置、試吃、話術都優先給自營商品。</li>'
+      + '<li>滯銷品及早處理：該調撥調撥、該出清出清，不要等到過期全損。</li>'
+      + '<li>活體與美容等高毛利服務維持品質與價格，不要用降價搶量。</li></ul>'
+      + '<div class="script"><b>話術：</b>「這款是我們自營的，成分跟大品牌同等級，價格少兩成，毛孩吃得習慣的話，長期下來省很多。」</div>'
+      + '<p>檢核方式：每期對照 9–11 月均值，長期偏低與本月下滑的處理方式不同，先分清楚再下手。</p>' },
+  { title: '客單價提升', intro: '客單價 = 來客品質 × 推薦深度，把每位客人的需求問完整。',
+    body: '<p>客單價低於 820 元，通常是客人只買一樣就走。做法不是硬推貴的，而是把毛孩的完整需求問出來：主食、保健、清潔、用品，一次補齊。</p>'
+      + '<ul><li>結帳前快速健檢式提問：年齡、體重、皮膚、腸胃，問出潛在需求再推薦。</li>'
+      + '<li>大包裝與組合包試算：每月用量算給客人聽，大包單價低、回店次數少。</li>'
+      + '<li>美容、住宿、商品交叉推薦：來美容的客人順便補用品，買商品的客人約美容。</li>'
+      + '<li>高單價商品要有體驗與保證說明，降低客人怕買錯的心理門檻。</li></ul>'
+      + '<div class="script"><b>話術：</b>「他一個月大概吃兩公斤，買大包平均一天少八塊，還不用一直跑。效期到明年中，不用擔心吃不完。」</div>'
+      + '<p>檢核方式：客單價與加購率一起看，加購率上來客單價通常跟著上來。</p>' },
+  { title: '晨會經營', intro: '晨會十分鐘，決定一整天的開口紀律與目標感。',
+    body: '<p>有效的晨會只做三件事：看昨日數字、定今日目標、練一句話術。不要開成檢討大會，重點是讓每個人知道今天要主攻什麼。</p>'
+      + '<ul><li>數字三分鐘：昨日營收、加購率、推卡張數，達標的公開肯定，落後的講原因。</li>'
+      + '<li>目標三分鐘：今日主攻一項就好，例如金銀卡開口率或加購率，寫在白板上。</li>'
+      + '<li>演練四分鐘：兩人一組練今日話術，店長示範一次，夥伴互練一次。</li>'
+      + '<li>收尾確認：今日排班、活動檔期、缺貨商品，讓大家資訊一致再開門。</li></ul>'
+      + '<div class="script"><b>開場範例：</b>「昨天加購率 17%，差目標三個百分點，今天結帳每一筆都要問潔牙骨。來，我們先練一次怎麼開口。」</div>'
+      + '<p>檢核方式：晨會有沒有開、目標有沒有寫下來，區經理巡店時直接看白板。</p>' }
+];
+
+function renderClass() {
+  var period = state.currentPeriod;
+  var pd = state.periodData[period];
+  var html = '<div class="card"><h2>🤖 AI 教練</h2>'
+    + '<p class="muted" style="margin-bottom:10px">產生一段提示文字，複製後貼到你慣用的 AI 工具，依本期數字給你改善建議。</p>'
+    + '<label class="flabel">選擇門市</label><select id="coachStore">'
+    + pd.stores.map(function (s) { return '<option value="' + esc(s.name) + '">' + esc(s.name) + '</option>'; }).join('')
+    + '</select>'
+    + '<div class="mt"><button class="btn" id="coachBtn">產生 AI 教練提示並複製</button></div></div>'
+    + '<div class="card"><h2>🌅 晨會卡</h2>'
+    + '<p class="muted" style="margin-bottom:10px">依本期落後項目產生今日晨會重點提示文字，可複製貼到 AI 工具產出晨會稿，或直接照著開。</p>'
+    + '<label class="flabel">選擇門市</label><select id="morningStore">'
+    + pd.stores.map(function (s) { return '<option value="' + esc(s.name) + '">' + esc(s.name) + '</option>'; }).join('')
+    + '</select>'
+    + '<div class="mt"><button class="btn" id="morningBtn">產生晨會提示並複製</button></div></div>'
+    + '<h2 style="margin:6px 2px 12px; font-size:17px">📚 教材（8 章）</h2>'
+    + '<div class="class-grid">'
+    + LESSONS.map(function (ls, i) {
+        return '<div class="class-card" data-lesson="' + i + '"><h3>' + (i + 1) + '. ' + esc(ls.title) + '</h3>'
+          + '<p>' + esc(ls.intro) + '</p></div>';
+      }).join('')
+    + '</div>';
+  $('main').innerHTML = html;
+
+  $('coachBtn').addEventListener('click', function () {
+    copyText(buildCoachPrompt($('coachStore').value), 'AI 教練提示已複製，貼到 AI 工具即可');
+  });
+  $('morningBtn').addEventListener('click', function () {
+    copyText(buildMorningPrompt($('morningStore').value), '晨會提示已複製');
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.class-card'), function (el) {
+    el.addEventListener('click', function () {
+      var ls = LESSONS[Number(el.getAttribute('data-lesson'))];
+      openModal('<h2>' + esc(ls.title) + '</h2><div class="lesson-body">' + ls.body + '</div>');
+    });
+  });
+}
+
+function storeKpiSummary(store) {
+  return KPI_NAMES.map(function (kpi) {
+    var info = kpiInfo(store, kpi);
+    return kpi + ' ' + info.display + (info.lagging ? '（落後）' : '');
+  }).join('、');
+}
+function buildCoachPrompt(storeName) {
+  var pd = state.periodData[state.currentPeriod];
+  var store = pd.stores.filter(function (s) { return s.name === storeName; })[0];
+  return '你是寵物零售門市的營運教練。我的門市是東森寵物' + storeName + '（' + store.type + '），'
+    + state.currentPeriod + '數據（' + pd.dataAsOf + '，第 ' + pd.dayOfMonth + '/' + pd.daysInMonth + ' 天）：'
+    + storeKpiSummary(store) + '。燈號規則：進度 <80% 紅、80–90% 黃、≥90% 綠；加購率目標 20%、毛利率門檻 34.5%、自營佔比門檻 23%、客單價門檻 820 元。'
+    + '請針對落後項目，逐項給我：可能原因、未來五天具體改善做法（做什麼、怎麼做、做到多少）、負責人建議與檢核方式。用繁體中文、條列式，不要口號。';
+}
+function buildMorningPrompt(storeName) {
+  var pd = state.periodData[state.currentPeriod];
+  var store = pd.stores.filter(function (s) { return s.name === storeName; })[0];
+  var lagging = KPI_NAMES.filter(function (kpi) { return kpiInfo(store, kpi).lagging; });
+  return '請幫我寫一份十分鐘晨會稿，門市是東森寵物' + storeName + '，' + state.currentPeriod + '目前數字：'
+    + storeKpiSummary(store) + '。本期落後項目：' + (lagging.length ? lagging.join('、') : '無')
+    + '。晨會結構：昨日數字回顧、今日主攻目標（一項就好）、一句話術演練、排班與活動確認。用繁體中文，口語、直接，店長照著唸就可以。';
+}
+
+/* ---------- 彈窗 ---------- */
+function openModal(html) {
+  $('modalBody').innerHTML = html;
+  $('modalMask').classList.add('open');
+}
+function closeModal() { $('modalMask').classList.remove('open'); }
+
+/* ---------- 導覽與初始化 ---------- */
+function setView(view) {
+  state.view = view;
+  $('navOverview').classList.toggle('active', view === 'overview' || view === 'store');
+  $('navClass').classList.toggle('active', view === 'class');
+  if (view === 'overview') renderOverview();
+  if (view === 'class') renderClass();
+  window.scrollTo(0, 0);
+}
+
+function enterApp() {
+  $('passScreen').style.display = 'none';
+  $('appScreen').style.display = 'block';
+  $('demoBanner').style.display = state.demo ? 'block' : 'none';
+  setView('overview');
+}
+
+function tryLogin() {
+  var passcode = $('passInput').value.trim();
+  var btn = $('passBtn');
+  var err = $('passError');
+  if (!passcode) { err.textContent = '請輸入密碼'; err.style.display = 'block'; return; }
+  btn.disabled = true;
+  btn.textContent = '驗證中…';
+  err.style.display = 'none';
+  fetch(API_URL + '?passcode=' + encodeURIComponent(passcode))
+    .then(function (res) { return res.json(); })
+    .then(function (json) {
+      if (!json.ok) throw new Error(json.error || '密碼錯誤');
+      state.passcode = passcode;
+      try { sessionStorage.setItem('fdr_passcode', passcode); } catch (e) { /* ignore */ }
+      ingestBackend(json);
+      enterApp();
+    })
+    .catch(function (e) {
+      btn.disabled = false;
+      btn.textContent = '進入';
+      err.textContent = '驗證失敗：' + e.message;
+      err.style.display = 'block';
+    });
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  $('navOverview').addEventListener('click', function () { setView('overview'); });
+  $('navClass').addEventListener('click', function () { setView('class'); });
+  $('modalClose').addEventListener('click', closeModal);
+  $('modalMask').addEventListener('click', function (e) {
+    if (e.target === $('modalMask')) closeModal();
+  });
+
+  if (state.demo) {
+    ingestDemo();
+    enterApp();
+    return;
+  }
+  $('passScreen').style.display = 'block';
+  $('passBtn').addEventListener('click', tryLogin);
+  $('passInput').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') tryLogin();
+  });
+  var saved = '';
+  try { saved = sessionStorage.getItem('fdr_passcode') || ''; } catch (e) { /* ignore */ }
+  if (saved) {
+    $('passInput').value = saved;
+    tryLogin();
+  }
+});
+</script>
+</body>
+</html>
