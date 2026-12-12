@@ -89,6 +89,16 @@
   .store-card.red{border-left-color:var(--red); background:linear-gradient(120deg,#fef2f2,#ffffff 55%);}
   .store-card.yellow{border-left-color:var(--yellow); background:linear-gradient(120deg,#ffffff,#ffffff 55%);}
   .store-card.green{border-left-color:var(--green); background:linear-gradient(120deg,#f2fbf4,#ffffff 55%);}
+  .store-card.forecast-warn{border-color:#fca5a5; background:linear-gradient(120deg,#fee2e2,#fff1f2 60%);}
+  tr.forecast-warn td{background:#fef2f2;}
+  .search-row{display:flex; gap:9px; flex-wrap:wrap;}
+  .search-row input{flex:1; min-width:200px;}
+  .search-hit{display:flex; justify-content:space-between; gap:10px; width:100%; text-align:left;
+    background:#ffffff; border:1px solid #e5e7eb; border-radius:14px; padding:11px 14px;
+    margin-top:9px; cursor:pointer; font-size:15px; color:var(--ink);}
+  .search-hit:active{transform:scale(.99);}
+  .search-hit .pg{color:var(--muted); white-space:nowrap;}
+  .usage-q{text-align:left !important; white-space:normal !important; min-width:180px;}
   .store-head{display:flex; align-items:center; gap:9px; flex-wrap:wrap;}
   .store-head .name{font-size:18px; font-weight:800;}
   .store-head .type{color:var(--muted); font-size:13.5px;}
@@ -973,10 +983,24 @@ function renderOverview() {
 var period = state.currentPeriod;
 var pd = state.periodData[period];
 if (!pd) { $('main').innerHTML = '<div class="card">尚無數據</div>'; return;}
+var timeProgress = (pd.dayOfMonth && pd.daysInMonth)? pd.dayOfMonth / pd.daysInMonth: null;
+/* 月底預估達成率（與下方預估表同一公式）：<90% 警示，卡片優先排前面 */
+function forecastPctOf(s) {
+if (!timeProgress || !s.revProgress || s.revCumulative == null) return null;
+var monthTarget = s.revCumulative / ((s.revProgress / 100) * timeProgress);
+return (s.revCumulative / timeProgress) / monthTarget * 100;
+}
+var forecastWarn = {};
+pd.stores.forEach(function (s) {
+var fp = forecastPctOf(s);
+if (fp != null && fp < 90) forecastWarn[s.name] = fp;
+});
 var stores = pd.stores.slice().sort(function (a, b) {
+var aw = forecastWarn[a.name] != null ? 0 : 1;
+var bw = forecastWarn[b.name] != null ? 0 : 1;
+if (aw !== bw) return aw - bw;
 return (a.revProgress == null? 999: a.revProgress) - (b.revProgress == null? 999: b.revProgress);
 });
-var timeProgress = (pd.dayOfMonth && pd.daysInMonth)? pd.dayOfMonth / pd.daysInMonth: null;
 
 /* 全區營收進度 = 全區累計 ÷ 全區到期應達成（各店累計÷進度%反推加總） */
 var totalRev = 0, totalDue = 0;
@@ -1066,7 +1090,8 @@ dailyNeed: remainDays > 0? (monthTarget - s.revCumulative) / remainDays: null
 if (forecast.length) {
 html += '<div class="table-scroll"><table><tr><th>門市</th><th>預估月底營收</th><th>預估達成</th><th>預估缺口</th><th>剩餘每日需做</th></tr>'
 + forecast.map(function (f) {
-return '<tr><td>' + esc(f.name) + '</td><td>' + fmtInt(f.estRevenue) + '</td>'
+return '<tr' + (f.estPct < 90? ' class="forecast-warn"': '') + '><td>'
++ (f.estPct < 90? '⚠️ ': '') + esc(f.name) + '</td><td>' + fmtInt(f.estRevenue) + '</td>'
 + '<td class="' + (f.estPct < 90? 'neg': '') + '">' + fmtPct(f.estPct) + '</td>'
 + '<td>' + fmtInt(f.gap) + '</td><td>' + fmtInt(f.dailyNeed) + '</td></tr>';
 }).join('')
@@ -1142,9 +1167,25 @@ if (pd.dataAsOf) {
 var fd = new Date(pd.dataAsOf + 'T00:00:00');
 if (!isNaN(fd)) { fd.setDate(fd.getDate() + 1); fillDeadline = (fd.getMonth() + 1) + '/' + fd.getDate() + ' 打烊前'; }
 }
+var fillDaysLeft = null;
+if (pd.dataAsOf) {
+var ddl = new Date(pd.dataAsOf + 'T00:00:00');
+if (!isNaN(ddl)) {
+ddl.setDate(ddl.getDate() + 1);
+var today0 = new Date(); today0.setHours(0, 0, 0, 0);
+fillDaysLeft = Math.round((ddl - today0) / 86400000);
+}
+}
 html += '<div class="card"><h2>⏰ 回填追蹤（' + esc(period) + '）</h2>';
 if (notDoneStores.length) {
-html += '<p style="margin-bottom:8px">尚未完成回填：<b class="neg">' + notDoneStores.length + ' 店</b>'
+html += '<div class="stat-grid" style="margin-bottom:10px">'
++ statBox('⚠️ ' + notDoneStores.length + ' 店', '未填門市')
++ statBox(doneStores + ' / ' + stores.length + ' 店', '已完成回填')
++ statBox(fillDaysLeft == null ? '—'
+: (fillDaysLeft > 0 ? '剩 ' + fillDaysLeft + ' 天' : (fillDaysLeft === 0 ? '今天截止' : '已逾期 ' + (-fillDaysLeft) + ' 天')),
+'距回填截止（資料日隔天打烊）')
++ '</div>'
++ '<p style="margin-bottom:8px">尚未完成回填：<b class="neg">' + notDoneStores.length + ' 店</b>'
 + '（已完成 ' + doneStores + ' / ' + stores.length + ' 店）'
 + (fillDeadline ? '｜期限：<b>' + fillDeadline + '</b>' : '') + '</p>'
 + '<div class="table-scroll"><table><tr><th>門市</th><th>狀態</th></tr>'
@@ -1159,13 +1200,18 @@ html += '<p style="margin-bottom:10px">🎉 ' + stores.length + ' 店全部完�
 html += '<button class="btn" id="lineBtn">📋 複製 LINE 催填文字</button>'
 + '<p class="muted mt">複製後貼到 LINE 群即可，含期別、未完成門市名單與期限。</p></div>';
 
+/* AI 教練使用紀錄（後台 usageStats，載入後填入） */
+html += '<div class="card"><h2>📊 AI 教練使用紀錄（近 30 天）</h2>'
++ '<div id="usageStats"><p class="muted">載入中…</p></div></div>';
+
 /* 13 店卡片牆 */
 html += '<h2 style="margin:6px 2px 12px; font-size:17px">門市檢討（紅燈優先）</h2><div class="store-grid">';
 stores.forEach(function (s) {
 var light = lightOf(s.revProgress);
 var comp = completions[s.name];
-html += '<div class="store-card ' + light + '" data-store="' + esc(s.name) + '">'
-+ '<div class="store-head"><span class="name">' + esc(s.name) + '</span>'
+html += '<div class="store-card ' + light + (forecastWarn[s.name] != null ? ' forecast-warn' : '') + '" data-store="' + esc(s.name) + '">'
++ '<div class="store-head"><span class="name">' + (forecastWarn[s.name] != null ? '⚠️ ' : '') + esc(s.name) + '</span>'
++ (forecastWarn[s.name] != null ? '<span class="badge red">月底預估 ' + fmtPct(forecastWarn[s.name]) + '</span>' : '')
 + '<span class="type">' + esc(s.type) + '</span>'
 + '<span class="badge ' + light + '">' + lightLabel(light) + '</span>'
 + (s.revProgress!= null && s.revProgress < 90? '<span class="badge dark">未達標檢討</span>': '')
@@ -1203,6 +1249,7 @@ state.currentPeriod = this.value;
 renderOverview();
 window.scrollTo(0, 0);
 });
+loadUsageStats();
 $('lineBtn').addEventListener('click', function () {
 copyText(buildLineMessage(period, pd, stores, completions), '催填文字已複製，貼到 LINE 群即可');
 });
@@ -1218,6 +1265,52 @@ window.scrollTo(0, 0);
 
 function statBox(v, k) {
 return '<div class="stat"><div class="v">' + v + '</div><div class="k">' + k + '</div></div>';
+}
+
+/* AI 教練使用紀錄：呼叫後台 usageStats（通關密碼驗證與其他 action 一致） */
+function loadUsageStats() {
+var box = $('usageStats');
+if (!box) return;
+if (!API_URL || state.demo) {
+box.innerHTML = '<p class="muted">尚無紀錄，店長開始使用後自動累計</p>';
+return;
+}
+fetch(API_URL, {
+method: 'POST',
+headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+body: JSON.stringify({ action: 'usageStats', passcode: state.passcode })
+}).then(function (res) { return res.json(); })
+.then(function (json) {
+if (!document.body.contains(box)) return;
+if (!json.ok) throw new Error(json.error || '後台錯誤');
+var total = json.total || 0;
+var byStore = json.byStore || {};
+var recent = json.recent || [];
+if (!total && !recent.length) {
+box.innerHTML = '<p class="muted">尚無紀錄，店長開始使用後自動累計</p>';
+return;
+}
+var storeRows = Object.keys(byStore).map(function (n) { return { name: n, count: byStore[n] }; })
+.sort(function (a, b) { return b.count - a.count; });
+box.innerHTML = '<div class="stat-grid">' + statBox(total + ' 次', '近 30 天總提問數')
++ statBox(storeRows.length + ' 店', '有提問門市') + '</div>'
++ (storeRows.length
+? '<h3>各門市提問數</h3><div class="table-scroll"><table><tr><th>門市</th><th>提問數</th></tr>'
++ storeRows.map(function (r) {
+return '<tr><td>' + esc(r.name) + '</td><td>' + r.count + '</td></tr>';
+}).join('') + '</table></div>' : '')
++ (recent.length
+? '<h3>最近提問</h3><div class="table-scroll"><table><tr><th>時間</th><th>門市</th><th>問題</th></tr>'
++ recent.map(function (r) {
+return '<tr><td>' + esc(r.time) + '</td><td>' + esc(r.store || '未指定') + '</td>'
++ '<td class="usage-q">' + esc(r.question) + '</td></tr>';
+}).join('') + '</table></div>' : '');
+})
+.catch(function () {
+if (document.body.contains(box)) {
+box.innerHTML = '<p class="muted">尚無紀錄，店長開始使用後自動累計</p>';
+}
+});
 }
 
 function buildLineMessage(period, pd, stores, completions) {
@@ -1280,6 +1373,7 @@ function renderStore() {
     + '<button class="btn ghost small" id="storeCoachBtn">🤖問AI教練</button>'
     + '<button class="btn ghost small" id="storeBenchmarkBtn">🏆看標竿店做法</button>'
     + '<button class="btn ghost small" id="storeMorningBtn">☀️請AI準備晨會</button>'
+    + '<button class="btn ghost small" id="storeShareBtn">📤 複製本店連結</button>'
     + '</div>'
     + '</div>';
 
@@ -1399,6 +1493,16 @@ function renderStore() {
     window.scrollTo(0, 0);
   });
   $('saveBtn').addEventListener('click', function () { saveStore(period, store); });
+  $('storeShareBtn').addEventListener('click', function () {
+    var link = 'https://zxc0917779236-sudo.github.io/?store=' + encodeURIComponent(store.name);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(link).then(function () {
+        toast('本店連結已複製，貼到 LINE 即可');
+      }, function () { window.prompt('複製本店連結：', link); });
+    } else {
+      window.prompt('複製本店連結：', link);
+    }
+  });
   $('storeCoachBtn').addEventListener('click', function () {
     openCoach({ store: store.name });
   });
@@ -1695,6 +1799,47 @@ var COACH_PRESET_ANSWERS = [
     + '教材頁碼：第 48 頁（有效來客打法）'
 ];
 
+
+/* 教材關鍵字索引：關鍵字 → 頁碼（101 頁版） */
+var TEXTBOOK_INDEX = [
+  ['目錄', 6, '教材目錄'], ['五大指標', 7, '五大指標心智圖'], ['心智圖', 7, '五大指標心智圖'],
+  ['迎問推搭留', 12, '迎問推搭留心智圖'], ['非來不可', 13, '非來不可的理由'],
+  ['加購', 14, '02 關聯銷售：加購'], ['客單價', 14, '02 關聯銷售：加購'],
+  ['訊號對照', 20, '客人訊號→產品對照圖'], ['自營保健', 20, '03 自營商品與保健品'],
+  ['森悅', 27, '森悅商品卡'], ['毛骨力', 27, '森悅毛骨力（關節）'], ['關節', 27, '森悅毛骨力（關節）'],
+  ['毛暢快', 27, '森悅毛暢快（腸道）'], ['毛胺酸', 28, '森悅毛胺酸（心血管）'],
+  ['毛魚油', 28, '森悅毛魚油（皮毛）'], ['魚油', 28, '森悅毛魚油（皮毛）'],
+  ['毛順排', 29, '森悅毛順排（貓排毛）'], ['吐毛球', 29, '森悅毛順排（貓排毛）'], ['排毛', 29, '森悅毛順排（貓排毛）'],
+  ['毛勝力', 29, '森悅毛勝力（腎臟）'], ['腎臟', 29, '森悅毛勝力（腎臟）'],
+  ['毛視優', 30, '森悅毛視優（護眼）'], ['護眼', 30, '森悅毛視優（護眼）'], ['葉黃素', 30, '森悅毛視優（護眼）'],
+  ['紐沛', 31, '紐沛商品卡'], ['心血管', 31, '紐沛心血管保健'], ['呼吸道', 31, '紐沛呼吸道保健'],
+  ['腸胃益生菌', 32, '紐沛腸胃益生菌'], ['益生菌', 32, '紐沛腸胃益生菌'],
+  ['卵磷脂', 32, '紐沛護膚卵磷脂'], ['泌尿', 33, '紐沛泌尿道保健'],
+  ['潔齒', 33, '紐沛益菌潔齒粉'], ['口臭', 33, '紐沛益菌潔齒粉'],
+  ['金銀卡', 34, '04 會員經營：金銀卡'], ['金卡', 40, '金銀卡權益對照'], ['銀卡', 40, '金銀卡權益對照'],
+  ['回本', 41, '金卡回本試算'], ['升金', 41, '銀升金回本試算'], ['贈銀卡', 41, '銀升金回本試算'],
+  ['政策數字', 42, '政策數字可抽換頁'],
+  ['成交', 43, '05 成交與回購'], ['回購', 43, '05 成交與回購'],
+  ['有效來客', 48, '有效來客打法'], ['800', 48, '有效來客打法'],
+  ['視覺銷售', 49, '05 門市視覺銷售・AI POP'], ['陳列', 49, '05 門市視覺銷售・AI POP'],
+  ['POP', 58, 'POP 通用範本 15 款'], ['範本', 58, 'POP 通用範本 15 款'],
+  ['店長管理', 74, '06 店長管理'], ['診斷', 74, '06 店長管理：診斷與帶訓'], ['帶訓', 74, '06 店長管理：診斷與帶訓'],
+  ['333', 74, '06 店長管理（333 為建議做法）'],
+  ['美容', 85, '美容新客推廣漏斗'], ['住宿', 85, '美容新客推廣漏斗'],
+  ['美容話術', 86, '美容話術對話泡泡'], ['話術', 86, '美容話術對話泡泡'],
+  ['社群', 87, '社群與 LINE 推播'], ['LINE推播', 87, '社群與 LINE 推播'], ['推播', 87, '社群與 LINE 推播'],
+  ['五種動物', 88, '五種動物帶人法'], ['帶人', 88, '五種動物帶人法'],
+  ['情境演練', 89, '07 情境驗收'], ['驗收', 89, '07 情境驗收'], ['晨會', 89, '07 情境驗收（晨會演練）'],
+  ['商周', 100, '商周延伸閱讀清單'], ['延伸閱讀', 100, '商周延伸閱讀清單'],
+  ['市場危機', 101, '市場危機感三數字'], ['危機感', 101, '市場危機感三數字']
+];
+function chapterIdxOfPage(page) {
+  for (var i = 0; i < CHAPTERS.length; i++) {
+    if (page >= CHAPTERS[i].start && page <= CHAPTERS[i].end) return i;
+  }
+  return 0;
+}
+
 /* 晨會主題依星期輪替（索引 = Date.getDay()，0 週日 … 6 週六）；週六為原版內容 */
 function genericMorningFlow(pagesLabel) {
   return [
@@ -1892,6 +2037,10 @@ function renderClass() {
     + 'style="display:block; width:100%; aspect-ratio:16/9; border:0" '
     + 'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>'
     + '<p class="muted" style="margin-top:8px">無法播放時直接開連結：<a href="https://youtu.be/S_5NF0hgAVA" target="_blank" rel="noopener">youtu.be/S_5NF0hgAVA</a></p></div>'
+    + '<div class="card"><h2>🔍 教材搜尋</h2>'
+    + '<p class="muted" style="margin-bottom:10px">輸入關鍵字找頁面，例：毛順排、金卡回本、美容、五種動物。</p>'
+    + '<div class="search-row"><input type="search" id="textbookSearch" placeholder="搜尋教材關鍵字…" autocomplete="off"></div>'
+    + '<div id="textbookSearchResults"></div></div>'
     + '<div id="textbookStatus"></div>'
     + '<h2 class="section-title">📖 教材章節<span class="hint">點一張卡就打開那一章，慢慢看、不用一次讀完 🐾</span></h2>'
     + '<div class="chapter-grid">'
@@ -1942,6 +2091,37 @@ function renderClass() {
   });
   $('morningAiBtn').addEventListener('click', function () {
     openCoach({ question: morningAiMessage(theme), autoSend: true });
+  });
+  var searchInput = $('textbookSearch');
+  var searchResults = $('textbookSearchResults');
+  searchInput.addEventListener('input', function () {
+    var q = searchInput.value.trim();
+    if (!q) { searchResults.innerHTML = ''; return; }
+    var hits = TEXTBOOK_INDEX.filter(function (e) {
+      return e[0].indexOf(q) >= 0 || q.indexOf(e[0]) >= 0 || e[2].indexOf(q) >= 0;
+    });
+    var seen = {};
+    hits = hits.filter(function (e) {
+      var k = e[1] + '|' + e[2];
+      if (seen[k]) return false;
+      seen[k] = true;
+      return true;
+    }).slice(0, 12);
+    if (!hits.length) {
+      searchResults.innerHTML = '<p class="muted mt">找不到「' + esc(q) + '」，換個關鍵字試試，例：毛順排、金卡、美容、POP。</p>';
+      return;
+    }
+    searchResults.innerHTML = hits.map(function (e) {
+      return '<button type="button" class="search-hit" data-page="' + e[1] + '">'
+        + '<span>🔎 ' + esc(e[0]) + '｜' + esc(e[2]) + '</span>'
+        + '<span class="pg">第 ' + e[1] + ' 頁 ›</span></button>';
+    }).join('');
+    Array.prototype.forEach.call(searchResults.querySelectorAll('.search-hit'), function (btn) {
+      btn.addEventListener('click', function () {
+        var page = Number(btn.getAttribute('data-page'));
+        openTextbook(chapterIdxOfPage(page), page);
+      });
+    });
   });
   Array.prototype.forEach.call(document.querySelectorAll('.chapter-card'), function (el) {
     el.addEventListener('click', function () {
@@ -2126,6 +2306,7 @@ function openCoach(opts) {
     + '<h2>🤖 AI 銷售教練</h2>'
     + '<button class="x" aria-label="關閉">✕</button></div>'
     + '<p class="muted">依「門市銷售實戰指南 V1.7」教材與門市數據回答，給你一句話術、今天能做的動作、教材頁碼。</p>'
+    + '<label class="check-row" style="margin:8px 0"><label><input type="checkbox" class="chat-voice"> 🔊 語音回覆（朗讀 AI 回答）</label></label>'
     + '<label class="flabel">你的門市（選填，AI 會帶入該店數據）</label>'
     + '<select class="chat-store"><option value="">不指定門市</option>'
     + storeNamesForCoach().map(function (n) {
@@ -2146,8 +2327,35 @@ function openCoach(opts) {
   var sendBtn = mask.querySelector('.chat-send');
   var micBtn = mask.querySelector('.chat-mic');
   var storeSel = mask.querySelector('.chat-store');
+  var voiceToggle = mask.querySelector('.chat-voice');
+  if (!('speechSynthesis' in window)) voiceToggle.disabled = true;
+  function stopSpeaking() {
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  }
+  function speakReply(text) {
+    if (!voiceToggle.checked || !('speechSynthesis' in window)) return;
+    var clean = String(text || '')
+      .replace(/\*\*([^*]+)\*\*/g, '$1')
+      .replace(/[#>*`_~|]/g, '')
+      .replace(/https?:\/\/\S+/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!clean) return;
+    stopSpeaking();
+    var utter = new SpeechSynthesisUtterance(clean);
+    utter.lang = 'zh-TW';
+    var voices = window.speechSynthesis.getVoices() || [];
+    var zhVoice = voices.filter(function (v) { return /^zh[-_]TW/i.test(v.lang); })[0]
+      || voices.filter(function (v) { return /^zh/i.test(v.lang); })[0];
+    if (zhVoice) utter.voice = zhVoice;
+    window.speechSynthesis.speak(utter);
+  }
+  voiceToggle.addEventListener('change', function () {
+    if (!voiceToggle.checked) stopSpeaking();
+  });
 
   function close() {
+    stopSpeaking();
     document.body.removeChild(mask);
     document.body.style.overflow = '';
   }
@@ -2199,6 +2407,7 @@ function openCoach(opts) {
   function send() {
     var text = inputEl.value.trim();
     if (!text || sending) return;
+    stopSpeaking();
     inputEl.value = '';
     history.push({ role: 'user', content: text });
     addMsg('user', text);
@@ -2241,6 +2450,7 @@ function openCoach(opts) {
         clearInterval(waitTimer);
         waitEl.classList.remove('chat-wait');
         waitEl.textContent = json.reply;
+        speakReply(json.reply);
       })
       .catch(function (e) {
         clearInterval(waitTimer);
@@ -2300,6 +2510,21 @@ function enterApp() {
   $('passScreen').style.display = 'none';
   $('appScreen').style.display = 'block';
   $('demoBanner').style.display = state.demo ? 'block' : 'none';
+  /* 分享連結 ?store=門市名：通關後自動跳到該門市頁 */
+  var storeParam = '';
+  try {
+    storeParam = new URLSearchParams(window.location.search).get('store') || '';
+  } catch (e) { storeParam = ''; }
+  var pd = state.periodData[state.currentPeriod];
+  if (storeParam && pd && pd.stores.some(function (s) { return s.name === storeParam; })) {
+    state.currentStore = storeParam;
+    state.view = 'store';
+    $('navOverview').classList.add('active');
+    $('navClass').classList.remove('active');
+    renderStore();
+    window.scrollTo(0, 0);
+    return;
+  }
   setView('overview');
 }
 
