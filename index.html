@@ -257,6 +257,7 @@
   .chat-msg.user{align-self:flex-end; color:#fff; border-bottom-right-radius:5px;
     background:linear-gradient(130deg,#e07840,#f0984f);}
   .chat-msg.ai{align-self:flex-start; background:#fdf3e0; border:1px solid #f6ead2; border-bottom-left-radius:5px;}
+  .preset-note{margin-top:9px; padding-top:7px; border-top:1px dashed #e8cfa8; color:var(--muted); font-size:12.5px;}
   .chat-wait{display:flex; align-items:center; gap:10px;}
   .chat-wait .zoa-avatar{animation:zoaBounce .9s ease-in-out infinite;}
   @keyframes zoaBounce{0%,100%{transform:translateY(0) rotate(-3deg);}50%{transform:translateY(-7px) rotate(3deg);}}
@@ -1678,6 +1679,25 @@ var COACH_QUESTIONS = [
   '有效來客要衝 800，今天可以做什麼？'
 ];
 
+/* 範例問題預生成回答：點按直接顯示，不呼叫後台；內容依 V1.7 知識庫 */
+var COACH_PRESET_ANSWERS = [
+  '一句話術：「貓咪常吐毛球，可以試試森悅毛順排，雙重膳食纖維加酵素，幫助毛球順順排出來，拌在濕食裡很好餵。」\n'
+    + '今天動作：先問是長毛貓、換毛季還是最近吐得特別頻繁；示範每週 3–5 次、飯後拌常溫濕食，搭配充足飲水與梳毛。若持續嘔吐或食慾異常，先建議看獸醫。\n'
+    + '教材頁碼：第 19–32 頁（03 自營商品與保健品）',
+  '一句話術：「金卡年費 3,000 元，聽起來多，但每月消費約 1,250 元，光 20% 回饋就賺回年費，還送價值 2,000 元健檢和 600 元電商券。」\n'
+    + '今天動作：先問客人每月飼料用品大約花多少，現場用他的金額試算；超過 1,250 元就把回本數字寫給他看，不硬推、讓數字說話。\n'
+    + '教材頁碼：第 40 頁（金卡回本試算）',
+  '一句話術：「您家毛孩平常有固定洗澡美容嗎？第一次體驗有優惠，洗完還會檢查耳朵和指甲，要不要幫您約這週？」\n'
+    + '今天動作：結帳時每位同仁至少開口邀約 5 次；官方 LINE 推新客首洗與住宿體驗；社群發一則美容前後對比照，帶門市地點與預約連結。\n'
+    + '教材頁碼：第 84–86 頁（美容新客推廣）',
+  '一句話術：「您已經有銀卡了，每月消費只要約 1,282 元以上，升金卡多賺的 13% 回饋就超過年費差額，還多送健檢和電商券。」\n'
+    + '今天動作：從贈銀卡名單挑出月消費較高的客人，用 LINE 或電話先問每月花費，再用回本試算切入，不要一開口就推卡。\n'
+    + '教材頁碼：第 40 頁（銀升金回本試算）',
+  '一句話術：「您這次差一點就滿 800 元，要不要順便帶一盒保健品或日常用品，湊滿比較划算？」\n'
+    + '今天動作：每位客人結帳前先看購物籃金額，主攻差 100–300 元的客人，用加購、保健品或金卡回饋湊單；有效來客與加購率合併檢討。\n'
+    + '教材頁碼：第 47 頁（有效來客打法）'
+];
+
 /* 晨會主題依星期輪替（索引 = Date.getDay()，0 週日 … 6 週六）；週六為原版內容 */
 function genericMorningFlow(pagesLabel) {
   return [
@@ -1758,24 +1778,58 @@ function morningAiMessage(theme) {
     + '用店長可直接照唸的口吻。';
 }
 
-/* 教材圖片：fetch textbook.zip（內含 p01.jpg~p79.jpg），JSZip 解壓後逐頁 blob URL 快取 */
+/* 教材圖片：Cache API 快取 textbook.zip，JSZip 解壓後逐頁 blob URL 快取。
+   教材換版時只要改 TEXTBOOK_VERSION，舊快取即失效。 */
+var TEXTBOOK_VERSION = 'v1.7-hd';
+var TEXTBOOK_CACHE_KEY = 'textbook-' + TEXTBOOK_VERSION + '.zip';
 var pageImgCache = {};
 var textbookPromise = null;
 var textbookReady = false;
+function fetchTextbookZip() {
+  var url = 'textbook.zip?v=' + encodeURIComponent(TEXTBOOK_VERSION);
+  function networkFetch() {
+    return fetch(url).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res;
+    });
+  }
+  /* Cache API 不可用（舊瀏覽器、file://、非安全來源）時走原本 fetch */
+  if (!window.caches || !/^https?:$/.test(window.location.protocol)) {
+    return networkFetch();
+  }
+  return caches.match(TEXTBOOK_CACHE_KEY).then(function (cached) {
+    if (cached) return cached;
+    return networkFetch().then(function (res) {
+      var copy = res.clone();
+      caches.open('textbook-cache').then(function (cache) {
+        return cache.put(TEXTBOOK_CACHE_KEY, copy).then(function () {
+          /* 清掉舊版教材快取，避免佔空間 */
+          return cache.keys().then(function (keys) {
+            return Promise.all(keys.filter(function (req) {
+              return req.url.indexOf(TEXTBOOK_CACHE_KEY) === -1;
+            }).map(function (req) { return cache.delete(req); }));
+          });
+        });
+      }).catch(function () { /* 快取寫入失敗不影響看教材 */ });
+      return res;
+    });
+  }).catch(function (err) {
+    /* 快取讀取異常時 fallback 網路；網路本身失敗則照常拋出 */
+    if (err && /^HTTP /.test(err.message || '')) throw err;
+    return networkFetch();
+  });
+}
 function ensureTextbook() {
   if (textbookPromise) return textbookPromise;
-  textbookPromise = fetch('textbook.zip')
-    .then(function (res) {
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return res.arrayBuffer();
-    })
+  textbookPromise = fetchTextbookZip()
+    .then(function (res) { return res.arrayBuffer(); })
     .then(function (buf) {
       if (typeof JSZip === 'undefined') throw new Error('JSZip 未載入');
       return JSZip.loadAsync(buf);
     })
     .then(function (zip) {
       var jobs = [];
-      for (var p = 1; p <= 79; p++) {
+      for (var p = 1; p <= 98; p++) {
         (function (page) {
           var name = 'p' + (page < 10 ? '0' : '') + page + '.jpg';
           var file = zip.file(name);
@@ -1871,7 +1925,8 @@ function renderClass() {
   $('coachStartBtn').addEventListener('click', function () { openCoach({}); });
   Array.prototype.forEach.call(document.querySelectorAll('.coach-q-btn'), function (btn) {
     btn.addEventListener('click', function () {
-      openCoach({ question: COACH_QUESTIONS[Number(btn.getAttribute('data-q'))] });
+      var qIdx = Number(btn.getAttribute('data-q'));
+      openCoach({ question: COACH_QUESTIONS[qIdx], presetIndex: qIdx });
     });
   });
   $('morningBookBtn').addEventListener('click', function () {
@@ -1986,7 +2041,7 @@ function openTextbook(chapterIdx, startPage) {
     nextBtn.style.display = 'none';
     count.textContent = '第 1–98 頁';
     var imgs = '';
-    for (var p = 1; p <= 79; p++) {
+    for (var p = 1; p <= 98; p++) {
       imgs += '<img alt="教材第 ' + p + ' 頁" data-book-page="' + p + '">';
     }
     body.innerHTML = '<div class="tb-book-status"></div><div class="tb-book">' + imgs + '</div>';
@@ -2191,7 +2246,17 @@ function openCoach(opts) {
       });
   }
 
-  if (opts.question) {
+  if (typeof opts.presetIndex === 'number' && COACH_PRESET_ANSWERS[opts.presetIndex]) {
+    var presetQ = COACH_QUESTIONS[opts.presetIndex];
+    var presetA = COACH_PRESET_ANSWERS[opts.presetIndex];
+    history.push({ role: 'user', content: presetQ });
+    history.push({ role: 'assistant', content: presetA });
+    addMsg('user', presetQ);
+    var presetEl = addMsg('assistant', '');
+    presetEl.innerHTML = esc(presetA)
+      + '<div class="preset-note">預生成回答，想問更細的直接打字問 Zoa 🐾</div>';
+    msgsEl.scrollTop = msgsEl.scrollHeight;
+  } else if (opts.question) {
     inputEl.value = opts.question;
     syncSend();
     if (opts.autoSend) { send(); }
