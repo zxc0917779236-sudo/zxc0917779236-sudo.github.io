@@ -288,8 +288,20 @@
   .chat-msg.ai{align-self:flex-start; background:#f3f4f6; border:1px solid #e5e7eb; border-bottom-left-radius:5px;}
   .preset-note{margin-top:9px; padding-top:7px; border-top:1px dashed #e5e7eb; color:var(--muted); font-size:12.5px;}
   .chat-wait{display:flex; align-items:center; gap:10px;}
-  .chat-wait .zoa-avatar{animation:zoaBounce .9s ease-in-out infinite;}
-  @keyframes zoaBounce{0%,100%{transform:translateY(0) rotate(-3deg);}50%{transform:translateY(-7px) rotate(3deg);}}
+  .chat-wait .zoa-avatar{position:relative; animation:zoaBusy .38s ease-in-out infinite;}
+  .chat-wait .zoa-avatar::before{content:'💦'; position:absolute; right:-9px; top:-7px; font-size:13px;
+    animation:zoaSweat .55s ease-out infinite;}
+  .chat-wait .zoa-avatar::after{content:'💨'; position:absolute; left:-15px; bottom:1px; font-size:14px;
+    animation:zoaDash .45s ease-out infinite;}
+  @keyframes zoaBusy{
+    0%,100%{transform:translate(0,0) rotate(-5deg) scale(1);}
+    25%{transform:translate(3px,-6px) rotate(5deg) scale(1.05);}
+    50%{transform:translate(-3px,-2px) rotate(-4deg) scale(.97);}
+    75%{transform:translate(2px,-8px) rotate(6deg) scale(1.04);}}
+  @keyframes zoaSweat{0%{opacity:0; transform:translate(0,2px) scale(.6);}
+    40%{opacity:1;}100%{opacity:0; transform:translate(7px,-8px) scale(1.15);}}
+  @keyframes zoaDash{0%{opacity:0; transform:translateX(6px) scale(.7);}
+    40%{opacity:.95;}100%{opacity:0; transform:translateX(-8px) scale(1.2);}}
   .chat-wait .dots span{display:inline-block; animation:dotBlink 1.2s infinite;}
   .chat-wait .dots span:nth-child(2){animation-delay:.2s;}
   .chat-wait .dots span:nth-child(3){animation-delay:.4s;}
@@ -2626,7 +2638,7 @@ function openCoach(opts) {
     syncSend();
     var waitEl = addMsg('assistant', '');
     waitEl.classList.add('chat-wait');
-    var waitPhrases = ['Zoa 思考中', '翻教材找話術', '幫你想今天的動作', '快好了，再等一下'];
+    var waitPhrases = ['Zoa 忙碌中', '翻教材找話術', '爪子打字中', '幫你想今天的動作', '快好了，再等一下'];
     var waitIdx = 0;
     function renderWait() {
       waitEl.innerHTML = '<span class="zoa-avatar zoa-44" role="img" aria-label="Zoa"></span>'
@@ -2635,7 +2647,7 @@ function openCoach(opts) {
       msgsEl.scrollTop = msgsEl.scrollHeight;
     }
     renderWait();
-    var waitTimer = setInterval(function () { waitIdx++; renderWait(); }, 3500);
+    var waitTimer = setInterval(function () { waitIdx++; renderWait(); }, 1600);
     var storeName = storeSel.value;
     fetch(API_URL, {
       method: 'POST',
