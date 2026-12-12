@@ -251,6 +251,13 @@
   .chat-msg.user{align-self:flex-end; color:#fff; border-bottom-right-radius:5px;
     background:linear-gradient(130deg,#e07840,#f0984f);}
   .chat-msg.ai{align-self:flex-start; background:#fdf3e0; border:1px solid #f6ead2; border-bottom-left-radius:5px;}
+  .chat-wait{display:flex; align-items:center; gap:10px;}
+  .chat-wait .zoa-avatar{animation:zoaBounce .9s ease-in-out infinite;}
+  @keyframes zoaBounce{0%,100%{transform:translateY(0) rotate(-3deg);}50%{transform:translateY(-7px) rotate(3deg);}}
+  .chat-wait .dots span{display:inline-block; animation:dotBlink 1.2s infinite;}
+  .chat-wait .dots span:nth-child(2){animation-delay:.2s;}
+  .chat-wait .dots span:nth-child(3){animation-delay:.4s;}
+  @keyframes dotBlink{0%,60%,100%{opacity:.25; transform:translateY(0);}30%{opacity:1; transform:translateY(-3px);}}
   .chat-input-row{display:flex; gap:8px; margin-top:11px; align-items:flex-end;}
   .chat-input-row textarea{flex:1; min-height:46px; max-height:120px;}
   .chat-input-row .btn{padding:11px 17px; white-space:nowrap;}
@@ -1902,7 +1909,7 @@ function openCoach(opts) {
     + '<div class="chat-head"><span class="zoa-avatar zoa-44" role="img" aria-label="Zoa"></span>'
     + '<h2>🤖 AI 銷售教練</h2>'
     + '<button class="x" aria-label="關閉">✕</button></div>'
-    + '<p class="muted">依「門市銷售實戰指南 V1.6」教材與門市數據回答，給你一句話術、今天能做的動作、教材頁碼。</p>'
+    + '<p class="muted">依「門市銷售實戰指南 V1.7」教材與門市數據回答，給你一句話術、今天能做的動作、教材頁碼。</p>'
     + '<label class="flabel">你的門市（選填，AI 會帶入該店數據）</label>'
     + '<select class="chat-store"><option value="">不指定門市</option>'
     + storeNamesForCoach().map(function (n) {
@@ -1988,7 +1995,18 @@ function openCoach(opts) {
     }
     sending = true;
     syncSend();
-    var waitEl = addMsg('assistant', '思考中…');
+    var waitEl = addMsg('assistant', '');
+    waitEl.classList.add('chat-wait');
+    var waitPhrases = ['Zoa 思考中', '翻教材找話術', '幫你想今天的動作', '快好了，再等一下'];
+    var waitIdx = 0;
+    function renderWait() {
+      waitEl.innerHTML = '<span class="zoa-avatar zoa-44" role="img" aria-label="Zoa"></span>'
+        + '<span>' + waitPhrases[waitIdx % waitPhrases.length]
+        + '<span class="dots"><span>.</span><span>.</span><span>.</span></span> 🐾</span>';
+      msgsEl.scrollTop = msgsEl.scrollHeight;
+    }
+    renderWait();
+    var waitTimer = setInterval(function () { waitIdx++; renderWait(); }, 3500);
     var storeName = storeSel.value;
     fetch(API_URL, {
       method: 'POST',
@@ -2004,9 +2022,13 @@ function openCoach(opts) {
       .then(function (json) {
         if (!json.ok) throw new Error(json.error || '後台錯誤');
         history.push({ role: 'assistant', content: json.reply });
+        clearInterval(waitTimer);
+        waitEl.classList.remove('chat-wait');
         waitEl.textContent = json.reply;
       })
       .catch(function (e) {
+        clearInterval(waitTimer);
+        waitEl.classList.remove('chat-wait');
         waitEl.textContent = '⚠️ ' + e.message;
       })
       .then(function () {
