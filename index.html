@@ -1821,7 +1821,11 @@ function fetchTextbookZip() {
 }
 function ensureTextbook() {
   if (textbookPromise) return textbookPromise;
-  textbookPromise = fetchTextbookZip()
+  textbookPromise = fetchTextbookZip().catch(function () {
+      /* 第一次失敗自動重試一次（網路瞬斷/CDN 同步中） */
+      return new Promise(function (resolve) { setTimeout(resolve, 2000); })
+        .then(fetchTextbookZip);
+    })
     .then(function (res) { return res.arrayBuffer(); })
     .then(function (buf) {
       if (typeof JSZip === 'undefined') throw new Error('JSZip 未載入');
