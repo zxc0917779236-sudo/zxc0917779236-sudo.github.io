@@ -255,8 +255,9 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:0 20px 34px;m
       <button type="button" id="listDog" class="on">🐶 狗狗清單</button>
       <button type="button" id="listCat">🐱 貓咪清單</button>
     </div>
-    <div id="checklist"></div>
-    <button type="button" class="btn btn-ghost" onclick="window.print()">🖨️ 列印／存成 PDF</button>
+    <button type="button" class="btn btn-ghost" id="listToggle">展開準備清單</button>
+    <div id="checklist" style="display:none"></div>
+    <button type="button" class="btn btn-ghost" id="listPrint">🖨️ 列印／存成 PDF</button>
 
     <h3>第一年費用估算（參考區間）</h3>
     <table>
@@ -421,7 +422,14 @@ document.getElementById("tabDog").onclick = function(){ setTab(true); };
 document.getElementById("tabCat").onclick = function(){ setTab(false); };
 
 /* checklist */
+var listExpanded = false;
+var listCount = 0;
 function renderList(kind){
+  listCount = 0;
+  LISTS[kind].forEach(function(group){ listCount += group[1].length; });
+  document.getElementById("listToggle").textContent =
+    listExpanded ? "收合準備清單" : ("共 " + listCount + " 項，點此展開");
+  document.getElementById("checklist").style.display = listExpanded ? "" : "none";
   var html = "";
   LISTS[kind].forEach(function(group){
     html += '<div class="check-group"><h3>' + group[0] + '</h3>';
@@ -446,6 +454,17 @@ function setList(dog){
 }
 document.getElementById("listDog").onclick = function(){ setList(true); };
 document.getElementById("listCat").onclick = function(){ setList(false); };
+function setListExpanded(expanded){
+  listExpanded = expanded;
+  document.getElementById("checklist").style.display = listExpanded ? "" : "none";
+  document.getElementById("listToggle").textContent =
+    listExpanded ? "收合準備清單" : ("共 " + listCount + " 項，點此展開");
+}
+document.getElementById("listToggle").onclick = function(){ setListExpanded(!listExpanded); };
+document.getElementById("listPrint").onclick = function(){
+  setListExpanded(true);
+  window.print();
+};
 renderList("dog");
 
 /* animal hospitals by county */
