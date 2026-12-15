@@ -74,6 +74,7 @@ select{width:100%;font-size:17px;padding:13px 14px;border:2px solid var(--line);
   padding:10px;border-radius:999px;cursor:pointer;font-family:inherit}
 .toggle button.on{background:var(--green);color:#fff}
 .check-group h3{margin-bottom:4px}
+#checklist[hidden]{display:none!important}
 .check-item{display:flex;gap:12px;align-items:flex-start;padding:10px 4px;border-bottom:1px dashed var(--line);cursor:pointer}
 .check-item:last-child{border-bottom:none}
 .check-item input{width:24px;height:24px;accent-color:var(--green);flex:0 0 auto;margin-top:3px}
@@ -256,7 +257,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding:0 20px 34px;m
       <button type="button" id="listCat">🐱 貓咪清單</button>
     </div>
     <button type="button" class="btn btn-ghost" id="listToggle">展開準備清單</button>
-    <div id="checklist" style="display:none"></div>
+    <div id="checklist" hidden></div>
     <button type="button" class="btn btn-ghost" id="listPrint">🖨️ 列印／存成 PDF</button>
 
     <h3>第一年費用估算（參考區間）</h3>
@@ -370,33 +371,75 @@ var LISTS = {
   ]
 };
 
-function currentStore(){
+/* 門市只在初次載入判斷：?store=代碼、#門市代碼（QR 相容）或上次選擇。
+   章節錨點 #s1~#s8 只是捲動，絕不觸發選店家面板。 */
+var selectedStore = null;
+function storeFromUrl(){
+  var q = new URLSearchParams(location.search).get("store");
+  if(q && STORES[q]) return q;
   var h = location.hash.replace("#","").trim();
   return STORES[h] ? h : null;
 }
 function renderStore(){
-  var key = currentStore();
+  var key = selectedStore;
   var name = key ? "東森寵物 " + STORES[key] : "彰雲區門市";
   document.getElementById("storeName").textContent = name;
   document.getElementById("contactStore").textContent = name;
   document.title = "東森寵物 " + (key ? STORES[key] : "彰雲區") + "｜活體販售客人手冊";
-  document.getElementById("picker").classList.toggle("open", !key);
+}
+function selectStore(key){
+  if(!STORES[key]) return;
+  selectedStore = key;
+  try{ localStorage.setItem("livePetStore", key); }catch(e){}
+  renderStore();
+  document.getElementById("picker").classList.remove("open");
+  /* 把門市寫進 ?store=，清掉 hash，讓章節錨點專心捲動 */
+  try{
+    var url = new URL(location.href);
+    url.searchParams.set("store", key);
+    url.hash = "";
+    history.replaceState(null, "", url);
+  }catch(e){}
 }
 var grid = document.getElementById("storeGrid");
 Object.keys(STORES).forEach(function(k){
   var b = document.createElement("button");
   b.type = "button"; b.textContent = STORES[k];
-  b.onclick = function(){ location.hash = k; };
+  b.onclick = function(){ selectStore(k); };
   grid.appendChild(b);
 });
 document.getElementById("changeStore").onclick = function(){
   document.getElementById("picker").classList.add("open");
 };
 document.getElementById("picker").addEventListener("click", function(e){
-  if(e.target === this && currentStore()) this.classList.remove("open");
+  if(e.target === this && selectedStore) this.classList.remove("open");
 });
-window.addEventListener("hashchange", renderStore);
+/* 只有 hash 變成門市代碼時才切換門市；章節錨點不處理 */
+window.addEventListener("hashchange", function(){
+  var h = location.hash.replace("#","").trim();
+  if(STORES[h] && h !== selectedStore) selectStore(h);
+});
+selectedStore = storeFromUrl();
+if(!selectedStore){
+  try{
+    var saved = localStorage.getItem("livePetStore");
+    if(saved && STORES[saved]) selectedStore = saved;
+  }catch(e){}
+}
 renderStore();
+if(selectedStore){
+  /* 已有門市：正規化網址為 ?store=，不跳面板 */
+  try{
+    var u = new URL(location.href);
+    if(u.searchParams.get("store") !== selectedStore || STORES[u.hash.replace("#","")]){
+      u.searchParams.set("store", selectedStore);
+      if(STORES[u.hash.replace("#","")]) u.hash = "";
+      history.replaceState(null, "", u);
+    }
+  }catch(e){}
+}else{
+  document.getElementById("picker").classList.add("open");
+}
 
 /* breed */
 var sel = document.getElementById("breedSelect");
@@ -429,7 +472,7 @@ function renderList(kind){
   LISTS[kind].forEach(function(group){ listCount += group[1].length; });
   document.getElementById("listToggle").textContent =
     listExpanded ? "收合準備清單" : ("共 " + listCount + " 項，點此展開");
-  document.getElementById("checklist").style.display = listExpanded ? "" : "none";
+  document.getElementById("checklist").hidden = !listExpanded;
   var html = "";
   LISTS[kind].forEach(function(group){
     html += '<div class="check-group"><h3>' + group[0] + '</h3>';
@@ -456,7 +499,7 @@ document.getElementById("listDog").onclick = function(){ setList(true); };
 document.getElementById("listCat").onclick = function(){ setList(false); };
 function setListExpanded(expanded){
   listExpanded = expanded;
-  document.getElementById("checklist").style.display = listExpanded ? "" : "none";
+  document.getElementById("checklist").hidden = !listExpanded;
   document.getElementById("listToggle").textContent =
     listExpanded ? "收合準備清單" : ("共 " + listCount + " 項，點此展開");
 }
