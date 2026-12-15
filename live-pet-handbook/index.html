@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>東森寵物｜活體販售客人手冊</title>
+<meta name="description" content="帶毛孩回家前，先看懂健康保障、品種提醒與回家第一週照護。免註冊、免留資料。">
+<style>
+:root{
+  --green:#1d4a44; --green2:#27665d; --green-soft:#e8f1ef;
+  --orange:#e8913a; --orange-soft:#fdf1e3;
+  --ink:#22302e; --muted:#5f6f6c; --line:#dde7e4;
+  --red:#c0392b; --red-soft:#fdecea; --amber:#9a6a12; --amber-soft:#fff6dd;
+  --radius:18px; --shadow:0 2px 14px rgba(29,74,68,.08);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;
+  background:#f4f8f7;color:var(--ink);font-size:17px;line-height:1.75}
+header{background:var(--green);color:#fff;padding:26px 20px 22px;text-align:center}
+header .brand{font-size:15px;letter-spacing:.35em;opacity:.85}
+header h1{margin:8px 0 4px;font-size:27px;line-height:1.35}
+header .sub{color:#f5c48a;font-size:16px;margin:0}
+#storeTag{display:inline-block;margin-top:14px;background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:5px 16px;font-size:15px}
+#storeTag button{background:none;border:none;color:#f5c48a;font-size:14px;cursor:pointer;padding:0 0 0 8px;font-family:inherit}
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);display:flex;gap:8px;overflow-x:auto;padding:10px 14px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;text-decoration:none;color:var(--green);background:var(--green-soft);
+  border-radius:999px;padding:6px 14px;font-size:15px;font-weight:600}
+main{max-width:720px;margin:0 auto;padding:18px 16px 40px}
+.intro{background:var(--orange-soft);border:1px solid #f3ddba;border-radius:var(--radius);
+  padding:16px 18px;margin-bottom:18px;font-size:16px}
+.intro strong{color:#9a5a10}
+section{background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:22px 20px;margin-bottom:18px;scroll-margin-top:66px}
+section h2{margin:0 0 6px;font-size:22px;color:var(--green);display:flex;align-items:center;gap:10px}
+section h2 .no{background:var(--green);color:#fff;width:30px;height:30px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;font-size:16px;flex:0 0 auto}
+section .lead{color:var(--muted);margin:0 0 14px;font-size:16px}
+h3{font-size:18px;color:var(--green2);margin:20px 0 8px}
+ul{margin:8px 0;padding-left:22px}
+li{margin:6px 0}
+.doc-list{list-style:none;padding:0;margin:0}
+.doc-list li{background:var(--green-soft);border-radius:12px;padding:12px 16px;margin:10px 0}
+.doc-list b{color:var(--green)}
+.doc-list span{display:block;color:var(--muted);font-size:15px}
+.warranty{border:2px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+.warranty .when{display:inline-block;background:var(--orange);color:#fff;font-weight:700;
+  border-radius:999px;padding:2px 14px;font-size:15px;margin-bottom:8px}
+.warranty h3{margin:4px 0 8px;font-size:19px;color:var(--ink)}
+.warranty p{margin:6px 0}
+.tag{display:inline-block;background:var(--green-soft);color:var(--green);border-radius:8px;
+  padding:1px 10px;margin:2px 2px 2px 0;font-size:15px}
+.note{background:var(--amber-soft);border-left:5px solid var(--orange);border-radius:10px;
+  padding:12px 16px;margin:14px 0;font-size:16px}
+.alert{background:var(--red-soft);border-left:5px solid var(--red);border-radius:10px;
+  padding:12px 16px;margin:14px 0}
+.alert b{color:var(--red)}
+.steps{counter-reset:step;list-style:none;padding:0;margin:0}
+.steps li{position:relative;padding:10px 0 10px 46px;border-bottom:1px dashed var(--line)}
+.steps li:last-child{border-bottom:none}
+.steps li::before{counter-increment:step;content:counter(step);position:absolute;left:0;top:12px;
+  width:32px;height:32px;border-radius:50%;background:var(--orange);color:#fff;font-weight:700;
+  display:flex;align-items:center;justify-content:center}
+label.field{display:block;font-weight:700;color:var(--green);margin:14px 0 6px}
+select{width:100%;font-size:17px;padding:13px 14px;border:2px solid var(--line);border-radius:12px;
+  background:#fff;color:var(--ink);font-family:inherit}
+#breedResult{margin-top:14px;background:var(--green-soft);border-radius:14px;padding:16px 18px;display:none}
+#breedResult h3{margin-top:0}
+.toggle{display:flex;background:var(--green-soft);border-radius:999px;padding:4px;margin:12px 0}
+.toggle button{flex:1;border:none;background:transparent;font-size:17px;font-weight:700;color:var(--muted);
+  padding:10px;border-radius:999px;cursor:pointer;font-family:inherit}
+.toggle button.on{background:var(--green);color:#fff}
+.check-group h3{margin-bottom:4px}
+.check-item{display:flex;gap:12px;align-items:flex-start;padding:10px 4px;border-bottom:1px dashed var(--line);cursor:pointer}
+.check-item:last-child{border-bottom:none}
+.check-item input{width:24px;height:24px;accent-color:var(--green);flex:0 0 auto;margin-top:3px}
+.check-item small{display:block;color:var(--muted);font-size:14px}
+.check-item.done span{text-decoration:line-through;color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:16px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--green);background:var(--green-soft)}
+td.r,th.r{text-align:right;white-space:nowrap}
+tr.total td{font-weight:700;color:var(--green);border-top:2px solid var(--green)}
+.btn{display:block;width:100%;border:none;border-radius:999px;padding:15px;font-size:17px;font-weight:700;
+  cursor:pointer;font-family:inherit;margin-top:16px}
+.btn-primary{background:var(--orange);color:#fff}
+.btn-ghost{background:#fff;color:var(--green);border:2px solid var(--green)}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:0 20px 34px;max-width:720px;margin:0 auto}
+#picker{position:fixed;inset:0;background:rgba(20,40,37,.55);z-index:50;display:none;
+  align-items:flex-end;justify-content:center}
+#picker.open{display:flex}
+#picker .sheet{background:#fff;border-radius:22px 22px 0 0;width:100%;max-width:560px;
+  padding:24px 20px calc(20px + env(safe-area-inset-bottom));max-height:86vh;overflow:auto}
+#picker h2{margin:0 0 4px;color:var(--green);font-size:21px}
+#picker p{color:var(--muted);margin:0 0 14px;font-size:15px}
+.store-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.store-grid button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:15px 8px;
+  font-size:17px;font-weight:700;color:var(--green);cursor:pointer;font-family:inherit}
+.store-grid button:active{background:var(--green-soft)}
+@media print{
+  nav,header .sub,#storeTag button,.btn,#picker{display:none!important}
+  body{background:#fff;font-size:14px}
+  section{box-shadow:none;break-inside:avoid}
+}
+.vet-tools{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+.vet-tools select,.vet-tools input{width:100%;font-size:17px;padding:12px;border:1px solid #cfd8d3;border-radius:12px;background:#fff;color:inherit}
+.vet-badge{display:inline-block;background:#e07840;color:#fff;font-size:13px;border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:middle}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">東 森 寵 物</div>
+  <h1>活體販售客人手冊</h1>
+  <p class="sub">帶毛孩回家前，先確認你們合不合拍</p>
+  <div id="storeTag"><span id="storeName">彰雲區門市</span><button type="button" id="changeStore">切換門市</button></div>
+</header>
+
+<nav>
+  <a href="#s1">迎接新成員</a><a href="#s2">健康保障</a><a href="#s3">品種提醒</a>
+  <a href="#s4">回家第一週</a><a href="#s5">飼主責任</a><a href="#s6">準備清單</a><a href="#s7">動物醫院</a><a href="#s8">門市聯絡</a>
+</nav>
+
+<main>
+  <div class="intro">
+    這本手冊幫您在帶毛孩回家前，看懂<strong>健康保障怎麼算、您的品種要注意什麼、回家第一週怎麼照顧</strong>。
+    免註冊、不用留姓名電話，隨時掃碼回來看。
+  </div>
+
+  <!-- 1 -->
+  <section id="s1">
+    <h2><span class="no">1</span>迎接新成員</h2>
+    <p class="lead">交付當天，門市應依《動物保護法》第 22 條之 2 提供下列文件，請逐項確認收齊：</p>
+    <ul class="doc-list">
+      <li><b>寵物登記證明</b><span>晶片登記文件，之後移轉到您名下會用到。</span></li>
+      <li><b>特定寵物飼養管理須知</b><span>法定飼養須知，請帶回家詳讀。</span></li>
+      <li><b>獸醫檢驗證明書或診斷書</b><span>最近 3 個月內由獸醫師開立。</span></li>
+      <li><b>來源母犬／母貓晶片號碼</b><span>毛孩來源可追溯的依據。</span></li>
+      <li><b>買賣契約書一份</b><span>契約一式兩份，雙方各執一份，請妥善保存。</span></li>
+    </ul>
+    <div class="note">💡 付款全數付訖並完成交付後，毛孩的所有權才正式移轉給您。若先付定金、交付前毛孩染病或死亡，門市應主動告知，並退還定金或經您同意更換另一隻。</div>
+  </section>
+
+  <!-- 2 -->
+  <section id="s2">
+    <h2><span class="no">2</span>健康保障（白話版）</h2>
+    <p class="lead">保障分三段，期限從「交付日」起算。共同原則：<b>先到政府核定的合格動物醫院就診、取得診斷證明書，再通知購買門市</b>。</p>
+
+    <div class="warranty">
+      <span class="when">交付後 48 小時內</span>
+      <h3>急性症狀保障</h3>
+      <p>毛孩經診斷有下列情形，並有合格動物醫院診斷證明書，門市應<b>更換同等值的寵物</b>給您：</p>
+      <p><span class="tag">發高燒</span><span class="tag">持續性下痢或嘔吐</span><span class="tag">肺炎</span></p>
+      <p>若只是輕微異常，請<b>立刻告知門市</b>，一起協調後續處理，不要自己觀察拖延。超過 48 小時，則由飼主自行負責。</p>
+    </div>
+
+    <div class="warranty">
+      <span class="when">交付後 15 日內</span>
+      <h3>重大傳染病保障</h3>
+      <p>經合格動物醫院確診下列疾病，門市應更換同等值的寵物，患病毛孩交由門市帶回照顧：</p>
+      <p><span class="tag">狂犬病</span><span class="tag">犬瘟熱</span><span class="tag">犬小病毒</span></p>
+      <p>另外，<b>帶回 7 天內</b>罹患下列疾病也適用：</p>
+      <p><span class="tag">出血性腸炎</span><span class="tag">犬冠狀病毒性腸炎</span><span class="tag">貓傳染性腹膜炎</span><span class="tag">貓瘟</span><span class="tag">貓愛滋病</span><span class="tag">貓白血病</span><span class="tag">貓卡里西病毒</span></p>
+    </div>
+
+    <div class="warranty">
+      <span class="when">交付後 180 日內</span>
+      <h3>先天／遺傳疾病保障</h3>
+      <p>經合格動物醫院診斷證明患有下列先天或遺傳疾病，門市應更換同等值的寵物，患病毛孩由門市帶回：</p>
+      <p><span class="tag">肝門靜脈分流</span><span class="tag">水腦</span><span class="tag">先天性或遺傳性癲癇</span><span class="tag">先天性膝蓋骨異位</span><span class="tag">先天性髖關節疾病</span><span class="tag">先天性或遺傳性心臟病</span><span class="tag">青光眼</span><span class="tag">白內障</span><span class="tag">犬遺傳性視網膜退化症 PRA</span><span class="tag">耳聾</span></p>
+    </div>
+
+    <h3>保障不適用的情形</h3>
+    <ul>
+      <li><b>責任除外：</b>天然災害、意外傷害、飼養不當及其他不可抗力人為因素造成的死亡或疾病，不在保障範圍。</li>
+      <li><b>未依指導飼養：</b>未依門市指導方式飼養，或未定期到合格動物醫院健康檢查、驅蟲、施打預防注射，因此造成的傷害或死亡，門市無需負責。</li>
+      <li><b>不願更換：</b>若診斷符合上述保障但您不願意更換寵物，視同放棄權利，毛孩由您自行負責，不得再請求賠償。</li>
+      <li><b>期限屆滿後：</b>上述期間經過後發生的疾病，由飼主自行負責。</li>
+    </ul>
+    <div class="alert"><b>重要：</b>本手冊為白話說明，協助您理解；雙方權利義務以您簽署之《特定寵物買賣契約書》為準。</div>
+  </section>
+
+  <!-- 3 -->
+  <section id="s3">
+    <h2><span class="no">3</span>品種健康提醒</h2>
+    <p class="lead">不同品種因生理構造或演化，有常見的健康風險。這不是疾病本身，而是品種特性的一部分，無法百分之百避免；有些幼年即可發現，有些到成犬、老年才逐漸顯現。我們已為售出的毛孩做基本健康檢查與晶片登錄，交付時無明顯異常，但無法保證未來完全不發病，也無法預先排除所有基因相關疾病。</p>
+
+    <div class="toggle" role="tablist">
+      <button type="button" id="tabDog" class="on">🐶 狗狗</button>
+      <button type="button" id="tabCat">🐱 貓咪</button>
+    </div>
+
+    <div id="dogPane">
+      <label class="field" for="breedSelect">選擇您的犬種，查看好發疾病</label>
+      <select id="breedSelect"><option value="">— 請選擇犬種 —</option></select>
+      <div id="breedResult"></div>
+      <div class="note">💡 180 天內若經獸醫診斷為先天或遺傳疾病，依契約規定協助處理；保固期後出現的病徵，醫療與照護費用由飼主自行負擔。定期健康檢查、良好生活環境，是幫助毛孩健康成長最重要的事。</div>
+    </div>
+
+    <div id="catPane" style="display:none">
+      <h3>貓傳染性腹膜炎（FIP）說明</h3>
+      <p>貓冠狀病毒分兩種：<b>腸道型（FECV）</b>與<b>傳染性腹膜炎病毒（FIPV）</b>。FECV 在貓咪中非常常見，主要由糞口感染，盛行率可達 <b>75%～90%</b>，通常只造成輕微下痢，多數貓咪可在 9 個月內將病毒排除、由陽性轉陰性，致死率極低（&lt;1%）。</p>
+      <p>但 FECV 有 <b>5%～12%</b> 的機率突變為致死率極高（&gt;99%）的 FIPV。突變原因至今不明，只能確定與<b>緊迫（壓力）</b>有關；統計上品種貓較容易發生（約 70%），以幼貓為主，多發生在 2 歲之前。</p>
+      <div class="note"><b>請先理解三件事：</b>
+        <ul>
+          <li>FECV 突變為 FIPV 是機率問題，無法百分百預防，責任無法歸咎於任何人。</li>
+          <li>可以做的是<b>減少緊迫</b>，降低病毒突變的可能性。</li>
+          <li>帶貓咪回家後，請細心觀察牠是否處於緊迫狀態，盡量減少壓力源，維持免疫能力。</li>
+        </ul>
+      </div>
+      <h3>減少緊迫的方法</h3>
+      <ul>
+        <li>緊迫就是貓咪的緊張與壓力，會造成免疫系統低下。洗澡、打預防針、鞭炮聲、陌生人拜訪、家庭成員互動方式，都可能造成緊迫。</li>
+        <li>每隻貓個性不同：喜歡熱鬧的貓，常與小朋友玩耍或許能提升免疫力；個性文靜的貓，過度互動反而是壓力。</li>
+        <li>沒有統一標準做法，請觀察您的貓的個性與反應，配合調整飼養環境，給牠安靜、能躲藏休息的空間。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section id="s4">
+    <h2><span class="no">4</span>回家第一週</h2>
+    <p class="lead">第一週是適應期，也是健康保障最關鍵的觀察期。照這個順序來：</p>
+    <ol class="steps">
+      <li><b>先安頓，再互動。</b>準備安靜的休息區（睡窩、飲水、如廁區分開），讓毛孩自己探索，不要一回家就輪流抱、洗澡或帶去人多的地方。</li>
+      <li><b>飲食不要驟變。</b>先延續門市餵食的主食與份量；要換糧請用 7 天漸進混合（新糧比例逐日增加），避免腸胃不適。隨時提供乾淨飲水。</li>
+      <li><b>如廁訓練要有耐心。</b>狗狗飯後、睡醒、玩耍後帶到定點；貓咪把貓砂盆放在安靜角落。尿錯不要處罰，清潔去味、回到定點獎勵。</li>
+      <li><b>確認疫苗與驅蟲時程。</b>對照檢驗證明與門市說明，把下一劑預防注射、驅蟲日期記下來，定期到合格動物醫院健康檢查、驅蟲、打預防針——這也是保障有效的前提。</li>
+      <li><b>減少緊迫。</b>尤其貓咪：降低噪音與陌生訪客，給躲藏空間；狗狗避免過度興奮與長時間獨處。</li>
+    </ol>
+    <div class="alert"><b>⚠️ 出現警訊，立刻就醫並通知門市：</b>發高燒、持續嘔吐或下痢、呼吸急促或困難、精神食慾明顯變差、抽搐。48 小時與 7 天保障期限很短，不要在家觀察拖延；就醫後保留診斷證明書，並第一時間聯繫購買門市。</div>
+  </section>
+
+  <!-- 5 -->
+  <section id="s5">
+    <h2><span class="no">5</span>飼主責任</h2>
+    <p class="lead">購買前請清楚了解《動物保護法》規範的飼主責任，以下是契約中約定由飼主配合的事項：</p>
+    <ul>
+      <li><b>配合晶片登記移轉：</b>請配合門市辦理毛孩的晶片登記移轉作業。</li>
+      <li><b>絕育與健檢費用自負：</b>節育費用及健康檢查費用（包括血檢、貓愛滋／白血病病毒篩檢、X 光、理學檢查、糞便寄生蟲檢查等）由飼主自行負擔。</li>
+      <li><b>定期回診：</b>依門市指導方式飼養，並定期至合格動物醫院健康檢查、驅蟲、施打預防注射。</li>
+      <li><b>外觀變化不退換：</b>毛孩會因基因、飲食、日照、健康、營養等因素，身型大小、毛色等外觀有所變化，不因外觀變化請求退、換。</li>
+      <li><b>不棄養：</b>若真的無法繼續飼養，請先聯繫購買門市或原認養單位尋求協助轉介，切勿棄養。</li>
+    </ul>
+  </section>
+
+  <!-- 6 -->
+  <section id="s6">
+    <h2><span class="no">6</span>準備清單與費用估算</h2>
+    <p class="lead">勾選您已備齊的用品，可列印帶去門市一次購齊。</p>
+    <div class="toggle">
+      <button type="button" id="listDog" class="on">🐶 狗狗清單</button>
+      <button type="button" id="listCat">🐱 貓咪清單</button>
+    </div>
+    <div id="checklist"></div>
+    <button type="button" class="btn btn-ghost" onclick="window.print()">🖨️ 列印／存成 PDF</button>
+
+    <h3>第一年費用估算（參考區間）</h3>
+    <table>
+      <tr><th>項目</th><th class="r">第一年約</th></tr>
+      <tr><td>主食與零食</td><td class="r">12,000 – 24,000 元</td></tr>
+      <tr><td>醫療保健（疫苗、驅蟲、健檢、絕育）</td><td class="r">8,000 – 18,000 元</td></tr>
+      <tr><td>用品與清潔（睡窩、牽繩／貓砂、清潔）</td><td class="r">6,000 – 12,000 元</td></tr>
+      <tr><td>美容與保健品</td><td class="r">6,000 – 15,000 元</td></tr>
+      <tr><td>玩具與其他</td><td class="r">3,000 – 8,000 元</td></tr>
+      <tr class="total"><td>第一年合計</td><td class="r">約 35,000 – 77,000 元</td></tr>
+    </table>
+    <p style="color:var(--muted);font-size:15px">※ 為一般估算參考，實際依毛孩體型、健康狀況與醫療需求而定；建議另備緊急醫療預備金。</p>
+  </section>
+
+  <!-- 7 -->
+  <section id="s7">
+    <h2><span class="no">7</span>動物醫院</h2>
+    <p class="lead">東森寵物與慈愛動物醫院合作（全台 18 個醫療合作據點）。交付後請定期至合格動物醫院健檢、驅蟲、預防注射；保固期間就醫請保留診斷證明書並通知購買門市；緊急狀況先就醫、再通知門市。夜間緊急可洽<b>慈愛台中總院 24H 急診 04-2406-6688</b>。</p>
+    <div class="vet-tools">
+      <label>選擇縣市
+        <select id="vetCounty">
+          <option value="彰化縣">彰化縣（66 家）</option>
+          <option value="雲林縣">雲林縣（40 家）</option>
+          <option value="台中市">台中市（合作醫院）</option>
+          <option value="嘉義市">嘉義市（合作醫院）</option>
+        </select>
+      </label>
+      <input id="vetSearch" type="search" placeholder="搜尋鄉鎮或醫院名稱，如：員林、斗六、慈愛">
+    </div>
+    <p id="vetCount" style="color:var(--muted);font-size:15px;margin:8px 0"></p>
+    <ul class="doc-list" id="vetList"></ul>
+    <p style="color:var(--muted);font-size:15px">※ 資料來源：農業部動物醫院（診所）公開資料（經 animal.clinic-tw.tw 整理，2026-12-15 查核）、雲林縣政府犬貓動物醫院名冊、彰化縣獸醫師公會名冊。營業時間以醫院最新公告為準，出門前請先電話確認；清單順序不代表醫療品質評價。</p>
+  </section>
+
+  <!-- 8 -->
+  <section id="s8">
+    <h2><span class="no">8</span>門市聯絡</h2>
+    <p class="lead">您的購買門市：<b id="contactStore" style="color:var(--green)">彰雲區門市</b></p>
+    <ul>
+      <li>健康保障、文件或飼養問題，請洽購買門市，並準備好契約書與診斷證明書（若有就醫）。</li>
+      <li>出現警訊症狀：<b>先就醫、再通知門市</b>，不要等門市回覆才送醫。</li>
+      <li>用品補齊、美容、保健諮詢，都歡迎回門市聊聊。</li>
+    </ul>
+    <div class="note">謝謝您選擇東森寵物。妥善照顧、定期健康檢查與良好生活環境，是陪毛孩健康成長最重要的事。祝您與新成員共同度過充實、溫馨的時光 🐾</div>
+  </section>
+</main>
+
+<footer>
+  本手冊為飼養與保障之白話說明，不取代獸醫或專業人員建議；<br>
+  雙方權利義務以簽署之《特定寵物買賣契約書》為準。
+</footer>
+
+<div id="picker" role="dialog" aria-label="選擇門市">
+  <div class="sheet">
+    <h2>您在哪間門市購買？</h2>
+    <p>選擇後手冊會顯示您的購買門市，之後掃店內 QR 會自動帶入。</p>
+    <div class="store-grid" id="storeGrid"></div>
+  </div>
+</div>
+
+<script>
+var STORES = {
+  "changhua-zhongshan":"彰化中山店",
+  "changhua-zhongzheng":"彰化中正店",
+  "hemei-zhangmei":"和美彰美店",
+  "yuanlin-sanmindong":"員林三民東店",
+  "beidou-zhonghua":"北斗中華店",
+  "douliu-minshengnan":"斗六民生南店",
+  "dounan-yanping":"斗南延平店",
+  "xiluo-gongzheng":"西螺公正店",
+  "beigang-minxiang":"北港民享店"
+};
+var BREEDS = {
+  "黃金獵犬":"髖關節發育不良（CHD）",
+  "拉布拉多犬":"髖關節發育不良（CHD）",
+  "柴犬":"視網膜退化、青光眼、白內障、膝關節異位、乳糜胸",
+  "法國鬥牛犬":"短吻犬阻塞性呼吸道症候群、椎間盤疾病、皮膚病",
+  "柯基犬":"退化性脊髓神經病變、椎間盤疾病、髖關節發育不良",
+  "吉娃娃":"膝關節異位、心臟病、氣管塌陷、癲癇、水腦",
+  "馬爾濟斯":"膝關節異位、心臟病、氣管塌陷",
+  "哈士奇":"髖關節發育不良、白內障、癲癇",
+  "雪納瑞":"泌尿道結石、心臟病、異位性皮膚炎",
+  "臘腸犬":"椎間盤突出、白內障、癲癇",
+  "狐狸犬":"氣管塌陷、膝關節異位、白內障",
+  "貴賓犬":"膝關節異位、遺傳性視網膜退化症（PRA）、氣管塌陷",
+  "博美犬":"氣管塌陷、膝關節異位、心臟病",
+  "約克夏":"膝關節異位、氣管塌陷、心臟病",
+  "米格魯":"癲癇、椎間盤疾病、肥胖相關疾病",
+  "邊境牧羊犬":"癲癇、髖關節發育不良、眼睛異常（COLLIE EYE）",
+  "傑克羅素":"膝關節異位、耳疾、皮膚病",
+  "西施犬":"癲癇、膝關節異位、異位性皮膚炎",
+  "西高地白梗":"異位性皮膚炎、特發性肺纖維化（IPF）、克隆氏病（消化道問題）"
+};
+var LISTS = {
+  dog:[
+    ["必備",[["食碗、水碗","防滑、好清洗"],["幼犬／成犬主食","先延續門市餵食的品牌與份量"],["項圈、牽繩與名牌","外出繫牽繩，名牌留聯絡方式"],["睡窩","安靜角落，遠離風口"],["尿布墊／如廁用品","定點訓練用"],["外出提籠／運輸籠","就醫與移動安全"]]],
+    ["照護",[["梳毛工具、指甲剪","定期梳毛剪指甲"],["潔耳、潔牙用品","從小習慣"],["洗毛精","幼犬專用、溫和配方"],["玩具","耐咬、無小零件"]]],
+    ["建議加購",[["圍欄／防滑墊","限制活動範圍、保護關節"],["保健品","依獸醫或門市建議"],["美容預約","定期洗澡修剪"]]]
+  ],
+  cat:[
+    ["必備",[["食碗、水碗","水碗與食碗分開放"],["幼貓／成貓主食","先延續門市餵食的品牌與份量"],["貓砂盆與貓砂","安靜角落，數量＝貓數＋1"],["睡窩／躲藏空間","給貓安全感、減少緊迫"],["外出提籠","就醫與移動安全"],["抓板／貓抓柱","保護傢俱"]]],
+    ["照護",[["梳毛工具、指甲剪","定期梳毛剪指甲"],["化毛／排毛用品","依門市建議"],["清潔用品","貓專用、無刺激"],["逗貓玩具","每天互動放電"]]],
+    ["建議加購",[["防墜網／窗戶防護","高樓層必備"],["飲水機","增加飲水量、保護泌尿道"],["保健品","依獸醫或門市建議"]]]
+  ]
+};
+
+function currentStore(){
+  var h = location.hash.replace("#","").trim();
+  return STORES[h] ? h : null;
+}
+function renderStore(){
+  var key = currentStore();
+  var name = key ? "東森寵物 " + STORES[key] : "彰雲區門市";
+  document.getElementById("storeName").textContent = name;
+  document.getElementById("contactStore").textContent = name;
+  document.title = "東森寵物 " + (key ? STORES[key] : "彰雲區") + "｜活體販售客人手冊";
+  document.getElementById("picker").classList.toggle("open", !key);
+}
+var grid = document.getElementById("storeGrid");
+Object.keys(STORES).forEach(function(k){
+  var b = document.createElement("button");
+  b.type = "button"; b.textContent = STORES[k];
+  b.onclick = function(){ location.hash = k; };
+  grid.appendChild(b);
+});
+document.getElementById("changeStore").onclick = function(){
+  document.getElementById("picker").classList.add("open");
+};
+document.getElementById("picker").addEventListener("click", function(e){
+  if(e.target === this && currentStore()) this.classList.remove("open");
+});
+window.addEventListener("hashchange", renderStore);
+renderStore();
+
+/* breed */
+var sel = document.getElementById("breedSelect");
+Object.keys(BREEDS).forEach(function(b){
+  var o = document.createElement("option"); o.value = b; o.textContent = b; sel.appendChild(o);
+});
+sel.addEventListener("change", function(){
+  var box = document.getElementById("breedResult");
+  if(!sel.value){ box.style.display = "none"; return; }
+  box.innerHTML = "<h3>" + sel.value + "｜常見好發疾病</h3><p>" + BREEDS[sel.value] + "</p>" +
+    "<p style='color:var(--muted);font-size:15px;margin:0'>※ 資料來源：寵物犬好發疾病告知同意書。好發不代表一定會發生，定期健檢、發現異常及早就醫最重要。</p>";
+  box.style.display = "block";
+});
+
+/* dog/cat tabs */
+function setTab(dog){
+  document.getElementById("tabDog").classList.toggle("on", dog);
+  document.getElementById("tabCat").classList.toggle("on", !dog);
+  document.getElementById("dogPane").style.display = dog ? "" : "none";
+  document.getElementById("catPane").style.display = dog ? "none" : "";
+}
+document.getElementById("tabDog").onclick = function(){ setTab(true); };
+document.getElementById("tabCat").onclick = function(){ setTab(false); };
+
+/* checklist */
+function renderList(kind){
+  var html = "";
+  LISTS[kind].forEach(function(group){
+    html += '<div class="check-group"><h3>' + group[0] + '</h3>';
+    group[1].forEach(function(item){
+      html += '<label class="check-item"><input type="checkbox"><span>' + item[0] +
+              '<small>' + item[1] + '</small></span></label>';
+    });
+    html += '</div>';
+  });
+  var box = document.getElementById("checklist");
+  box.innerHTML = html;
+  box.querySelectorAll("input").forEach(function(cb){
+    cb.addEventListener("change", function(){
+      cb.closest(".check-item").classList.toggle("done", cb.checked);
+    });
+  });
+}
+function setList(dog){
+  document.getElementById("listDog").classList.toggle("on", dog);
+  document.getElementById("listCat").classList.toggle("on", !dog);
+  renderList(dog ? "dog" : "cat");
+}
+document.getElementById("listDog").onclick = function(){ setList(true); };
+document.getElementById("listCat").onclick = function(){ setList(false); };
+renderList("dog");
+
+/* animal hospitals by county */
+var VETS = {"彰化縣": [{"name": "佳亨動物醫院", "district": "彰化市", "address": "彰化縣彰化市萬安里永安街184巷33號", "phone": "04-7280885"}, {"name": "全興動物醫院", "district": "彰化市", "address": "彰化縣彰化市中正路2段256號", "phone": "04-7258916"}, {"name": "冠豪動物醫院", "district": "彰化市", "address": "彰化縣彰化市彰美路1段230號", "phone": "04-7200696"}, {"name": "博愛動物醫院", "district": "彰化市", "address": "彰化縣彰化市中山路二段955號", "phone": "04-7274910"}, {"name": "園緣動物醫院", "district": "彰化市", "address": "彰化縣彰化市中華西路168號", "phone": "04-7615088"}, {"name": "大森林動物醫院", "district": "彰化市", "address": "彰化縣彰化市中正路2段338號", "phone": "04-7287562"}, {"name": "安孚動物醫院", "district": "彰化市", "address": "彰化縣彰化市永福街30號", "phone": "04-7125960"}, {"name": "快樂寵物醫院", "district": "彰化市", "address": "彰化縣彰化市中山路3段155號", "phone": "04-7384978"}, {"name": "愛力動物醫院", "district": "彰化市", "address": "彰化縣彰化市金馬路一段639號", "phone": "04-7230300"}, {"name": "慈愛動物醫院 彰化中山分院", "district": "彰化市", "address": "彰化縣彰化市中山路二段515號", "phone": "04-7281066", "partner": true, "note": "彰雲區合作醫院，與東森寵物彰化中山店同址；看診週一、二、四、五、六 11:00–20:00，週三、週日休診"}, {"name": "慧光犬貓動物醫院", "district": "彰化市", "address": "彰化縣彰化市埔西街259號", "phone": "04-7633320"}, {"name": "旺旺動物醫院", "district": "彰化市", "address": "彰化縣彰化市彰南路1段405號", "phone": "04-7321657"}, {"name": "民家動物醫院", "district": "彰化市", "address": "彰化縣彰化市仁愛路124號", "phone": "04-7282581"}, {"name": "瀚保動物醫院", "district": "彰化市", "address": "彰化縣彰化市華山路182號", "phone": "04-7271399"}, {"name": "獸依動物醫院", "district": "彰化市", "address": "彰化縣彰化市中山路二段289號", "phone": "04-7285678"}, {"name": "禾沐動物醫院", "district": "彰化市", "address": "彰化縣彰化市辭修路467號", "phone": "04-7623210"}, {"name": "立安動物醫院", "district": "彰化市", "address": "彰化縣彰化市彰美路一段172號", "phone": "04-7270126"}, {"name": "築愛動物醫院", "district": "彰化市", "address": "彰化縣彰化市民生南路51號", "phone": "04-7239939"}, {"name": "興旺動物醫院", "district": "彰化市", "address": "彰化縣彰化市進德路90號", "phone": "04-7242277"}, {"name": "謝獸醫動物醫院", "district": "彰化市", "address": "彰化縣彰化市中山路2段616號", "phone": "04-7289465"}, {"name": "人愛動物醫院", "district": "鹿港鎮", "address": "彰化縣鹿港鎮中山路59號", "phone": "04-7762818"}, {"name": "龍貓動物醫院", "district": "鹿港鎮", "address": "彰化縣鹿港鎮彰鹿路7段639號", "phone": "04-7773488"}, {"name": "傑克動物醫院", "district": "和美鎮", "address": "彰化縣和美鎮愛國路51號", "phone": "04-7554628"}, {"name": "喬喬動物醫院", "district": "和美鎮", "address": "彰化縣和美鎮仁美路165號", "phone": "04-7559877"}, {"name": "艾咪動物醫院", "district": "和美鎮", "address": "彰化縣和美鎮和旺街51號", "phone": "04-7557325"}, {"name": "芯愛動物醫院", "district": "和美鎮", "address": "彰化縣和美鎮道周路553號", "phone": "04-7567481"}, {"name": "青松動物醫院", "district": "和美鎮", "address": "彰化縣和美鎮彰美路五段145號", "phone": "04-7559258"}, {"name": "家飛兒動物醫院", "district": "福興鄉", "address": "彰化縣福興鄉彰鹿路7段373號", "phone": "04-7773618"}, {"name": "小林犬貓診所", "district": "福興鄉", "address": "彰化縣福興鄉番花路1段167號", "phone": "04-7685805"}, {"name": "成愛動物醫院", "district": "福興鄉", "address": "彰化縣福興鄉彰鹿路7段708號", "phone": "04-7755984"}, {"name": "貝安動物醫院", "district": "秀水鄉", "address": "彰化縣秀水鄉彰水路一段187號", "phone": "04-7680211"}, {"name": "蘿伊動物醫院", "district": "花壇鄉", "address": "彰化縣花壇鄉中山路2段88號", "phone": "04-7867387"}, {"name": "中國動物醫院", "district": "員林市", "address": "彰化縣員林市中山路二段477之1號", "phone": "0920-273107"}, {"name": "佑旺動物醫院", "district": "員林市", "address": "彰化縣員林市員林大道六段286號", "phone": "04-8369896"}, {"name": "加恩動物醫院", "district": "員林市", "address": "彰化縣員林市員集路2段481號", "phone": "04-8361919"}, {"name": "叢林特殊寵物專科醫院", "district": "員林市", "address": "彰化縣員林市條和街350號1樓", "phone": "04-8333232"}, {"name": "員林動物醫院", "district": "員林市", "address": "彰化縣員林市靜修路49之3號", "phone": "04-8357631"}, {"name": "弘吉動物醫院", "district": "員林市", "address": "彰化縣員林市中山南路88號", "phone": "04-8328902"}, {"name": "忠愛動物醫院", "district": "員林市", "address": "彰化縣員林市中山路2段490號", "phone": "04-8335520"}, {"name": "永祥動物醫院", "district": "員林市", "address": "彰化縣員林市員東路二段209號", "phone": "04-8311781"}, {"name": "沛國動物醫院", "district": "員林市", "address": "彰化縣員林市三多里大智街4號", "phone": "04-8326979"}, {"name": "源峰家畜動物醫院", "district": "員林市", "address": "彰化縣員林市和平東街16號", "phone": "04-8332319"}, {"name": "濟生獸醫院", "district": "員林市", "address": "彰化縣員林市靜修路67之2號", "phone": "04-8343560"}, {"name": "生偉動物醫院", "district": "員林市", "address": "彰化縣員林市中山路二段131巷54弄24號", "phone": "04-8335769"}, {"name": "福來(Fly)動物醫院", "district": "員林市", "address": "彰化縣員林市浮圳路2段352之1號", "phone": "04-8316393"}, {"name": "華成家畜診所", "district": "員林市", "address": "彰化縣員林市大同路二段30號", "phone": "04-8328112"}, {"name": "農友家畜醫院", "district": "員林市", "address": "彰化縣員林市育英路125號", "phone": "04-8374203"}, {"name": "青田動物醫院", "district": "員林市", "address": "彰化縣員林市莒光路697之6號", "phone": "04-8334919"}, {"name": "惟仁動物醫院", "district": "溪湖鎮", "address": "彰化縣溪湖鎮彰水路2段175號", "phone": "04-8810093"}, {"name": "李家畜診所", "district": "溪湖鎮", "address": "彰化縣溪湖鎮環中街69號", "phone": "04-8853981"}, {"name": "楊育瑋獸醫診所", "district": "溪湖鎮", "address": "彰化縣溪湖鎮培英路38號", "phone": "0971-877328"}, {"name": "犬谷動物醫院", "district": "溪湖鎮", "address": "彰化縣溪湖鎮大突里地政路31號1樓", "phone": "04-8852426"}, {"name": "聯合動物醫院", "district": "溪湖鎮", "address": "彰化縣溪湖鎮二溪路1段432號", "phone": "04-8815585"}, {"name": "陳獸醫動物醫院", "district": "溪湖鎮", "address": "彰化縣溪湖鎮大溪路二段491號", "phone": "04-8811999"}, {"name": "勝宏動物醫院", "district": "田中鎮", "address": "彰化縣田中鎮中新路231巷31號", "phone": "04-8742410"}, {"name": "永興家畜診所", "district": "永靖鄉", "address": "彰化縣永靖鄉永北村水尾路226號", "phone": "04-8223082"}, {"name": "詹動物醫院", "district": "永靖鄉", "address": "彰化縣永靖鄉中山路一段837號", "phone": "04-8231715"}, {"name": "佑明動物醫院", "district": "北斗鎮", "address": "彰化縣北斗鎮地政路360巷20號", "phone": "04-8885251"}, {"name": "田茂家畜診所", "district": "北斗鎮", "address": "彰化縣北斗鎮復興路200巷40弄8號", "phone": "04-8871538"}, {"name": "躍犬獸醫院", "district": "北斗鎮", "address": "彰化縣北斗鎮四維路66號", "phone": "04-8870977"}, {"name": "振森動物診所", "district": "二林鎮", "address": "彰化縣二林鎮斗苑路4段241號", "phone": "04-8969043"}, {"name": "提姆動物醫院", "district": "二林鎮", "address": "彰化縣二林鎮撫遠街128號", "phone": "04-8966498"}, {"name": "杏林獸醫院", "district": "二林鎮", "address": "彰化縣二林鎮仁愛路362號", "phone": "04-8950710"}, {"name": "佳佳動物醫院", "district": "田尾鄉", "address": "彰化縣田尾鄉饒平村中山路1段350之2號", "phone": "04-8833766"}, {"name": "弘群動物診所", "district": "芳苑鄉", "address": "彰化縣芳苑鄉三合村埤北路37號", "phone": "04-8965416"}, {"name": "會統動物診所", "district": "溪州鄉", "address": "彰化縣溪州鄉瓦厝村中山路3段397號", "phone": "04-8895036"}], "雲林縣": [{"name": "佑安動物醫院", "district": "斗六市", "address": "雲林縣斗六市永安路110號", "phone": "05-5321230"}, {"name": "佳昇動物醫院", "district": "斗六市", "address": "雲林縣斗六市西平路303號", "phone": "05-5511660"}, {"name": "好主人寵物極光獸醫院", "district": "斗六市", "address": "雲林縣斗六市保長路52之6號", "phone": "0908960783"}, {"name": "富隆動物醫院", "district": "斗六市", "address": "雲林縣斗六市中正路133號1樓", "phone": "05-5329134"}, {"name": "弘安動物醫院", "district": "斗六市", "address": "雲林縣斗六市西平路276號", "phone": "05-5333536"}, {"name": "愛親獸醫院", "district": "斗六市", "address": "雲林縣斗六市永昌西街177號", "phone": "05-5361313"}, {"name": "文志動物醫院", "district": "斗六市", "address": "雲林縣斗六市文化路344號", "phone": "05-5322735"}, {"name": "斗六動物醫院", "district": "斗六市", "address": "雲林縣斗六市雲林路一段82號", "phone": "05-5325013"}, {"name": "新生動物醫院", "district": "斗六市", "address": "雲林縣斗六市社口里六合街63號", "phone": "05-5338320"}, {"name": "欣欣動物醫院", "district": "斗六市", "address": "雲林縣斗六市成功路519之1號", "phone": "05-5331122"}, {"name": "第一家畜醫院", "district": "斗六市", "address": "雲林縣斗六市鎮西里保長路46之2號", "phone": "05-5375629"}, {"name": "聯益家畜診所", "district": "斗六市", "address": "雲林縣斗六市西平路18之1號", "phone": "05-5326856"}, {"name": "萌星人動物醫院", "district": "斗六市", "address": "雲林縣斗六市府中街17號", "phone": "05-5361560"}, {"name": "長興動物醫院", "district": "斗六市", "address": "雲林縣斗六市榴南里南仁路122號", "phone": "05-5572888"}, {"name": "中美動物醫院", "district": "斗南鎮", "address": "雲林縣斗南鎮中天里順安街173號", "phone": "05-5972150"}, {"name": "佑晟動物醫院", "district": "斗南鎮", "address": "雲林縣斗南鎮順安街30號", "phone": "05-5964798"}, {"name": "行健行賽鴿醫院", "district": "斗南鎮", "address": "雲林縣斗南鎮延平路一段一二一號", "phone": "05-5965789"}, {"name": "誠浩動物醫院", "district": "斗南鎮", "address": "雲林縣斗南鎮西歧里建國一路55號", "phone": "05-5966561"}, {"name": "佳佳動物醫院", "district": "虎尾鎮", "address": "雲林縣虎尾鎮林森路二段284號", "phone": "05-6322869"}, {"name": "和牧動物醫院", "district": "虎尾鎮", "address": "雲林縣虎尾鎮光復路454號", "phone": "05-6330811"}, {"name": "國際犬貓診所", "district": "虎尾鎮", "address": "雲林縣虎尾鎮林森路二段180號", "phone": "05-6324100"}, {"name": "志成動物醫院", "district": "虎尾鎮", "address": "雲林縣虎尾鎮西安里林森路二段395號", "phone": "05-6330056"}, {"name": "湯姆貓動物醫院", "district": "虎尾鎮", "address": "雲林縣虎尾鎮院前街18號", "phone": "05-6324857"}, {"name": "聖譓家畜診所", "district": "虎尾鎮", "address": "雲林縣虎尾鎮和平路29號", "phone": "05-6323457"}, {"name": "虎尾動物醫院", "district": "虎尾鎮", "address": "雲林縣虎尾鎮穎川里林森路二段521號", "phone": "05-6311677"}, {"name": "嘉鴻動物診所", "district": "西螺鎮", "address": "雲林縣西螺鎮興農西路128號之1", "phone": "05-5874038"}, {"name": "宏愛犬貓專科醫院", "district": "西螺鎮", "address": "雲林縣西螺鎮大園里7鄰光復東路59號", "phone": "05-5877081"}, {"name": "新德記家畜醫院", "district": "西螺鎮", "address": "雲林縣西螺鎮光華里平和路162號", "phone": "05-5862786"}, {"name": "茉白動物診所", "district": "西螺鎮", "address": "雲林縣西螺鎮光復東路63巷1號", "phone": "05-5880310"}, {"name": "信安犬貓診所", "district": "北港鎮", "address": "雲林縣北港鎮新街里華勝路430號", "phone": "05-7835158"}, {"name": "北港家畜醫院", "district": "北港鎮", "address": "雲林縣北港鎮華勝里民樂路153號", "phone": "05-7837181"}, {"name": "大北港動物醫院", "district": "北港鎮", "address": "雲林縣北港鎮西勢里義民路41之5號", "phone": "05-7837181"}, {"name": "奇恩動物醫院", "district": "北港鎮", "address": "雲林縣北港鎮大同路149號", "phone": "05-7732979"}, {"name": "樺樺動物醫院", "district": "北港鎮", "address": "雲林縣北港鎮大同里文化路116號", "phone": "05-7835382"}, {"name": "黃文志動物醫院", "district": "北港鎮", "address": "雲林縣北港鎮大同路319號", "phone": "05-7732000"}, {"name": "成昌動物診所", "district": "二崙鄉", "address": "雲林縣二崙鄉來惠村惠來路65之3號", "phone": "0921341211"}, {"name": "恩愛動物醫院", "district": "崙背鄉", "address": "雲林縣崙背鄉南陽村中山路108號", "phone": "05-6967827"}, {"name": "杏泰家畜診所", "district": "崙背鄉", "address": "雲林縣崙背鄉水尾村28之1號", "phone": "05-6962739"}, {"name": "安安動物醫院", "district": "麥寮鄉", "address": "雲林縣麥寮鄉中山路617號", "phone": "05-6930809"}, {"name": "褒忠家畜診所", "district": "褒忠鄉", "address": "雲林縣褒忠鄉中民村中正路117號", "phone": "05-6971782"}], "台中市": [{"name": "慈愛動物醫院 台中總院（24H 急診）", "district": "大里區", "address": "台中市大里區國光路二段539號", "phone": "04-2406-6688", "partner": true, "note": "合作醫院，24 小時急診"}], "嘉義市": [{"name": "慈愛動物醫院 嘉義西區分院", "district": "西區", "address": "嘉義市西區北港路313號", "phone": "05-231-3688", "partner": true, "note": "合作醫院"}]};
+function vetTel(p){ return p ? '<a href="tel:+886' + p.replace(/^0/,'').replace(/-/g,'') + '">' + p + '</a>' : '電話未公開'; }
+function renderVets(){
+  var county = document.getElementById('vetCounty').value;
+  var q = document.getElementById('vetSearch').value.trim();
+  var list = (VETS[county]||[]).slice().sort(function(a,b){ return (b.partner?1:0)-(a.partner?1:0); });
+  if(q){ list = list.filter(function(v){ return (v.name+v.district+v.address).indexOf(q) >= 0; }); }
+  document.getElementById('vetCount').textContent = county + '共 ' + list.length + ' 家' + (q ? '（搜尋「'+q+'」）' : '');
+  document.getElementById('vetList').innerHTML = list.map(function(v){
+    var map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(v.name + ' ' + v.address);
+    return '<li><b>' + v.name + '</b>' + (v.partner ? '<span class="vet-badge">合作醫院</span>' : '') +
+      '<span>' + v.district + '｜<a href="' + map + '" target="_blank" rel="noopener">' + v.address + '</a><br>電話 ' + vetTel(v.phone) +
+      (v.note ? '<br>' + v.note : '') + '</span></li>';
+  }).join('') || '<li>查無符合的醫院，請換個關鍵字。</li>';
+}
+document.getElementById('vetCounty').addEventListener('change', renderVets);
+document.getElementById('vetSearch').addEventListener('input', renderVets);
+renderVets();
+</script>
+</body>
+</html>
