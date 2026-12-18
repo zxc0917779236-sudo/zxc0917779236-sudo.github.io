@@ -1,157 +1,305 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-<meta charset="UTF-8">
+<html lang="zh-Hant"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>彰雲區營運通知</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"PingFang TC","Microsoft JhengHei",sans-serif;background:#eef3f8;color:#1a2b3c;padding-bottom:70px}
+body{font-family:"PingFang TC","Microsoft JhengHei",sans-serif;background:#eef3f8;color:#1a2b3c;padding-bottom:72px}
 header{background:linear-gradient(135deg,#062a5e,#0b4a9e);color:#fff;padding:16px}
-.hrow{display:flex;align-items:center;gap:12px}
+.hrow{display:flex;align-items:center;gap:12px;max-width:760px;margin:0 auto}
 header img{width:58px;height:58px;border-radius:12px;background:#fff;object-fit:contain;padding:2px}
-h1{font-size:26px;line-height:1.2}
-.sub{color:#ffd60a;font-weight:700;font-size:17px}
-.pills{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+h1{font-size:26px;line-height:1.2}.sub{color:#ffd60a;font-weight:700;font-size:17px}
+.pills{display:flex;gap:8px;margin:12px auto 0;flex-wrap:wrap;max-width:760px}
 .pill{background:#fff;color:#062a5e;border-radius:999px;padding:5px 14px;font-weight:700;font-size:14px}
 .pill.red{background:#e11;color:#fff}
-select{margin-top:12px;width:100%;padding:10px;border-radius:10px;border:0;font-size:16px;font-weight:700;color:#062a5e}
-main{max-width:720px;margin:0 auto;padding:14px}
-.alert{background:#fff7e0;border:2px solid #f59e0b;border-radius:14px;padding:14px;margin-bottom:14px}
+select{margin:12px auto 0;display:block;width:100%;max-width:760px;padding:10px;border-radius:10px;border:0;font-size:16px;font-weight:700;color:#062a5e}
+main{max-width:760px;margin:0 auto;padding:14px}
+.alert{background:#fff7e0;border:2px solid #f59e0b;border-radius:14px;padding:14px;margin-bottom:14px;line-height:1.6}
 .alert b{color:#c00;font-size:19px}
 .sec{margin-bottom:16px}
-.sec h2{color:#fff;border-radius:999px;padding:9px 16px;font-size:19px;display:flex;gap:10px;align-items:center}
-.sec h2.num{background:#fff;color:#062a5e;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:17px;flex:none}
-.blue{background:#0b5fc0}.green{background:#07965a}.orange{background:#f07800}.redbg{background:#d92323}.navy{background:#123a6d}
-.body{background:#fff;border-radius:0 0 14px 14px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
-.item{display:flex;gap:9px;padding:8px 0;border-bottom:1px dashed #dde5ee;line-height:1.55;font-size:16px}
-.item:last-child{border-bottom:0}
-.ck{color:#07965a;font-weight:900;flex:none}
+.sec>h2{color:#fff;border-radius:999px;padding:9px 16px;font-size:19px;display:flex;gap:10px;align-items:center}
+.num{background:#fff;color:#062a5e;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:17px;flex:none}
+.blue{background:#0b5fc0}.green{background:#07965a}.orange{background:#f07800}.redbg{background:#d92323}.navy{background:#123a6d}.purple{background:#7b2dbe}
+.body{background:#fff;border-radius:14px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.06);margin-top:8px;line-height:1.65;font-size:16px}
+.body h3{color:#062a5e;margin:14px 0 6px;font-size:17px}
+.body h3:first-child{margin-top:0}
+.item{display:flex;gap:9px;padding:7px 0;border-bottom:1px dashed #dde5ee}
+.item:last-child{border-bottom:0}.ck{color:#07965a;font-weight:900;flex:none}
 .dl{color:#c00;font-weight:800}
+.src{color:#789;font-size:13px;margin-top:8px}
+details{border:1.5px solid #bcd3ea;border-radius:10px;padding:10px 12px;margin:10px 0;background:#f7fbff}
+summary{font-weight:800;color:#0b4a9e;cursor:pointer;line-height:1.5}
+.tw{overflow-x:auto;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
+th,td{border:1px solid #dde5ee;padding:6px 8px;text-align:left;white-space:nowrap}
+th{background:#eaf2fb;color:#062a5e}
+td:first-child{white-space:normal;min-width:150px}
+.bad{color:#c00;font-weight:800}.ok{color:#07965a;font-weight:800}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .card{border-radius:12px;overflow:hidden;border:1px solid #dde5ee;text-align:center}
-.card.t{color:#fff;font-weight:800;padding:9px 6px;line-height:1.35}
-.card.c{padding:10px 6px;line-height:1.55;font-size:15px;background:#fff}
-.script{border:2px solid #7cc4ea;border-radius:14px;padding:13px;background:#fff;margin-top:12px;line-height:1.6}
+.card .t{color:#fff;font-weight:800;padding:9px 6px;line-height:1.35}
+.card .c{padding:10px 6px;line-height:1.55;font-size:15px}
+figure{margin:12px 0}figure img{width:100%;border-radius:12px;border:1px solid #dde5ee;display:block;cursor:zoom-in}
+figcaption{color:#678;font-size:13px;text-align:center;margin-top:5px}
+.imgs2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.script{border:2px solid #7cc4ea;border-radius:14px;padding:13px;background:#f4faff;margin-top:12px}
 .script b{color:#c00}
 .sop{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.sop div{border:2px solid #07965a;border-radius:10px;padding:9px;font-size:15px;line-height:1.45;background:#fff}
-.warn{color:#c00;font-weight:800;margin-top:11px;line-height:1.55}
+.sop div{border:2px solid #07965a;border-radius:10px;padding:9px;font-size:15px;line-height:1.5}
+.warn{color:#c00;font-weight:800;margin-top:11px}
 .timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.tl{border:2px solid #123a6d;border-radius:10px;text-align:center;padding:8px 2px;background:#fff}
-.tl b{color:#c00;display:block;font-size:16px}
-.tl span{font-size:14px}
-.tl.cd{display:block;font-size:12px;color:#0b5fc0;font-weight:700;margin-top:3px}
-.tl.expired{opacity:.5}.tl.expired.cd{color:#888}
+.tl{border:2px solid #123a6d;border-radius:10px;text-align:center;padding:8px 2px}
+.tl b{color:#c00;display:block}.tl span{font-size:14px}
+.tl .cd{display:block;font-size:12px;color:#0b5fc0;font-weight:700;margin-top:3px}
+.tl.expired{opacity:.5}.tl.expired .cd{color:#888}
 .check{border:2px solid #0b5fc0;border-radius:14px;background:#fff;padding:14px}
 .check h3{color:#0b5fc0;margin-bottom:8px}
-.check label{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed #dde5ee;font-size:16px;align-items:flex-start}
+.check label{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed #dde5ee;font-size:16px}
 .check input{width:22px;height:22px;flex:none;accent-color:#07965a}
 .done{text-decoration:line-through;color:#888}
-footer{position:fixed;left:0;right:0;bottom:0;background:#062a5e;color:#ffd60a;text-align:center;font-weight:900;font-size:19px;padding:14px}
+footer{position:fixed;left:0;right:0;bottom:0;background:#062a5e;color:#ffd60a;text-align:center;font-weight:900;font-size:19px;padding:14px;z-index:5}
 .note{text-align:center;color:#678;font-size:13px;padding:6px}
-</style>
-</head>
-<body>
-<header>
-<div class="hrow"><img src="../live-pet-handbook/etpet-logo.png" alt="東森寵物"><div><h1 id="title"></h1><div class="sub" id="subtitle"></div></div></div>
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;place-items:center;z-index:99;padding:14px}
+#lb img{max-width:100%;max-height:94vh;border-radius:10px}
+a{color:#0b5fc0;word-break:break-all}
+@media(max-width:520px){.timeline{grid-template-columns:repeat(2,1fr)}.sop{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="hrow"><img src="../live-pet-handbook/etpet-logo.png" alt="東森寵物"><div><h1 id="title"></h1><div class="sub" id="subtitle"></div></div></div>
 <div class="pills"><span class="pill" id="datePill"></span><span class="pill red" id="codePill"></span></div>
-<select id="periodSel" aria-label="選擇期別"></select>
-</header>
+<select id="periodSel" aria-label="選擇期別"></select></header>
 <main id="app"></main>
-<div class="note">彰雲區內部使用・每週更新・固定網址存書籤即可</div>
+<div class="note">彰雲區內部使用・每週更新・固定網址存書籤即可・圖片點一下放大</div>
 <footer id="slogan"></footer>
+<div id="lb" onclick="this.style.display='none'"><img alt="放大圖"></div>
+<script src="imgdata.js"></script>
 <script>
-/* 每週更新：在 PERIODS 最前面新增一筆即可，最新期預設顯示 */
-const PERIODS=[
-{
-id:"2026-12-17", date:"2026.12.17 發文", code:"B49・內部文件請勿外流",
-title:"12/17 營運通知單", subtitle:"近期工作重點提醒",
+/* 每週更新：在 PERIODS 最前面新增一筆，最新期預設顯示，舊期下拉切換 */
+const PERIODS=[{
+id:"2026-12-17",date:"2026.12.17 發文",code:"B49・內部文件請勿外流",
+title:"12/17 營運通知單",subtitle:"近期工作重點提醒（精確圖文版）",
 slogan:"主動開口，點數不歸零！",
-alert:{title:"⚠ 線上測驗 12/18（五）–12/20（日）", body:"營業部正職全員受測・僅限一次・80 分及格<br>未及格或未完成記 2 點、不補考（實習生／工讀生／總部幕僚免測）"},
+alert:{title:"⚠ 線上測驗 12/18（五）–12/20（日）",body:"營業部正職全員受測（區經理、美容總監/組長/種子教師、店長、店員、水族部、美容師/助理）・僅限一次・80 分（含）以上及格<br><b>未及格或未完成記 2 點、不補考</b>（實習生／工讀生／總部幕僚免測）<div class='src'>原文依據：林雅如 12/17 重寄信件本文</div>"},
 sections:[
-{n:1,color:"blue",title:"本週必做事項（商品部・進貨期限）",items:[
-"<span class='dl'></span>魔法村＆阿曼特 Q4 配額自行下單完成；彰雲僅和美彰美、西螺公正達標，其餘 11 店未達，下週評估統配補足。",
-"<span class='dl'></span>艾澌克、希爾思依 12 月配額下單；未達目標門市由總部統配熱銷品。北港民享、斗六民生南等差距大，先確認。",
-"<span class='dl'></span>冬衣配額未達 34 店完成下單；彰雲：彰化中正、北斗中華、麥寮中興。",
-"<b>價卡更換：</b>滋益巔峰撤 77 折卡、換 86 折新卡（附件 7 共 28 項）；希爾思貓罐撤加價購 58 元黃卡，改客情系統活動。",
-"<span class='dl'></span>TRENY 貓玩具 POP 黃卡先撤，系統修正預計 12/23 生效（加購價 $39）後再擺放。"]},
-{n:2,color:"green",title:"主推重點（怎麼賣）",cards:[
-{color:"#d92323",t:"年末感恩祭<br>寵點數放大",c:"12/18–2/28 換券<br>最高放大 1.5 倍<br>100 點換 150 元<br>（森悅保健）"},
-{color:"#f07800",t:"星品 IP 超殺<br>Snoopy／小新",c:"2612 檔至 1/13<br>指定品 45 折起<br>最低 $188<br>數量有限快備貨"},
-{color:"#0b5fc0",t:"Mococo 冬衣<br>特價 5 折",c:"列印附件 6 POP<br>貼冬衣陳列區<br>醒目位置"},
-{color:"#7b2dbe",t:"佩奇餵食器<br>出清特價",c:"3L $5,688<br>5L $5,988<br>2612–2702 檔<br>務必換特價卡"}],
-script:"「您的點數 3/1 到期歸零，現在 100 點可換 150 元森悅券，要先幫您換一張嗎？」"},
-{n:3,color:"orange",title:"商品操作提醒",items:[
-"<b>皇家：</b>12/28 取消訂單額度限制，1/3 起陸續到貨，備貨以滿架為主勿囤貨；40 店貨架優化 12/28 起業務溝通、2027/2/28 前完成（彰雲 8 店在名單）。",
-"<b>搭贈：</b>2612 檔小動物飼料買 3 送 1、佩奇濾心買 2 送 1、MOVA 主商品搭贈耗材，依主文件清單下單。",
-"<b>新品：</b>12 月新品建檔（歐力凍乾、關健時刻、赫緻、舒露朗、給力腎等）見附件 1；BLOP 雞胗改 110g 新品名。"]},
-{n:1,color:"blue",title:"行銷必做（金銀卡・贈銀卡）",items:[
-"<span class='dl'></span>金銀卡 1 月加碼：金卡飼料定價 68 折券、銀卡 79 折券（各限 1 張限購 1 包）；新申辦用萬用碼領券 金卡 g2701／銀卡 s2701。",
-"<b>文宣更換：</b>1/1 起移除舊金卡文宣，改貼 2027 金卡好康 DM 2 張；2026 權益表、12 月金卡好康、企福舊圖 12/31 撤除，2027 版 1/1 張貼。",
-"<b>抽獎：</b>2027/1–3 月金銀卡加碼抽萬元能量墊 6 名，4/9 前抽出（3/31 有金銀卡身分者）。",
-"<b>贈銀卡展延：</b>高價值會員贈銀卡延至 2027/12/31。專屬名單邀請制，客情機出現「贈銀卡」按鈕才可邀請，不得對外宣傳；先贈銀再結帳，60 天內補 $2,000 升金。"]},
-{n:2,color:"green",title:"補貨券結帳 SOP（1/1–1/31）",sop:[
-"1 確認卡別＋券號，獨立結帳","2 輸入會員→查詢→外部→專案價",
-"3 依卡別選專案（選錯不擋）","4 訂單編號輸券號，刷商品",
-"5 刷核銷品＋小計折價核銷","6 確認金額＝專案價後付款"],
-warn:"⚠ 只按專案價未刷券不可結帳；補貨券不可銷退；寵樂購／寵快送不適用。"},
-{n:3,color:"redbg",title:"注意事項（重要！請務必遵守）",items:[
-"<b>點數放大：</b>限寵點數兌換、換券不退點、每筆限用 1 張不併用、員工價不適用；用券商品不退換不補券。券效期至 2027/3/15，2026 點數 3/1 00:00 結清。",
-"<b>圖片檢視：</b>主文件 p.9–14 文宣表逐張核對，門市沒有的列印張貼；春節美容／住宿早鳥／點數到期公告依表列期間張貼。",
-"<b>活動查詢：</b>行銷營運助理 NotebookLM：lihi.cc/x1rp2；共用圖檔：lihi.cc/2EGnC。"]}
+{n:1,color:"blue",title:"本週必做（商品部・進貨期限）",body:`
+<div class="item"><span class="ck">✔</span><div><span class="dl">魔法村＆阿曼特 Q4 配額自行下單完成</span>。彰雲僅和美彰美、西螺公正達標，其餘 11 店未達；下週商品部評估，仍有差額視情況統配熱銷品補足。廠商業務已同步到店協助確認下單。</div></div>
+<div class="item"><span class="ck">✔</span><div><span class="dl">艾澌克、希爾思依 12 月配額下單</span>，未達目標門市由總部統配熱銷品。艾澌克彰雲 13 店全未達（北港民享差 162,197 最大）；希爾思未達 10 店，彰化中山、溪湖彰水、北斗中華已達。</div></div>
+<div class="item"><span class="ck">✔</span><div><span class="dl">冬衣配額未達 34 店完成下單</span>（不含床窩墊）；彰雲 3 店：彰化中正差 390、北斗中華差 6,440、麥寮中興差 9,700。</div></div>
+<details><summary>魔法村＆阿曼特彰雲逐店配額（驗收 11/09–12/20，目前至 12/13）</summary><div class="tw"><table>
+<tr><th>門市</th><th>Q4配額</th><th>目前進貨</th><th>差額</th></tr>
+<tr><td>北港民享</td><td>69,000</td><td>56,108</td><td class="bad">12,892</td></tr>
+<tr><td>田中福安</td><td>43,000</td><td>30,332</td><td class="bad">12,668</td></tr>
+<tr><td>虎尾林森</td><td>35,000</td><td>23,097</td><td class="bad">11,903</td></tr>
+<tr><td>北斗中華</td><td>32,300</td><td>24,087</td><td class="bad">8,213</td></tr>
+<tr><td>彰化中正</td><td>31,300</td><td>25,342</td><td class="bad">5,958</td></tr>
+<tr><td>員林三民東</td><td>51,300</td><td>45,593</td><td class="bad">5,707</td></tr>
+<tr><td>彰化中山</td><td>30,700</td><td>25,814</td><td class="bad">4,886</td></tr>
+<tr><td>溪湖彰水</td><td>36,000</td><td>31,790</td><td class="bad">4,210</td></tr>
+<tr><td>斗南延平</td><td>16,200</td><td>12,492</td><td class="bad">3,708</td></tr>
+<tr><td>麥寮中興</td><td>40,000</td><td>37,994</td><td class="bad">2,006</td></tr>
+<tr><td>斗六民生南</td><td>28,500</td><td>27,771</td><td class="bad">729</td></tr>
+<tr><td>西螺公正</td><td>19,600</td><td>20,665</td><td class="ok">達標</td></tr>
+<tr><td>和美彰美</td><td>57,500</td><td>70,202</td><td class="ok">達標</td></tr></table></div>
+<p>2612 檔特價重點：小動物飼料 6 項會員價 235→特價 199、進貨 3+1 可混搭；收銀加價購小動物零食 30 項（魔法村 59 元／阿曼特 65 元）；犬零食買大送小 32 項（舒芙狗、愛可嚼、PV 空氣肉醬）。</p></details>
+<details><summary>艾澌克彰雲逐店（截至 12/13，13 店全未達）</summary><div class="tw"><table>
+<tr><th>門市</th><th>12月目標</th><th>實際</th><th>差額</th></tr>
+<tr><td>北港民享</td><td>164,357</td><td>2,160</td><td class="bad">162,197</td></tr>
+<tr><td>虎尾林森</td><td>132,353</td><td>20,117</td><td class="bad">112,236</td></tr>
+<tr><td>和美彰美</td><td>115,297</td><td>29,069</td><td class="bad">86,228</td></tr>
+<tr><td>田中福安</td><td>99,898</td><td>17,718</td><td class="bad">82,180</td></tr>
+<tr><td>溪湖彰水</td><td>93,702</td><td>20,153</td><td class="bad">73,549</td></tr>
+<tr><td>員林三民東</td><td>86,077</td><td>14,915</td><td class="bad">71,162</td></tr>
+<tr><td>彰化中正</td><td>71,670</td><td>3,865</td><td class="bad">67,805</td></tr>
+<tr><td>斗六民生南</td><td>72,892</td><td>6,902</td><td class="bad">65,990</td></tr>
+<tr><td>北斗中華</td><td>49,117</td><td>5,839</td><td class="bad">43,278</td></tr>
+<tr><td>麥寮中興</td><td>56,408</td><td>14,871</td><td class="bad">41,537</td></tr>
+<tr><td>西螺公正</td><td>39,198</td><td>5,238</td><td class="bad">33,960</td></tr>
+<tr><td>斗南延平</td><td>20,839</td><td>-5,152</td><td class="bad">25,991</td></tr>
+<tr><td>彰化中山</td><td>38,559</td><td>14,931</td><td class="bad">23,628</td></tr></table></div>
+<p>2612 檔促銷：優格指定犬/貓飼料 5–5.5lb 特價 85 折＋兩包送番茄抱枕毯；特百滋凍乾第二包定價 6 折＋贈雞柳條；好朋朋貓肉泥任選十包 399；燒肉工房零食任選三件 429。</p></details>
+<details><summary>希爾思彰雲逐店（截止 12/15）＋冬衣未達 3 店</summary><div class="tw"><table>
+<tr><th>門市</th><th>12月目標</th><th>實際</th><th>差額</th></tr>
+<tr><td>彰化中正</td><td>40,000</td><td>21,789</td><td class="bad">18,211</td></tr>
+<tr><td>虎尾林森</td><td>25,000</td><td>8,099</td><td class="bad">16,901</td></tr>
+<tr><td>北港民享</td><td>20,000</td><td>4,329</td><td class="bad">15,671</td></tr>
+<tr><td>斗六民生南</td><td>15,000</td><td>0</td><td class="bad">15,000</td></tr>
+<tr><td>和美彰美</td><td>50,000</td><td>36,562</td><td class="bad">13,438</td></tr>
+<tr><td>西螺公正</td><td>5,000</td><td>1,150</td><td class="bad">3,850</td></tr>
+<tr><td>麥寮中興</td><td>5,000</td><td>3,625</td><td class="bad">1,375</td></tr>
+<tr><td>斗南延平</td><td>6,000</td><td>5,109</td><td class="bad">891</td></tr>
+<tr><td>田中福安</td><td>15,000</td><td>14,635</td><td class="bad">365</td></tr>
+<tr><td>員林三民東</td><td>5,000</td><td>4,925</td><td class="bad">76</td></tr>
+<tr><td>彰化中山／溪湖彰水／北斗中華</td><td>—</td><td>—</td><td class="ok">已達</td></tr></table></div>
+<p>希爾思促銷：指定犬/貓飼料第二包定價 6 折；客情機貓罐買 5 送 1（6 罐活動價 345）。<br>冬衣：彰化中正總配額 17,000／進貨 16,610；北斗中華 11,600／5,160；麥寮中興 9,700／0。</p></details>
+<div class="src">原文依據：主文件 p.2–3；商品附件2 進貨目標與統配清單</div>`},
+{n:2,color:"green",title:"主推重點（怎麼賣）",body:`
+<div class="cards">
+<div class="card"><div class="t" style="background:#d92323">年末感恩祭<br>寵點數放大</div><div class="c">12/18–2/28 換券<br>最高放大 1.5 倍<br>100 點換 150 元森悅券</div></div>
+<div class="card"><div class="t" style="background:#f07800">星品 IP 超殺<br>Snoopy／蠟筆小新</div><div class="c">2612 檔 12/10–1/13<br>指定品 45 折起<br>最低 $188・數量有限</div></div>
+<div class="card"><div class="t" style="background:#0b5fc0">Mococo 冬衣<br>特價 5 折</div><div class="c">列印商品附件6 POP<br>貼冬衣陳列區醒目處</div></div>
+<div class="card"><div class="t" style="background:#7b2dbe">佩奇智能餵食器<br>出清特價</div><div class="c">3L $5,688（原特價 7,288）<br>5L $5,988（原特價 7,688）<br>2612–2702 檔・換特價卡</div></div>
+</div>
+<div class="imgs2">
+<figure><img src="img/winter.jpg" alt="Mococo冬衣五折海報"><figcaption>商品附件6：冬衣 5 折 POP（列印張貼）</figcaption></figure>
+<figure><img src="img/star-cover.jpg" alt="星品IP目錄封面"><figcaption>商品附件4：星品 IP 特價目錄（45 折起 $188 起）</figcaption></figure>
+</div>
+<figure><img src="img/star-2.jpg" alt="星品IP目錄內頁"><figcaption>星品 IP 目錄內頁（完整目錄見商品附件4，共 8 頁）</figcaption></figure>
+<div class="script"><b>推薦話術（感恩祭）：</b><br>「您好，我看您的點數還有○○點，2026 年累積的寵點數將於 2027/3/1 0 點到期歸零。我們現在有點數放大活動，四種券可以換，最划算健康守護券 100 點換 150 元，要不要先幫您兌換一張？」</div>
+<div class="src">原文依據：主文件 p.4–6；商品附件4、6；行銷附件4 p.2</div>`},
+{n:3,color:"orange",title:"商品操作提醒",body:`
+<div class="item"><span class="ck">✔</span><div><b>皇家恢復供貨：</b><span class="dl">12/28 取消訂單額度限制，1/3 起陸續到貨</span>；備貨以滿架為主勿囤貨，異常訂單金額廠商物流會人工排除。</div></div>
+<div class="item"><span class="ck">✔</span><div><b>皇家貨架優化：</b>40 店專案（附件實際列 39 店），彰雲 8 店：虎尾林森、斗六民生南、北港民享、彰化中正、和美彰美、員林三民東、溪湖彰水、彰化中山。<span class="dl">12/28 起業務溝通、2027/2/28 前完成</span>，有問題直接聯繫業務。</div></div>
+<details><summary>皇家貨架優化彰雲 8 店新舊編號</summary><div class="tw"><table>
+<tr><th>門市</th><th>貓 原→新</th><th>狗 原→新</th><th>備註</th></tr>
+<tr><td>虎尾林森</td><td>X→101</td><td>14→14</td><td>狗在最後一面面向大門；貓在右後方角落</td></tr>
+<tr><td>斗六民生南</td><td>75→75</td><td>32→32</td><td>貓大門右陽面第一位；犬第一個陰面</td></tr>
+<tr><td>北港民享</td><td>X→X</td><td>X→X</td><td>狗在皇家燈箱下；貓在貓飼料最後一排陰面</td></tr>
+<tr><td>彰化中正</td><td>184→184</td><td>149→141</td><td></td></tr>
+<tr><td>和美彰美</td><td>119→115</td><td>112→103</td><td></td></tr>
+<tr><td>員林三民東</td><td>61→69</td><td>86→29</td><td></td></tr>
+<tr><td>溪湖彰水</td><td>83→75</td><td>7→1</td><td></td></tr>
+<tr><td>彰化中山</td><td>71→83</td><td>127→127</td><td></td></tr></table></div></details>
+<div class="item"><span class="ck">✔</span><div><b>2612 檔進貨搭贈：</b>小動物飼料 6 項買 3 送 1（阿曼特莓果/蟲蟲/龍貓、PV 蟲蟲起司/蔬果/兔蔬果凍乾）；佩奇濾心 2 款買 2 送 1；MOVA 主商品搭贈耗材（LR10 貓砂機贈淨味液+濾網+集便袋、NutriPal 餵食機贈乾燥劑、WF20 飲水機贈過濾裝置、T10 除塵蟎贈濾芯），0 元成本。</div></div>
+<div class="item"><span class="ck">✔</span><div><b>價卡更換：</b>滋益巔峰撤 77 折卡、換 <span class="dl">86 折新卡</span>（28 項，廠商業務會到店確認）；希爾思貓罐撤加價購 58 元黃卡，改客情系統活動為主、加強主動開口。</div></div>
+<div class="item"><span class="ck">✔</span><div><b>TRENY 貓玩具：</b>四款應為加購價 $39、誤設任選 2 件 $79，<span class="dl">先撤 POP 黃卡，系統修正預計 12/23（三）生效</span>，確認後再擺放。</div></div>
+<div class="item"><span class="ck">✔</span><div><b>doter 貓跳台：</b>2701 檔規劃促銷，提前準備陳列、把握春節前汰舊換新；紙本型錄聯繫廠商業務。</div></div>
+<details><summary>12 月新品 41 項＋異動 1 項（點開查）</summary>
+<h3>歐力 3D 凍乾有機寵糧 12 項（婕暉）</h3>
+<p>犬（成犬）：皮毛/腸胃，300g 零售 300/會員 270、2kg 1,360/1,224。貓（成貓）：化毛/皮毛/腸胃/泌尿，300g 300/270、2kg 1,640/1,476。</p>
+<h3>關健時刻漢方食補 10 項（婕暉，犬貓零食）</h3>
+<p>心血管/護眼/皮毛/關節/元氣，50g 140/125、300g 680/612。</p>
+<h3>赫緻低溫風乾無穀犬糧 17 項（婕暉，成犬）</h3>
+<p>單一純肉 908g：鴨/雞胸 1,800/1,710，羊/牛 1,950/1,853，鹿 2,150/2,043。頂級美饌：火雞/羊/鴨/牛/雞佐鴨肝 454g 950/903、1kg 1,650/1,568；鹿佐鴨肝 454g 1,050/998、1kg 1,750/1,663。</p>
+<h3>裕利藥品 2 項</h3>
+<p>舒露朗外用液劑 15ml 475/430；給力腎多合一腎臟保健 40G 2,800/2,520。</p>
+<h3>異動 1 項</h3>
+<p>BLOP 呷哺呷哺雞胗 140g → CP-002 雞胗 110g（容量/品名變更，新條碼原文未載）。完整品號條碼見商品附件1。</p></details>
+<details><summary>滋益巔峰換價卡 28 項清單</summary>
+<p>狗糧 96% 鮮肉：牛肉/羊肉/鯖魚羊肉/羊肚羊肉/鹿肉，400g–4kg 共 13 項；貓糧 96%：牛肉/羊肉/鯖魚羊肉/鹿肉，400g/1kg 共 7 項；微蒸鮮肉狗糧牛肉/羊肉 800g–3.2kg 共 6 項；微蒸鮮肉貓糧牛肉 800g/2.2kg 共 2 項。逐項品號條碼見商品附件7，撤 77 折換 86 折。</p></details>
+<div class="src">原文依據：主文件 p.4–7；商品附件1、3、7</div>`},
+{n:4,color:"blue",title:"行銷必做（2027/1 金銀卡加碼）",body:`
+<figure><img src="img/gold-pack.jpg" alt="金銀卡加碼懶人包"><figcaption>行銷附件1：2027 年 1 月金銀卡加碼門市懶人包</figcaption></figure>
+<div class="item"><span class="ck">✔</span><div><span class="dl">飼料補貨券</span>：金卡定價 <b>68 折</b>券×1（再享 10% 點數）、銀卡定價 <b>79 折</b>券×1（再享 3% 點數），每人限 1 張、限購 1 包、全品項飼料適用（處方飼料除外）。前月底撈單匯券給有效卡友；新申辦不會自動收到，門市協助萬用碼領券：<b>金卡 g2701／銀卡 s2701</b>，請勿重複領取。</div></div>
+<div class="item"><span class="ck">✔</span><div><b>查券三步（客人說沒收到）：</b>1 確認金/銀有效會員 → 2 東寵 APP「優惠券」→右上角「歷史紀錄」→ 3 確認真的沒有再手動輸萬用碼協助領券。</div></div>
+<div class="item"><span class="ck">✔</span><div><b>文宣更換：</b><span class="dl">1/1 起移除舊金卡文宣 2 張，列印張貼「2027 金卡好康」DM 2 張</span>；下載 <a href="https://lihi1.me/wqQTz">lihi1.me/wqQTz</a>。</div></div>
+<div class="item"><span class="ck">✔</span><div><b>限定抽獎：</b>2027/1–3 月抽萬元寵物能量墊 <b>6 名</b>；以 3/31 有金銀卡身分者撈名單，<span class="dl">4/9 前抽出公告，4/23 18:00 前繳回兌獎收據，逾期放棄</span>。</div></div>
+<div class="imgs2">
+<figure><img src="img/gold-dm.jpg" alt="2027金卡好康DM"><figcaption>2027 金卡好康 DM（1/1 張貼）</figcaption></figure>
+<div><h3>金卡其他好康</h3><p>CHARGESPOT 免費借電券：門市給序號 <b>eti01</b> 至 APP 領，限量 2,000 張、每帳號 1 張。<br><br>燦坤寵物卡 100K 幣：告知金卡客至燦坤出示東寵 APP 金卡畫面申辦，門市不需操作。</p></div>
+</div>
+<details><summary>金銀卡權益對照表 7 項（僅第 7 項本次變動）</summary><div class="tw"><table>
+<tr><th>項目</th><th>金萌卡</th><th>銀萌卡</th></tr>
+<tr><td>年費</td><td>NT$3,000/年</td><td>NT$1,000/年</td></tr>
+<tr><td>會員價商品及美容</td><td>20% 點數</td><td>7% 點數</td></tr>
+<tr><td>活動/特價商品</td><td>10% 點數</td><td>3% 點數</td></tr>
+<tr><td>外送/寵樂購/寵快送</td><td>10% 點數</td><td>3% 點數</td></tr>
+<tr><td>慈愛健康守護</td><td>健檢券 2 張＋處方電商券 $600</td><td>—</td></tr>
+<tr><td>合作品牌</td><td>CHARGESPOT 借電券、燦坤 100K</td><td>—</td></tr>
+<tr><td>不定期加碼（1月）</td><td>飼料定價 68 折券</td><td>飼料定價 79 折券</td></tr></table></div></details>
+<div class="src">原文依據：主文件 p.8；行銷附件1（3 頁）</div>`},
+{n:5,color:"green",title:"補貨券結帳 SOP（1/1–1/31）",body:`
+<p><b>原則：先按專案價，再刷商品，用券先講清楚，再結帳。</b>折扣以定價計算、非會員價、不與特價重複折；只有專案清單內商品可用，清單外刷不進；一張券限用一次、獨立結帳。</p>
+<div class="sop">
+<div><b>1 輸入會員</b><br>會員交易輸卡號/手機，專案價須先輸入會員</div>
+<div><b>2 開啟專案價</b><br>查詢 → 外部 → 專案價</div>
+<div><b>3 依卡別選專案</b><br>金「2701金卡補貨券｜飼料68折」<br>銀「2701銀卡補貨券｜飼料79折」<br><span class="bad">選錯系統不擋！</span></div>
+<div><b>4 輸券號刷商品</b><br>訂單編號必填輸券號，刷條碼看定價/折讓/專案價（例 2,000→折 640→1,360）；數量不可改，刷錯取消單筆</div>
+<div><b>5 刷核銷品輸券號</b><br>金刷 0299Z031474、銀刷 0299Z031475；小計折價輸券號連線 APP，成功折讓 888 變 0</div>
+<div><b>6 確認金額付款</b><br>待付＝專案價才付款</div>
+</div>
+<figure><img src="img/coupon-pos.jpg" alt="POS專案價畫面"><figcaption>行銷附件2：POS 專案價畫面（步驟 2–3）</figcaption></figure>
+<details><summary>操作手冊第 1 頁（重點摘要與結帳前確認）</summary><figure><img src="img/coupon-1.jpg" alt="補貨券手冊首頁"><figcaption>行銷附件2 p.1</figcaption></figure></details>
+<div class="warn">⚠ 只按專案價未刷券不可結帳，資訊每日比對稽核；刷券沒按專案價＝客人沒折扣券又用掉，付款前取消交易重做；補貨券不可銷退；寵樂購/寵快送不適用；銀卡選到金卡 68 折按取消重選。</div>
+<div class="script"><b>結帳話術：</b>「提醒您，優惠券一經使用就失效；若之後需要退貨，系統不會返還優惠券，恕不補發。」</div>
+<div class="src">原文依據：行銷附件1 p.3；行銷附件2 操作手冊（7 頁，資訊部）</div>`},
+{n:6,color:"purple",title:"贈銀卡展延（至 2027/12/31）",body:`
+<div class="item"><span class="ck">✔</span><div><b>專屬名單邀請制</b>：客情機跳出「贈銀卡」按鈕才可邀請，<span class="dl">不得對外宣傳、不得店內/社群公告</span>，門市不可自行判斷擴大。贈銀卡一年體驗，綁定後自動匯 60 天 VIP 銀升金券。</div></div>
+<h3>操作流程 6 步</h3>
+<p>1 掃會員條碼辨識 → 2 客情機判讀（左下顯示按鈕）→ 3 口頭邀請 → 4 客情機點贈銀卡券 → 5 APP 輸 <b>pet1000</b> 領券 → 6 <b>先變銀卡再結帳</b>（當次享銀卡點數）。</p>
+<details><summary>兩張券 POS 細節</summary>
+<p><b>贈銀卡券：</b>POS 品號 0299Z023365，小計折價刷贈銀卡券＋pet1000 券，結帳 0 元。<br>
+<b>60 天銀升金券：</b>自動匯 APP，POS 品號 0299Z023364，小計折價刷升金券＋pet3000 券，收差額 <b>$2,000</b>；逾 60 天升金花 $3,000。本活動銀升金不用退銀卡、直接收差額。</p></details>
+<details><summary>邀請話術（標準＋情境）</summary>
+<p>先贈銀：「系統有提供您銀卡會籍一年免費體驗，價值一千元，今天開通這次消費就享最高 7% 贈點，之後商品美容都累積更多點數。」<br>
+再說金：「APP 有收到 60 天 VIP 銀升金券，60 天內補差額 2,000 升級金卡，先體驗銀卡回饋，有感覺再考慮，金卡最高 20% 贈點加專屬優惠。」<br>
+情境：高價值商品客強調單價高累點有感；美容客強調回店頻率；預警流失客強調不用急、先保留資格。</p></details>
+<details><summary>注意事項 7 點＋Q&A 5 題</summary>
+<p>沒按鈕不適用不可自行送；不露出免費贈銀訊息；說「系統提供體驗資格」不說人人都有；先贈卡再結帳；引導確認 APP 升金券；升金不退款直接收 2,000；系統異常截圖記會員編號/門市/時間回報資訊行銷。<br>
+Q：朋友沒有？系統依消費名單專屬邀請。沒按鈕客人想要？不可以。當筆享點數？先贈卡就可以。升金券哪來？綁定後自動匯入。升金多少？60 天內補 2,000。</p></details>
+<div class="src">原文依據：主文件 p.8；行銷附件3（4 頁）</div>`},
+{n:7,color:"redbg",title:"年末感恩祭・寵點數放大",body:`
+<figure><img src="img/fest-pack.jpg" alt="感恩祭懶人包"><figcaption>行銷附件4：門市懶人包（POS 兌換核銷＋四券速查）</figcaption></figure>
+<div class="item"><span class="ck">✔</span><div><span class="dl">兌換 2026/12/18–2027/2/28</span>，全台實體門市、員工價不適用、各券限量兌完為止；<span class="dl">券最晚用至 2027/3/15</span>；2026 點數 <span class="dl">2027/3/1 00:00 結清歸零</span>。張貼新文宣、列印明細圖：<a href="https://lihi.cc/MYgEm">lihi.cc/MYgEm</a></div></div>
+<div class="warn">⚠ 僅限寵點數兌換，禁止其他支付方式！換券不退點，結帳先提醒客人。</div>
+<h3>POS 兌換核銷 4 步</h3>
+<p>1 查點數推活動（輸電話/卡號）→ 2 輸兌換品號以點數結帳 → 3 印小白單（當場用或下次用，提醒 3/15 前）→ 4 核對品項門檻效期掃條碼折抵、回收小白單。</p>
+<div class="tw"><table>
+<tr><th>券種</th><th>兌換品號</th><th>點數→面額</th><th>門檻</th><th>適用</th><th>限量</th></tr>
+<tr><td>健康守護券</td><td>0299Z031473</td><td>100點換150元</td><td>滿151</td><td>森悅保健全系列</td><td>2,600</td></tr>
+<tr><td>暖心主食券</td><td>0299Z031470</td><td>120點換150元</td><td>滿151</td><td>自然主義/PANTOP邦比/歐斯恩乾糧（不含500g以下）</td><td>2,900</td></tr>
+<tr><td>亮白潔牙券</td><td>0299Z031472</td><td>50點換60元</td><td>滿61</td><td>奧力棒5/6星大包裝、優沛特潔牙骨、邦比潔牙錠</td><td>600</td></tr>
+<tr><td>潔淨貓砂券</td><td>0299Z031471</td><td>50點換55元</td><td>滿56</td><td>日日好豆腐/木薯、卡爾豆腐、沛奇（不含精油砂）</td><td>12,100</td></tr></table></div>
+<details><summary>執行提醒與例外處理 6 項</summary>
+<p>1 限點數兌換，POS 擋不住現金刷卡，資訊事後撈單稽核。2 每筆限 1 張不找零不併用，人工把關。3 員工價不適用、限實體門市。4 用券商品不退換不補券，特殊個案區經理 email 營運處長及行銷經理核准。5 兌完為止；已扣點未印券上 EPC 工單、資訊 5 工作天內補點。6 未換券點數仍可 1 點折 1 元。</p></details>
+<h3>附錄適用品項（原文標 79 項，實際列 77 項）</h3>
+<p class="src">暖心主食原文標 35 項實際列 33 項，差 2 項原文未說明；同名同規格不同品號請用實物條碼核對。</p>
+<details><summary>健康守護券（原文標7項）100點換150元・滿151可用・限量2,600張・兌換品號0299Z031473</summary><div class="tw"><table><tr><th>品名/規格</th><th>品號</th><th>國際條碼</th></tr><tr><td>森悅毛胺酸-30 入裝</td><td>0204O010827</td><td>4711287570228</td></tr><tr><td>森悅毛勝力-30 入裝</td><td>0204O010828</td><td>4711287570273</td></tr><tr><td>森悅毛暢快-30 入裝</td><td>0204O010829</td><td>4711287570235</td></tr><tr><td>森悅毛骨力(含龜鹿配方)-30 入裝</td><td>0204O010830</td><td>4711287570242</td></tr><tr><td>森悅毛視優-30 入裝</td><td>0204O010831</td><td>4711287570266</td></tr><tr><td>森悅毛順排-30 入裝(貓用)</td><td>0204O010832</td><td>4711287570259</td></tr><tr><td>森悅毛魚油-25 入裝(6 顆/入)</td><td>0204O010833</td><td>4711287570280</td></tr></table></div></details><details><summary>暖心主食券（原文標35項，實際列33項）120點換150元・滿151可用・限量2,900張・兌換品號0299Z031470・不含500g以下</summary><div class="tw"><table><tr><th>品名/規格</th><th>品號</th><th>國際條碼</th></tr><tr><td>自然主義草本犬糧-大型幼犬 4kg</td><td>0201C060175</td><td>4260468171056</td></tr><tr><td>自然主義草本犬糧-大型幼犬 15kg</td><td>0201C060176</td><td>4260468171063</td></tr><tr><td>自然主義草本犬糧-大型成犬 4kg</td><td>0201C060177</td><td>4260468171070</td></tr><tr><td>自然主義草本犬糧-中小型幼犬 2kg</td><td>0201D010436</td><td>4260468170981</td></tr><tr><td>自然主義草本犬糧-中小型幼犬 10kg</td><td>0201D010605</td><td>4260468170998</td></tr><tr><td>自然主義草本美毛犬糧-全齡犬 2kg</td><td>0201D021889</td><td>4260468171032</td></tr><tr><td>自然主義草本美毛犬糧-全齡犬 10kg</td><td>0201D021890</td><td>4260468171049</td></tr><tr><td>自然主義草本犬糧-中小型成犬 2kg</td><td>0201D021891</td><td>4260468171018</td></tr><tr><td>自然主義草本犬糧-中小型成犬 10kg</td><td>0201D021892</td><td>4260468171025</td></tr><tr><td>自然主義草本犬糧-大型成犬 15kg</td><td>0201D023295</td><td>4260468171087</td></tr><tr><td>自然主義草本犬糧-高齡犬 2kg</td><td>0201D040093</td><td>4260468171094</td></tr><tr><td>自然主義草本犬糧-高齡犬 10kg</td><td>0201D040094</td><td>4260468171100</td></tr><tr><td>PANTOP 邦比(幼雞+米)幼、孕犬營養配方 2.5kg</td><td>0201D010428</td><td>4716609945371</td></tr><tr><td>PANTOP 邦比(成羊+米)毛髮亮麗配方 2.5kg</td><td>0201D021832</td><td>4716609945340</td></tr><tr><td>PANTOP 邦比(成雞+米)理想體態配方 2.5kg</td><td>0201D021833</td><td>4716609945357</td></tr><tr><td>PANTOP 邦比(成雞+米)健康寵糧 7kg</td><td>0201D021875</td><td>4716609945401</td></tr><tr><td>PANTOP 邦比(成羊+米)健康寵糧 7kg</td><td>0201D021876</td><td>4716609945395</td></tr><tr><td>歐斯恩-全齡犬糧 紐西蘭草飼鹿 1.6kg</td><td>0201D021808</td><td>0769807154971</td></tr><tr><td>歐斯恩-全齡犬糧 野生帝王鮭 1.6kg</td><td>0201D023204</td><td>0769807154513</td></tr><tr><td>歐斯恩-全齡犬糧 野生帝王鮭 6.8kg</td><td>0201D023205</td><td>0769807154582</td></tr><tr><td>歐斯恩-全齡犬糧 紐西蘭草飼鹿 6.8kg</td><td>0201D023599</td><td>0769807154865</td></tr><tr><td>自然主義草本貓糧-幼貓 2kg</td><td>0201C010171</td><td>4260468170882</td></tr><tr><td>自然主義草本美毛貓糧-全齡貓 2kg</td><td>0201C021175</td><td>4260468170950</td></tr><tr><td>自然主義草本貓糧-成貓 2kg</td><td>0201C021176</td><td>4260468170905</td></tr><tr><td>自然主義草本貓糧-成貓 4kg</td><td>0201C060173</td><td>4260468170912</td></tr><tr><td>自然主義草本美毛貓糧-全齡貓 4kg</td><td>0201C060174</td><td>4260468171834</td></tr><tr><td>自然主義草本體重管理貓糧-絕育成貓 2kg</td><td>0201C060179</td><td>4260468170929</td></tr><tr><td>自然主義草本體重管理貓糧-絕育成貓 4kg</td><td>0201C060180</td><td>4260468170936</td></tr><tr><td>PANTOP 邦比健康寵糧幼貓成⻑配方 2kg</td><td>0201C010143</td><td>4716609945258</td></tr><tr><td>PANTOP 邦比健康寵糧成貓毛球控制配方 2kg</td><td>0201C021015</td><td>4716609945241</td></tr><tr><td>PANTOP 邦比成貓(鮪+雞)毛球控制配方 7kg</td><td>0201C021173</td><td>4716609945418</td></tr><tr><td>歐斯恩-全齡貓糧 野生帝王鮭 1.6kg</td><td>0201C021629</td><td>0769807154940</td></tr><tr><td>歐斯恩-全齡貓糧 野生帝王鮭 4.55kg</td><td>0201C022231</td><td>0769807154902</td></tr></table></div></details><details><summary>亮白潔牙券（原文標18項）50點換60元・滿61可用・限量600張・兌換品號0299Z031472</summary><div class="tw"><table><tr><th>品名/規格</th><th>品號</th><th>國際條碼</th></tr><tr><td>奧力棒-5 星潔牙棒(葉綠素)-L</td><td>0203D013229</td><td>4712257328474</td></tr><tr><td>奧力棒-5 星潔牙棒(葉綠素)-M</td><td>0203D013230</td><td>4712257328467</td></tr><tr><td>奧力棒-5 星潔牙棒(葉綠素)-S</td><td>0203D013231</td><td>4712257328450</td></tr><tr><td>奧力棒-6 星潔牙棒(雞肉+起司)-L</td><td>0203D013232</td><td>4712257328504</td></tr><tr><td>奧力棒-6 星潔牙棒(雞肉+起司)-M</td><td>0203D013233</td><td>4712257328498</td></tr><tr><td>奧力棒-6 星潔牙棒(雞肉+起司)-S</td><td>0203D013234</td><td>4712257328481</td></tr><tr><td>優沛特潔牙骨-起司風味 4cm1000g/NO.1</td><td>0203D011816</td><td>4716609943186</td></tr><tr><td>優沛特潔牙骨-起司風味 8cm1000g/NO.2</td><td>0203D011817</td><td>4716609943193</td></tr><tr><td>優沛特潔牙骨-葉綠素風味 4cm1000g/NO.3</td><td>0203D011818</td><td>4716609943223</td></tr><tr><td>優沛特潔牙骨-葉綠素風味 8cm1000g/NO.4</td><td>0203D011819</td><td>4716609943230</td></tr><tr><td>優沛特潔牙骨-牛奶風味 4cm1000g/NO.5</td><td>0203D011820</td><td>4716609943209</td></tr><tr><td>優沛特潔牙骨-牛奶風味 8cm1000g/NO.6</td><td>0203D011821</td><td>4716609943216</td></tr><tr><td>優沛特潔牙骨-羊肉風味 4cm1000g/NO.7</td><td>0203D011822</td><td>4716609943247</td></tr><tr><td>優沛特潔牙骨-羊肉風味 8cm1000g/NO.8</td><td>0203D011823</td><td>4716609943254</td></tr><tr><td>邦比貓用潔牙錠鰹魚 120g/K036</td><td>0203C010124</td><td>4716609943971</td></tr><tr><td>邦比貓用潔牙錠起士 120g/K036-1</td><td>0203C010125</td><td>4716609943957</td></tr><tr><td>邦比貓用潔牙錠鮑魚 120g/K036-2</td><td>0203C010126</td><td>4716609943964</td></tr><tr><td>邦比貓用潔牙錠艾草 120g/K036-3</td><td>0203C010370</td><td>4716609943940</td></tr></table></div></details><details><summary>潔淨貓砂券（原文標19項）50點換55元・滿56可用・限量12,100張・兌換品號0299Z031471・沛奇不含精油砂</summary><div class="tw"><table><tr><th>品名/規格</th><th>品號</th><th>國際條碼</th></tr><tr><td>日日好極細豆腐貓砂-原味-2.8kg</td><td>0209C020532</td><td>4712257320850</td></tr><tr><td>日日好極細豆腐貓砂-綠茶-2.8kg</td><td>0209C020533</td><td>4712257320867</td></tr><tr><td>日日好極細豆腐貓砂-活性碳-2.8kg</td><td>0209C020534</td><td>4712257320874</td></tr><tr><td>日日好極細豆腐貓砂-白茶-2.8kg</td><td>0209C020535</td><td>4712257320881</td></tr><tr><td>日日好極細豆腐貓砂-洋甘菊-2.8kg</td><td>0209C020536</td><td>4712257320898</td></tr><tr><td>日日好混合豆腐貓砂-3 合一-2.5kg</td><td>0209C020540</td><td>4712257322557</td></tr><tr><td>日日好白玉木薯貓砂-小蘇打(無香)-2.6kg</td><td>0209C020541</td><td>4712257322564</td></tr><tr><td>日日好白玉木薯貓砂-鈴蘭-2.6kg</td><td>0209C020542</td><td>4712257322571</td></tr><tr><td>日日好白玉木薯貓砂-豆奶-2.6kg</td><td>0209C020543</td><td>4712257322588</td></tr><tr><td>卡爾豆腐貓砂-原味 6L</td><td>0209C020243</td><td>4712257324537</td></tr><tr><td>卡爾豆腐貓砂-綠茶 6L</td><td>0209C020244</td><td>4712257324513</td></tr><tr><td>卡爾豆腐貓砂-烏龍茶 6L</td><td>0209C020245</td><td>4712257324520</td></tr><tr><td>卡爾豆腐貓砂-活性碳 6L</td><td>0209C020280</td><td>4712257320034</td></tr><tr><td>沛奇 365 混合型碳貓砂 15LB</td><td>0209C010311</td><td>4712257320911</td></tr><tr><td>沛奇 365 細球貓砂 15LB</td><td>0209C010344</td><td>4719552771189</td></tr><tr><td>沛奇鈉基活性碳超細砂 10L(南部/宜花東用)</td><td>0209C010438</td><td>4712257324544</td></tr><tr><td>A)沛奇 365 混合型碳貓砂 15LB</td><td>0209C010446</td><td>2302090104469</td></tr><tr><td>A)沛奇 365 細球貓砂 15LB</td><td>0209C010447</td><td>2302090104476</td></tr><tr><td>沛奇鈉基活性碳超細砂 10L(北/中部用)</td><td>0209C010448</td><td>2302090104483</td></tr></table></div></details>
+<div class="src">原文依據：主文件 p.8；行銷附件4（5 頁含附錄）</div>`},
+{n:8,color:"navy",title:"注意事項・文宣檢視・活動查詢",body:`
+<div class="item"><span class="ck">✔</span><div><b>圖片檢視：</b>主文件 p.9–14 文宣表 22 張逐張核對，門市沒有的列印張貼；共用圖檔 <a href="https://lihi.cc/2EGnC">lihi.cc/2EGnC</a></div></div>
+<div class="item"><span class="ck">✔</span><div><span class="dl">12/31 撤除</span>：2026 企福、金銀卡權益更新預告、ChargeSPOT（有借電站店）、包月送面膜、林口三井導客、2026 金銀卡權益表、12 月金卡好康。</div></div>
+<div class="item"><span class="ck">✔</span><div><span class="dl">1/1 張貼</span>：2027 企福、2027 金銀卡權益表、1 月金卡好康、2027 金卡好康 DM 2 張。</div></div>
+<details><summary>文宣 22 張清單與張貼期間</summary><div class="tw"><table>
+<tr><th>文宣</th><th>期間</th></tr>
+<tr><td>APP新會員送3大好康／2027會員權益／東森寶寶／愛心寶寶／本店現金券／芭樂汁牛乳</td><td>長期</td></tr>
+<tr><td>2027點數到期公告</td><td>即日–2027/2/28</td></tr>
+<tr><td>春節美容公告 v1持續營業／v2 2/6–2/9公休</td><td>即日–2027/2/10</td></tr>
+<tr><td>寒假春節住宿早鳥</td><td>2026/11/25–2027/1/3</td></tr>
+<tr><td>植萃防護SPA</td><td>2026/10/20起</td></tr>
+<tr><td>年末感恩祭點數放大</td><td>2026/12/18–2027/2/28</td></tr>
+<tr><td>12/31撤除7張（見上）</td><td>至2026/12/31</td></tr>
+<tr><td>1/1張貼3張（見上）</td><td>2027/1/1起</td></tr></table></div></details>
+<div class="item"><span class="ck">✔</span><div><b>活動查詢：</b>行銷營運助理 NotebookLM <a href="https://lihi.cc/x1rp2">lihi.cc/x1rp2</a>（12 月活動 AI 查）</div></div>
+<div class="src">原文依據：主文件 p.8–14 行銷部肆、伍</div>`}
 ],
 timeline:[
-{date:"2026-12-18",label:"12/18–20",text:"線上測驗"},
+{date:"2026-12-20",label:"12/18–20",text:"線上測驗"},
 {date:"2026-12-20",label:"12/20",text:"魔法村配額"},
 {date:"2026-12-21",label:"12/21",text:"進貨撈數"},
-{date:"2026-12-23",label:"12/23",text:"TRENY 修正"},
+{date:"2026-12-23",label:"12/23",text:"TRENY修正"},
 {date:"2026-12-28",label:"12/28",text:"皇家恢復"},
-{date:"2026-12-31",label:"12/31",text:"舊文宣撤除"},
+{date:"2026-12-31",label:"12/31",text:"冬衣配額/舊文宣撤"},
 {date:"2027-01-01",label:"1/1",text:"金銀卡新制"},
-{date:"2027-02-28",label:"2/28",text:"點數換券止"}],
-checklist:["正職測驗全員完成（12/20 前）","進貨配額下單進度確認","價卡／黃卡撤換完成","點數放大文宣已張貼","金銀卡新文宣備妥待 1/1 更換","贈銀卡僅客情機按鈕邀請"]
-}
-];
+{date:"2027-01-13",label:"1/13",text:"星品IP結束"},
+{date:"2027-01-31",label:"1/31",text:"補貨券止"},
+{date:"2027-02-28",label:"2/28",text:"點數換券/貨架完成"},
+{date:"2027-03-01",label:"3/1",text:"點數結清"},
+{date:"2027-03-15",label:"3/15",text:"感恩祭券效期止"}],
+checklist:["正職測驗全員完成（12/20前）","魔法村配額下單（未達11店）","艾澌克/希爾思下單進度確認","冬衣未達3店下單","滋益巔峰86折價卡換好","希爾思58元黃卡撤下","TRENY黃卡先撤待12/23","冬衣5折POP張貼","感恩祭文宣+明細圖張貼","金銀卡新文宣備妥待1/1","贈銀卡僅客情機按鈕邀請","文宣22張逐張核對"]
+}];
 const sel=document.getElementById('periodSel');
 PERIODS.forEach((p,i)=>{const o=document.createElement('option');o.value=i;o.textContent=p.date+'（'+p.code.split('・')[0]+'）';sel.appendChild(o)});
-function countdown(d){
-const today=new Date();today.setHours(0,0,0,0);
-const diff=Math.round((new Date(d+'T00:00:00')-today)/86400000);
-return diff<0?{t:'已到期',e:true}:diff===0?{t:'就是今天！'}:{t:'剩 '+diff+' 天'};
-}
-function render(i){
-const p=PERIODS[i];
+function countdown(d){const t=new Date();t.setHours(0,0,0,0);const diff=Math.round((new Date(d+'T00:00:00')-t)/86400000);
+return diff<0?{t:'已到期',e:true}:diff===0?{t:'就是今天！'}:{t:'剩 '+diff+' 天'}}
+function render(i){const p=PERIODS[i];
 document.title=p.title+'｜彰雲區營運通知';
 title.textContent=p.title;subtitle.textContent=p.subtitle;
 datePill.textContent=p.date;codePill.textContent=p.code;slogan.textContent=p.slogan;
 let h='';
 if(p.alert)h+='<div class="alert"><b>'+p.alert.title+'</b><div>'+p.alert.body+'</div></div>';
-p.sections.forEach(s=>{
-h+='<section class="sec"><h2 class="'+s.color+'"><span class="num">'+s.n+'</span>'+s.title+'</h2><div class="body">';
-if(s.items)s.items.forEach(it=>h+='<div class="item"><span class="ck">✔</span><div>'+it+'</div></div>');
-if(s.cards){h+='<div class="cards">';s.cards.forEach(c=>h+='<div class="card"><div class="t" style="background:'+c.color+'">'+c.t+'</div><div class="c">'+c.c+'</div></div>');h+='</div>';}
-if(s.script)h+='<div class="script"><b>推薦話術：</b><br>'+s.script+'</div>';
-if(s.sop){h+='<div class="sop">';s.sop.forEach(x=>h+='<div>'+x+'</div>');h+='</div>';}
-if(s.warn)h+='<div class="warn">'+s.warn+'</div>';
-h+='</div></section>';
-});
-h+='<section class="sec"><h2 class="navy"><span class="num">4</span>重要時程一覽</h2><div class="body"><div class="timeline">';
+p.sections.forEach(s=>{h+='<section class="sec"><h2 class="'+s.color+'"><span class="num">'+s.n+'</span>'+s.title+'</h2><div class="body">'+s.body+'</div></section>'});
+h+='<section class="sec"><h2 class="navy"><span class="num">9</span>重要時程一覽</h2><div class="body"><div class="timeline">';
 p.timeline.forEach(t=>{const c=countdown(t.date);h+='<div class="tl'+(c.e?' expired':'')+'"><b>'+t.label+'</b><span>'+t.text+'</span><span class="cd">'+c.t+'</span></div>'});
 h+='</div></div></section>';
-const key='ops-check-'+p.id;
-const saved=JSON.parse(localStorage.getItem(key)||'[]');
+const key='ops-check-'+p.id,saved=JSON.parse(localStorage.getItem(key)||'[]');
 h+='<div class="check"><h3>門市檢核表（店長每日核對）</h3>';
 p.checklist.forEach((c,idx)=>{h+='<label><input type="checkbox" data-i="'+idx+'"'+(saved[idx]?' checked':'')+'><span class="'+(saved[idx]?'done':'')+'">'+c+'</span></label>'});
-h+='</div>';
-app.innerHTML=h;
+h+='</div>';app.innerHTML=h;
 app.querySelectorAll('.check input').forEach(cb=>cb.addEventListener('change',()=>{
-const arr=JSON.parse(localStorage.getItem(key)||'[]');arr[+cb.dataset.i]=cb.checked;
-localStorage.setItem(key,JSON.stringify(arr));cb.nextElementSibling.className=cb.checked?'done':'';
-}));
+const a=JSON.parse(localStorage.getItem(key)||'[]');a[+cb.dataset.i]=cb.checked;
+localStorage.setItem(key,JSON.stringify(a));cb.nextElementSibling.className=cb.checked?'done':''}));
+app.querySelectorAll('figure img').forEach(im=>{const k=im.getAttribute('src').replace('img/','');if(IMGS[k])im.src=IMGS[k]});
+app.querySelectorAll('figure img').forEach(im=>im.addEventListener('click',()=>{
+const lb=document.getElementById('lb');lb.querySelector('img').src=im.src;lb.style.display='grid'}));
 }
-sel.addEventListener('change',()=>render(+sel.value));
-render(0);
-</script>
-</body>
-</html>
+sel.addEventListener('change',()=>render(+sel.value));render(0);
+</script></body></html>
