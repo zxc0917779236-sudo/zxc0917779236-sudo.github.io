@@ -63,6 +63,7 @@ footer{position:fixed;left:0;right:0;bottom:0;background:#062a5e;color:#ffd60a;t
 #lb img{max-width:100%;max-height:94vh;border-radius:10px}
 a{color:#0b5fc0;word-break:break-all}
 @media(max-width:520px){.timeline{grid-template-columns:repeat(2,1fr)}.sop{grid-template-columns:1fr}}
+.dlcard{background:#e8f2fd;border:2px solid #0057b8;border-radius:14px;padding:14px;margin-bottom:14px;line-height:1.6}.dlcard b{color:#062a5e;font-size:18px}.dlbtn{display:inline-block;background:#0057b8;color:#fff!important;font-weight:900;padding:12px 20px;border-radius:999px;text-decoration:none;margin-top:8px;font-size:17px}
 .btnlink{display:inline-block;background:#d92323;color:#fff!important;font-weight:900;padding:10px 18px;border-radius:999px;text-decoration:none;margin-top:8px;font-size:17px}.lnkbtn{display:inline-block;background:#0057b8;color:#fff!important;font-weight:800;padding:7px 14px;border-radius:999px;text-decoration:none;margin:4px 4px 0 0;font-size:15px}a{color:#0057b8;font-weight:700}
 table.wtable{min-width:0}table.wtable td{white-space:normal}table.wtable td:first-child{min-width:0}
 table td a{display:inline-block;padding:8px 14px;background:#e8f2fd;border-radius:999px;text-decoration:none;min-height:36px;box-sizing:border-box}
@@ -82,6 +83,7 @@ const PERIODS=[{
 id:"2026-12-17",date:"2026.12.17 發文",code:"B49・內部文件請勿外流",
 title:"12/17 營運通知單",subtitle:"近期工作重點提醒（精確圖文版）",
 slogan:"主動開口，點數不歸零！",
+download:{title:"📄 員工重點版 A4（隨時看）",body:"給門市員工的重點版：測驗、主推話術、補貨券 SOP、注意事項。A4 兩頁，可下載列印貼休息區或存手機。",label:"下載員工重點版 A4 PDF ↓"},
 alert:{title:"⚠ 線上測驗 12/18（五）–12/20（日）",body:"營業部正職全員受測（區經理、美容總監/組長/種子教師、店長、店員、水族部、美容師/助理）・僅限一次・80 分（含）以上及格<br><b>未及格或未完成記 2 點、不補考</b>（實習生／工讀生／總部幕僚免測）<br><a class='btnlink' href='https://forms.gle/SskSheSuuqmzYVVg9' target='_blank' rel='noopener'>前往線上測驗 →</a><div class='src'>原文依據：林雅如 12/17 重寄信件本文</div>"},
 sections:[
 {n:1,color:"blue",title:"本週必做（商品部・進貨期限）",body:`
@@ -305,6 +307,7 @@ title.textContent=p.title;subtitle.textContent=p.subtitle;
 datePill.textContent=p.date;codePill.textContent=p.code;slogan.textContent=p.slogan;
 let h='';
 if(p.alert)h+='<div class="alert"><b>'+p.alert.title+'</b><div>'+p.alert.body+'</div></div>';
+if(p.download)h+='<div class="dlcard"><b>'+p.download.title+'</b><div>'+p.download.body+'<br><a class="dlbtn" href="#" onclick="return downloadEmployeePdf(this)">'+p.download.label+'</a></div></div>';
 p.sections.forEach(s=>{h+='<section class="sec"><h2 class="'+s.color+'"><span class="num">'+s.n+'</span>'+s.title+'</h2><div class="body">'+s.body+'</div></section>'});
 h+='<section class="sec"><h2 class="navy"><span class="num">9</span>重要時程一覽</h2><div class="body"><div class="timeline">';
 p.timeline.forEach(t=>{const c=countdown(t.date);h+='<div class="tl'+(c.e?' expired':'')+'"><b>'+t.label+'</b><span>'+t.text+'</span><span class="cd">'+c.t+'</span></div>'});
@@ -320,5 +323,16 @@ app.querySelectorAll('figure img').forEach(im=>{const k=im.getAttribute('src').r
 app.querySelectorAll('figure img').forEach(im=>im.addEventListener('click',()=>{
 const lb=document.getElementById('lb');lb.querySelector('img').src=im.src;lb.style.display='grid'}));
 }
+
+function downloadEmployeePdf(el){el.textContent='準備下載中…';
+function go(){try{var bin=atob(window.EMP_PDF_B64),arr=new Uint8Array(bin.length);
+for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+var url=URL.createObjectURL(new Blob([arr],{type:'application/pdf'}));
+var a=document.createElement('a');a.href=url;a.download='營運通知員工重點版-20261217.pdf';
+document.body.appendChild(a);a.click();a.remove();
+setTimeout(function(){URL.revokeObjectURL(url)},4000);
+el.textContent='下載員工重點版 A4 PDF ↓';}catch(e){el.textContent='下載失敗，請再點一次';}}
+if(window.EMP_PDF_B64){go()}else{var sc=document.createElement('script');sc.src='employee-pdf.js';sc.onload=go;sc.onerror=function(){el.textContent='下載失敗，請再點一次'};document.body.appendChild(sc)}
+return false}
 sel.addEventListener('change',()=>render(+sel.value));render(0);
 </script></body></html>
