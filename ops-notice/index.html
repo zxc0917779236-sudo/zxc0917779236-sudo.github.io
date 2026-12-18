@@ -63,6 +63,10 @@ footer{position:fixed;left:0;right:0;bottom:0;background:#062a5e;color:#ffd60a;t
 #lb img{max-width:100%;max-height:94vh;border-radius:10px}
 a{color:#0b5fc0;word-break:break-all}
 @media(max-width:520px){.timeline{grid-template-columns:repeat(2,1fr)}.sop{grid-template-columns:1fr}}
+.btnlink{display:inline-block;background:#d92323;color:#fff!important;font-weight:900;padding:10px 18px;border-radius:999px;text-decoration:none;margin-top:8px;font-size:17px}.lnkbtn{display:inline-block;background:#0057b8;color:#fff!important;font-weight:800;padding:7px 14px;border-radius:999px;text-decoration:none;margin:4px 4px 0 0;font-size:15px}a{color:#0057b8;font-weight:700}
+table.wtable{min-width:0}table.wtable td{white-space:normal}table.wtable td:first-child{min-width:0}
+table td a{display:inline-block;padding:8px 14px;background:#e8f2fd;border-radius:999px;text-decoration:none;min-height:36px;box-sizing:border-box}
+@media(min-width:900px){body{font-size:17px}}
 </style></head><body>
 <header><div class="hrow"><img src="../live-pet-handbook/etpet-logo.png" alt="東森寵物"><div><h1 id="title"></h1><div class="sub" id="subtitle"></div></div></div>
 <div class="pills"><span class="pill" id="datePill"></span><span class="pill red" id="codePill"></span></div>
@@ -78,7 +82,7 @@ const PERIODS=[{
 id:"2026-12-17",date:"2026.12.17 發文",code:"B49・內部文件請勿外流",
 title:"12/17 營運通知單",subtitle:"近期工作重點提醒（精確圖文版）",
 slogan:"主動開口，點數不歸零！",
-alert:{title:"⚠ 線上測驗 12/18（五）–12/20（日）",body:"營業部正職全員受測（區經理、美容總監/組長/種子教師、店長、店員、水族部、美容師/助理）・僅限一次・80 分（含）以上及格<br><b>未及格或未完成記 2 點、不補考</b>（實習生／工讀生／總部幕僚免測）<div class='src'>原文依據：林雅如 12/17 重寄信件本文</div>"},
+alert:{title:"⚠ 線上測驗 12/18（五）–12/20（日）",body:"營業部正職全員受測（區經理、美容總監/組長/種子教師、店長、店員、水族部、美容師/助理）・僅限一次・80 分（含）以上及格<br><b>未及格或未完成記 2 點、不補考</b>（實習生／工讀生／總部幕僚免測）<br><a class='btnlink' href='https://forms.gle/SskSheSuuqmzYVVg9' target='_blank' rel='noopener'>前往線上測驗 →</a><div class='src'>原文依據：林雅如 12/17 重寄信件本文</div>"},
 sections:[
 {n:1,color:"blue",title:"本週必做（商品部・進貨期限）",body:`
 <div class="item"><span class="ck">✔</span><div><span class="dl">魔法村＆阿曼特 Q4 配額自行下單完成</span>。彰雲僅和美彰美、西螺公正達標，其餘 11 店未達；下週商品部評估，仍有差額視情況統配熱銷品補足。廠商業務已同步到店協助確認下單。</div></div>
@@ -180,7 +184,7 @@ sections:[
 <figure><img src="img/gold-pack.jpg" alt="金銀卡加碼懶人包"><figcaption>行銷附件1：2027 年 1 月金銀卡加碼門市懶人包</figcaption></figure>
 <div class="item"><span class="ck">✔</span><div><span class="dl">飼料補貨券</span>：金卡定價 <b>68 折</b>券×1（再享 10% 點數）、銀卡定價 <b>79 折</b>券×1（再享 3% 點數），每人限 1 張、限購 1 包、全品項飼料適用（處方飼料除外）。前月底撈單匯券給有效卡友；新申辦不會自動收到，門市協助萬用碼領券：<b>金卡 g2701／銀卡 s2701</b>，請勿重複領取。</div></div>
 <div class="item"><span class="ck">✔</span><div><b>查券三步（客人說沒收到）：</b>1 確認金/銀有效會員 → 2 東寵 APP「優惠券」→右上角「歷史紀錄」→ 3 確認真的沒有再手動輸萬用碼協助領券。</div></div>
-<div class="item"><span class="ck">✔</span><div><b>文宣更換：</b><span class="dl">1/1 起移除舊金卡文宣 2 張，列印張貼「2027 金卡好康」DM 2 張</span>；下載 <a href="https://lihi1.me/wqQTz">lihi1.me/wqQTz</a>。</div></div>
+<div class="item"><span class="ck">✔</span><div><b>文宣更換：</b><span class="dl">1/1 起移除舊金卡文宣 2 張，列印張貼「2027 金卡好康」DM 2 張</span>；<br><a class="lnkbtn" href="https://lihi1.me/wqQTz" target="_blank" rel="noopener">下載 2027 金卡好康 DM（lihi1.me/wqQTz）</a>。</div></div>
 <div class="item"><span class="ck">✔</span><div><b>限定抽獎：</b>2027/1–3 月抽萬元寵物能量墊 <b>6 名</b>；以 3/31 有金銀卡身分者撈名單，<span class="dl">4/9 前抽出公告，4/23 18:00 前繳回兌獎收據，逾期放棄</span>。</div></div>
 <div class="imgs2">
 <figure><img src="img/gold-dm.jpg" alt="2027金卡好康DM"><figcaption>2027 金卡好康 DM（1/1 張貼）</figcaption></figure>
@@ -228,7 +232,7 @@ Q：朋友沒有？系統依消費名單專屬邀請。沒按鈕客人想要？�
 <div class="src">原文依據：主文件 p.8；行銷附件3（4 頁）</div>`},
 {n:7,color:"redbg",title:"年末感恩祭・寵點數放大",body:`
 <figure><img src="img/fest-pack.jpg" alt="感恩祭懶人包"><figcaption>行銷附件4：門市懶人包（POS 兌換核銷＋四券速查）</figcaption></figure>
-<div class="item"><span class="ck">✔</span><div><span class="dl">兌換 2026/12/18–2027/2/28</span>，全台實體門市、員工價不適用、各券限量兌完為止；<span class="dl">券最晚用至 2027/3/15</span>；2026 點數 <span class="dl">2027/3/1 00:00 結清歸零</span>。張貼新文宣、列印明細圖：<a href="https://lihi.cc/MYgEm">lihi.cc/MYgEm</a></div></div>
+<div class="item"><span class="ck">✔</span><div><span class="dl">兌換 2026/12/18–2027/2/28</span>，全台實體門市、員工價不適用、各券限量兌完為止；<span class="dl">券最晚用至 2027/3/15</span>；2026 點數 <span class="dl">2027/3/1 00:00 結清歸零</span>。張貼新文宣、列印明細圖：<br><a class="lnkbtn" href="https://lihi.cc/MYgEm" target="_blank" rel="noopener">下載感恩祭文宣＋明細圖（lihi.cc/MYgEm）</a></div></div>
 <div class="warn">⚠ 僅限寵點數兌換，禁止其他支付方式！換券不退點，結帳先提醒客人。</div>
 <h3>POS 兌換核銷 4 步</h3>
 <p>1 查點數推活動（輸電話/卡號）→ 2 輸兌換品號以點數結帳 → 3 印小白單（當場用或下次用，提醒 3/15 前）→ 4 核對品項門檻效期掃條碼折抵、回收小白單。</p>
@@ -245,20 +249,35 @@ Q：朋友沒有？系統依消費名單專屬邀請。沒按鈕客人想要？�
 <details><summary>健康守護券（原文標7項）100點換150元・滿151可用・限量2,600張・兌換品號0299Z031473</summary><div class="tw"><table><tr><th>品名/規格</th><th>品號</th><th>國際條碼</th></tr><tr><td>森悅毛胺酸-30 入裝</td><td>0204O010827</td><td>4711287570228</td></tr><tr><td>森悅毛勝力-30 入裝</td><td>0204O010828</td><td>4711287570273</td></tr><tr><td>森悅毛暢快-30 入裝</td><td>0204O010829</td><td>4711287570235</td></tr><tr><td>森悅毛骨力(含龜鹿配方)-30 入裝</td><td>0204O010830</td><td>4711287570242</td></tr><tr><td>森悅毛視優-30 入裝</td><td>0204O010831</td><td>4711287570266</td></tr><tr><td>森悅毛順排-30 入裝(貓用)</td><td>0204O010832</td><td>4711287570259</td></tr><tr><td>森悅毛魚油-25 入裝(6 顆/入)</td><td>0204O010833</td><td>4711287570280</td></tr></table></div></details><details><summary>暖心主食券（原文標35項，實際列33項）120點換150元・滿151可用・限量2,900張・兌換品號0299Z031470・不含500g以下</summary><div class="tw"><table><tr><th>品名/規格</th><th>品號</th><th>國際條碼</th></tr><tr><td>自然主義草本犬糧-大型幼犬 4kg</td><td>0201C060175</td><td>4260468171056</td></tr><tr><td>自然主義草本犬糧-大型幼犬 15kg</td><td>0201C060176</td><td>4260468171063</td></tr><tr><td>自然主義草本犬糧-大型成犬 4kg</td><td>0201C060177</td><td>4260468171070</td></tr><tr><td>自然主義草本犬糧-中小型幼犬 2kg</td><td>0201D010436</td><td>4260468170981</td></tr><tr><td>自然主義草本犬糧-中小型幼犬 10kg</td><td>0201D010605</td><td>4260468170998</td></tr><tr><td>自然主義草本美毛犬糧-全齡犬 2kg</td><td>0201D021889</td><td>4260468171032</td></tr><tr><td>自然主義草本美毛犬糧-全齡犬 10kg</td><td>0201D021890</td><td>4260468171049</td></tr><tr><td>自然主義草本犬糧-中小型成犬 2kg</td><td>0201D021891</td><td>4260468171018</td></tr><tr><td>自然主義草本犬糧-中小型成犬 10kg</td><td>0201D021892</td><td>4260468171025</td></tr><tr><td>自然主義草本犬糧-大型成犬 15kg</td><td>0201D023295</td><td>4260468171087</td></tr><tr><td>自然主義草本犬糧-高齡犬 2kg</td><td>0201D040093</td><td>4260468171094</td></tr><tr><td>自然主義草本犬糧-高齡犬 10kg</td><td>0201D040094</td><td>4260468171100</td></tr><tr><td>PANTOP 邦比(幼雞+米)幼、孕犬營養配方 2.5kg</td><td>0201D010428</td><td>4716609945371</td></tr><tr><td>PANTOP 邦比(成羊+米)毛髮亮麗配方 2.5kg</td><td>0201D021832</td><td>4716609945340</td></tr><tr><td>PANTOP 邦比(成雞+米)理想體態配方 2.5kg</td><td>0201D021833</td><td>4716609945357</td></tr><tr><td>PANTOP 邦比(成雞+米)健康寵糧 7kg</td><td>0201D021875</td><td>4716609945401</td></tr><tr><td>PANTOP 邦比(成羊+米)健康寵糧 7kg</td><td>0201D021876</td><td>4716609945395</td></tr><tr><td>歐斯恩-全齡犬糧 紐西蘭草飼鹿 1.6kg</td><td>0201D021808</td><td>0769807154971</td></tr><tr><td>歐斯恩-全齡犬糧 野生帝王鮭 1.6kg</td><td>0201D023204</td><td>0769807154513</td></tr><tr><td>歐斯恩-全齡犬糧 野生帝王鮭 6.8kg</td><td>0201D023205</td><td>0769807154582</td></tr><tr><td>歐斯恩-全齡犬糧 紐西蘭草飼鹿 6.8kg</td><td>0201D023599</td><td>0769807154865</td></tr><tr><td>自然主義草本貓糧-幼貓 2kg</td><td>0201C010171</td><td>4260468170882</td></tr><tr><td>自然主義草本美毛貓糧-全齡貓 2kg</td><td>0201C021175</td><td>4260468170950</td></tr><tr><td>自然主義草本貓糧-成貓 2kg</td><td>0201C021176</td><td>4260468170905</td></tr><tr><td>自然主義草本貓糧-成貓 4kg</td><td>0201C060173</td><td>4260468170912</td></tr><tr><td>自然主義草本美毛貓糧-全齡貓 4kg</td><td>0201C060174</td><td>4260468171834</td></tr><tr><td>自然主義草本體重管理貓糧-絕育成貓 2kg</td><td>0201C060179</td><td>4260468170929</td></tr><tr><td>自然主義草本體重管理貓糧-絕育成貓 4kg</td><td>0201C060180</td><td>4260468170936</td></tr><tr><td>PANTOP 邦比健康寵糧幼貓成⻑配方 2kg</td><td>0201C010143</td><td>4716609945258</td></tr><tr><td>PANTOP 邦比健康寵糧成貓毛球控制配方 2kg</td><td>0201C021015</td><td>4716609945241</td></tr><tr><td>PANTOP 邦比成貓(鮪+雞)毛球控制配方 7kg</td><td>0201C021173</td><td>4716609945418</td></tr><tr><td>歐斯恩-全齡貓糧 野生帝王鮭 1.6kg</td><td>0201C021629</td><td>0769807154940</td></tr><tr><td>歐斯恩-全齡貓糧 野生帝王鮭 4.55kg</td><td>0201C022231</td><td>0769807154902</td></tr></table></div></details><details><summary>亮白潔牙券（原文標18項）50點換60元・滿61可用・限量600張・兌換品號0299Z031472</summary><div class="tw"><table><tr><th>品名/規格</th><th>品號</th><th>國際條碼</th></tr><tr><td>奧力棒-5 星潔牙棒(葉綠素)-L</td><td>0203D013229</td><td>4712257328474</td></tr><tr><td>奧力棒-5 星潔牙棒(葉綠素)-M</td><td>0203D013230</td><td>4712257328467</td></tr><tr><td>奧力棒-5 星潔牙棒(葉綠素)-S</td><td>0203D013231</td><td>4712257328450</td></tr><tr><td>奧力棒-6 星潔牙棒(雞肉+起司)-L</td><td>0203D013232</td><td>4712257328504</td></tr><tr><td>奧力棒-6 星潔牙棒(雞肉+起司)-M</td><td>0203D013233</td><td>4712257328498</td></tr><tr><td>奧力棒-6 星潔牙棒(雞肉+起司)-S</td><td>0203D013234</td><td>4712257328481</td></tr><tr><td>優沛特潔牙骨-起司風味 4cm1000g/NO.1</td><td>0203D011816</td><td>4716609943186</td></tr><tr><td>優沛特潔牙骨-起司風味 8cm1000g/NO.2</td><td>0203D011817</td><td>4716609943193</td></tr><tr><td>優沛特潔牙骨-葉綠素風味 4cm1000g/NO.3</td><td>0203D011818</td><td>4716609943223</td></tr><tr><td>優沛特潔牙骨-葉綠素風味 8cm1000g/NO.4</td><td>0203D011819</td><td>4716609943230</td></tr><tr><td>優沛特潔牙骨-牛奶風味 4cm1000g/NO.5</td><td>0203D011820</td><td>4716609943209</td></tr><tr><td>優沛特潔牙骨-牛奶風味 8cm1000g/NO.6</td><td>0203D011821</td><td>4716609943216</td></tr><tr><td>優沛特潔牙骨-羊肉風味 4cm1000g/NO.7</td><td>0203D011822</td><td>4716609943247</td></tr><tr><td>優沛特潔牙骨-羊肉風味 8cm1000g/NO.8</td><td>0203D011823</td><td>4716609943254</td></tr><tr><td>邦比貓用潔牙錠鰹魚 120g/K036</td><td>0203C010124</td><td>4716609943971</td></tr><tr><td>邦比貓用潔牙錠起士 120g/K036-1</td><td>0203C010125</td><td>4716609943957</td></tr><tr><td>邦比貓用潔牙錠鮑魚 120g/K036-2</td><td>0203C010126</td><td>4716609943964</td></tr><tr><td>邦比貓用潔牙錠艾草 120g/K036-3</td><td>0203C010370</td><td>4716609943940</td></tr></table></div></details><details><summary>潔淨貓砂券（原文標19項）50點換55元・滿56可用・限量12,100張・兌換品號0299Z031471・沛奇不含精油砂</summary><div class="tw"><table><tr><th>品名/規格</th><th>品號</th><th>國際條碼</th></tr><tr><td>日日好極細豆腐貓砂-原味-2.8kg</td><td>0209C020532</td><td>4712257320850</td></tr><tr><td>日日好極細豆腐貓砂-綠茶-2.8kg</td><td>0209C020533</td><td>4712257320867</td></tr><tr><td>日日好極細豆腐貓砂-活性碳-2.8kg</td><td>0209C020534</td><td>4712257320874</td></tr><tr><td>日日好極細豆腐貓砂-白茶-2.8kg</td><td>0209C020535</td><td>4712257320881</td></tr><tr><td>日日好極細豆腐貓砂-洋甘菊-2.8kg</td><td>0209C020536</td><td>4712257320898</td></tr><tr><td>日日好混合豆腐貓砂-3 合一-2.5kg</td><td>0209C020540</td><td>4712257322557</td></tr><tr><td>日日好白玉木薯貓砂-小蘇打(無香)-2.6kg</td><td>0209C020541</td><td>4712257322564</td></tr><tr><td>日日好白玉木薯貓砂-鈴蘭-2.6kg</td><td>0209C020542</td><td>4712257322571</td></tr><tr><td>日日好白玉木薯貓砂-豆奶-2.6kg</td><td>0209C020543</td><td>4712257322588</td></tr><tr><td>卡爾豆腐貓砂-原味 6L</td><td>0209C020243</td><td>4712257324537</td></tr><tr><td>卡爾豆腐貓砂-綠茶 6L</td><td>0209C020244</td><td>4712257324513</td></tr><tr><td>卡爾豆腐貓砂-烏龍茶 6L</td><td>0209C020245</td><td>4712257324520</td></tr><tr><td>卡爾豆腐貓砂-活性碳 6L</td><td>0209C020280</td><td>4712257320034</td></tr><tr><td>沛奇 365 混合型碳貓砂 15LB</td><td>0209C010311</td><td>4712257320911</td></tr><tr><td>沛奇 365 細球貓砂 15LB</td><td>0209C010344</td><td>4719552771189</td></tr><tr><td>沛奇鈉基活性碳超細砂 10L(南部/宜花東用)</td><td>0209C010438</td><td>4712257324544</td></tr><tr><td>A)沛奇 365 混合型碳貓砂 15LB</td><td>0209C010446</td><td>2302090104469</td></tr><tr><td>A)沛奇 365 細球貓砂 15LB</td><td>0209C010447</td><td>2302090104476</td></tr><tr><td>沛奇鈉基活性碳超細砂 10L(北/中部用)</td><td>0209C010448</td><td>2302090104483</td></tr></table></div></details>
 <div class="src">原文依據：主文件 p.8；行銷附件4（5 頁含附錄）</div>`},
 {n:8,color:"navy",title:"注意事項・文宣檢視・活動查詢",body:`
-<div class="item"><span class="ck">✔</span><div><b>圖片檢視：</b>主文件 p.9–14 文宣表 22 張逐張核對，門市沒有的列印張貼；共用圖檔 <a href="https://lihi.cc/2EGnC">lihi.cc/2EGnC</a></div></div>
+<div class="item"><span class="ck">✔</span><div><b>圖片檢視：</b>主文件 p.9–14 文宣表 22 張逐張核對，門市沒有的列印張貼；<br><a class="lnkbtn" href="https://lihi.cc/2EGnC" target="_blank" rel="noopener">門市共用圖檔雲端資料夾（lihi.cc/2EGnC）</a></div></div>
 <div class="item"><span class="ck">✔</span><div><span class="dl">12/31 撤除</span>：2026 企福、金銀卡權益更新預告、ChargeSPOT（有借電站店）、包月送面膜、林口三井導客、2026 金銀卡權益表、12 月金卡好康。</div></div>
 <div class="item"><span class="ck">✔</span><div><span class="dl">1/1 張貼</span>：2027 企福、2027 金銀卡權益表、1 月金卡好康、2027 金卡好康 DM 2 張。</div></div>
-<details><summary>文宣 22 張清單與張貼期間</summary><div class="tw"><table>
-<tr><th>文宣</th><th>期間</th></tr>
-<tr><td>APP新會員送3大好康／2027會員權益／東森寶寶／愛心寶寶／本店現金券／芭樂汁牛乳</td><td>長期</td></tr>
-<tr><td>2027點數到期公告</td><td>即日–2027/2/28</td></tr>
-<tr><td>春節美容公告 v1持續營業／v2 2/6–2/9公休</td><td>即日–2027/2/10</td></tr>
-<tr><td>寒假春節住宿早鳥</td><td>2026/11/25–2027/1/3</td></tr>
-<tr><td>植萃防護SPA</td><td>2026/10/20起</td></tr>
-<tr><td>年末感恩祭點數放大</td><td>2026/12/18–2027/2/28</td></tr>
-<tr><td>12/31撤除7張（見上）</td><td>至2026/12/31</td></tr>
-<tr><td>1/1張貼3張（見上）</td><td>2027/1/1起</td></tr></table></div></details>
-<div class="item"><span class="ck">✔</span><div><b>活動查詢：</b>行銷營運助理 NotebookLM <a href="https://lihi.cc/x1rp2">lihi.cc/x1rp2</a>（12 月活動 AI 查）</div></div>
+<details><summary>文宣 22 張清單・張貼期間・圖檔下載</summary><div class="tw"><table class="wtable">
+<tr><th>文宣</th><th>期間</th><th>圖檔</th></tr>
+<tr><td>APP 新會員！送 3 大好康！</td><td>長期張貼</td><td><a href="https://lihi.cc/JFSZ5" target="_blank" rel="noopener">下載</a></td></tr>
+<tr><td>2027 點數到期公告</td><td>即日起～2027/2/28</td><td><a href="https://lihi.cc/JFSZ5" target="_blank" rel="noopener">下載</a></td></tr>
+<tr><td>2027 年會員專屬權益</td><td>長期張貼</td><td><a href="https://lihi.cc/JFSZ5" target="_blank" rel="noopener">下載</a></td></tr>
+<tr><td>本店可用現金券（E幣更名）</td><td>長期張貼</td><td><a href="https://lihi.cc/RjCnT" target="_blank" rel="noopener">下載</a></td></tr>
+<tr><td>2026 企福活動（12/31 撤除）</td><td>2026/1/1~12/31</td><td><a href="https://lihi.cc/5r6P5" target="_blank" rel="noopener">下載</a></td></tr>
+<tr><td>2027 企福活動（1/1 張貼）</td><td>2027/1/1~12/31</td><td><a href="https://lihi.cc/kTZ5T" target="_blank" rel="noopener">下載</a></td></tr>
+<tr><td>東森寶寶</td><td>長期張貼</td><td><a href="https://lihi.cc/2sqOI" target="_blank" rel="noopener">下載</a></td></tr>
+<tr><td>愛心寶寶</td><td>長期張貼</td><td><a href="https://lihi.cc/2sqOI" target="_blank" rel="noopener">下載</a></td></tr>
+<tr><td>2027 春節美容公告 版本1｜持續營業</td><td>即日起至 2027/2/10</td><td><a href="https://lihi.cc/a4qti" target="_blank" rel="noopener">下載</a></td></tr>
+<tr><td>2027 春節美容公告 版本2｜2/6～2/9 公休</td><td>即日起至 2027/2/10</td><td><a href="https://lihi.cc/a4qti" target="_blank" rel="noopener">下載</a></td></tr>
+<tr><td>2027 寒假春節住宿早鳥活動</td><td>2026/11/25~2027/1/3</td><td><a href="https://lihi.cc/fHx7y" target="_blank" rel="noopener">下載</a></td></tr>
+<tr><td>【美容活動更新】植萃防護 SPA</td><td>2026/10/20 起</td><td><a href="https://lihi2.me/xLoMS" target="_blank" rel="noopener">下載</a></td></tr>
+<tr><td>金萌卡、銀萌卡會員權益更新預告（12/31 撤除）</td><td>2026/11/12 開始張貼</td><td><a href="https://lihi2.me/9bFD9" target="_blank" rel="noopener">下載</a></td></tr>
+<tr><td>ChargeSPOT 借還電領 9 折券（12/31 撤除，有借電站店印）</td><td>2025/9/1~2026/12/31</td><td><a href="https://lihi.cc/8OmiO" target="_blank" rel="noopener">下載</a></td></tr>
+<tr><td>包月送面膜（12/31 撤除）</td><td>2026/10/1~2026/12/31</td><td><a href="https://lihi2.me/it4o2" target="_blank" rel="noopener">下載</a></td></tr>
+<tr><td>林口三井導客（12/31 撤除）</td><td>2026/10/1~2026/12/31</td><td><a href="https://lihi2.me/Sti66" target="_blank" rel="noopener">下載</a></td></tr>
+<tr><td>2026 金銀卡會員權益表（12/31 撤除）</td><td>長期張貼</td><td><a href="https://lihi.cc/CoPKU" target="_blank" rel="noopener">下載</a></td></tr>
+<tr><td>2027 金銀卡會員權益表（1/1 張貼）</td><td>2027/1/1 開始張貼</td><td><a href="https://lihi.cc/CoPKU" target="_blank" rel="noopener">下載</a></td></tr>
+<tr><td>12 月金卡好康（12/31 撤除）</td><td>2026/12/1~2026/12/31</td><td><a href="https://lihi.cc/CoPKU" target="_blank" rel="noopener">下載</a></td></tr>
+<tr><td>1 月金卡好康（1/1 張貼）</td><td>2027/1/1~2027/1/31</td><td><a href="https://lihi.cc/CoPKU" target="_blank" rel="noopener">下載</a></td></tr>
+<tr><td>王總裁芭樂汁＋牛乳海報</td><td>長期張貼</td><td><a href="https://lihi1.me/G3jlN" target="_blank" rel="noopener">下載</a></td></tr>
+<tr><td>年末感恩祭寵點數放大活動</td><td>2026/12/18~2027/2/28</td><td><a href="https://lihi.cc/MYgEm" target="_blank" rel="noopener">下載</a></td></tr>
+</table></div><div class="src">圖檔網址依主文件 p.9–14 文宣表原文；同一短網址供多張文宣共用者依原文照列。</div></details>
+<div class="item"><span class="ck">✔</span><div><b>活動查詢：</b>行銷營運助理（12 月活動 AI 查）：<br><a class="lnkbtn" href="https://lihi.cc/x1rp2" target="_blank" rel="noopener">開啟 NotebookLM 活動查詢（lihi.cc/x1rp2）</a></div></div>
 <div class="src">原文依據：主文件 p.8–14 行銷部肆、伍</div>`}
 ],
 timeline:[
