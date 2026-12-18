@@ -107,7 +107,6 @@ table td a{display:inline-block;padding:8px 14px;background:#e8f2fd;border-radiu
 <div class="note">彰雲區內部使用・每週更新・固定網址存書籤即可・圖片點一下放大</div>
 <footer id="slogan"></footer>
 <div id="lb" onclick="this.style.display='none'"><img alt="放大圖"></div>
-<script src="imgdata.js"></script>
 <script>
 /* 每週更新：在 PERIODS 最前面新增一筆，最新期預設顯示，舊期下拉切換 */
 const PERIODS=[{
@@ -354,7 +353,8 @@ localStorage.setItem(key,JSON.stringify(a));cb.nextElementSibling.className=cb.c
 const dn=a.filter(Boolean).length,tt=p.checklist.length;document.getElementById('progBar').style.width=Math.round(dn/tt*100)+'%';
 document.getElementById('progTxt').textContent=dn+' / '+tt+' 完成';
 document.getElementById('checkFoot').textContent=dn===tt?'🎉 全部完成，太棒了！':'加油，還剩 '+(tt-dn)+' 項'}));
-app.querySelectorAll('figure img').forEach(im=>{const k=im.getAttribute('src').replace('img/','');if(IMGS[k])im.src=IMGS[k]});
+(function(){function apply(){if(typeof IMGS==='undefined')return;app.querySelectorAll('figure img').forEach(im=>{const k=(im.getAttribute('src')||'').replace('img/','');if(IMGS[k]){im.loading='lazy';im.src=IMGS[k]}})}
+if(typeof IMGS!=='undefined'){apply()}else{var sc=document.createElement('script');sc.src='imgdata.js';sc.onload=apply;document.body.appendChild(sc)}})();
 app.querySelectorAll('figure img').forEach(im=>im.addEventListener('click',()=>{
 const lb=document.getElementById('lb');lb.querySelector('img').src=im.src;lb.style.display='grid'}));
 }
