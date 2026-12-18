@@ -63,7 +63,7 @@ footer{position:fixed;left:0;right:0;bottom:0;background:#062a5e;color:#ffd60a;t
 #lb img{max-width:100%;max-height:94vh;border-radius:10px}
 a{color:#0b5fc0;word-break:break-all}
 @media(max-width:520px){.timeline{grid-template-columns:repeat(2,1fr)}.sop{grid-template-columns:1fr}}
-.dlcard{background:#e8f2fd;border:2px solid #0057b8;border-radius:14px;padding:14px;margin-bottom:14px;line-height:1.6}.dlcard b{color:#062a5e;font-size:18px}.dlbtn{display:inline-block;background:#0057b8;color:#fff!important;font-weight:900;padding:12px 20px;border-radius:999px;text-decoration:none;margin-top:8px;font-size:17px}
+.dlcard{background:#e8f2fd;border:2px solid #0057b8;border-radius:14px;padding:14px;margin-bottom:14px;line-height:1.6}.dlcard b{color:#062a5e;font-size:18px}.dlbtn{display:inline-block;background:#0057b8;color:#fff!important;font-weight:900;padding:12px 20px;border-radius:999px;text-decoration:none;margin-top:8px;font-size:17px}.pvbtn{display:inline-block;background:#fff;color:#0057b8!important;font-weight:900;padding:11px 20px;border:2px solid #0057b8;border-radius:999px;text-decoration:none;margin:8px 0 0 8px;font-size:17px}.pvbox{display:none;margin-top:12px}.pvbox.open{display:block}.pvbox img{width:100%;max-width:640px;display:block;margin:0 auto 12px;border:1px solid #b9d2ee;border-radius:8px;cursor:zoom-in;background:#fff}.pvbox figcaption{text-align:center;color:#456;font-size:14px;margin:-6px 0 12px}
 .btnlink{display:inline-block;background:#d92323;color:#fff!important;font-weight:900;padding:10px 18px;border-radius:999px;text-decoration:none;margin-top:8px;font-size:17px}.lnkbtn{display:inline-block;background:#0057b8;color:#fff!important;font-weight:800;padding:7px 14px;border-radius:999px;text-decoration:none;margin:4px 4px 0 0;font-size:15px}a{color:#0057b8;font-weight:700}
 table.wtable{min-width:0}table.wtable td{white-space:normal}table.wtable td:first-child{min-width:0}
 table td a{display:inline-block;padding:8px 14px;background:#e8f2fd;border-radius:999px;text-decoration:none;min-height:36px;box-sizing:border-box}
@@ -307,7 +307,7 @@ title.textContent=p.title;subtitle.textContent=p.subtitle;
 datePill.textContent=p.date;codePill.textContent=p.code;slogan.textContent=p.slogan;
 let h='';
 if(p.alert)h+='<div class="alert"><b>'+p.alert.title+'</b><div>'+p.alert.body+'</div></div>';
-if(p.download)h+='<div class="dlcard"><b>'+p.download.title+'</b><div>'+p.download.body+'<br><a class="dlbtn" href="#" onclick="return downloadEmployeePdf(this)">'+p.download.label+'</a></div></div>';
+if(p.download)h+='<div class="dlcard"><b>'+p.download.title+'</b><div>'+p.download.body+'<br><a class="dlbtn" href="#" onclick="return downloadEmployeePdf(this)">'+p.download.label+'</a><a class="pvbtn" href="#" onclick="return toggleEmployeePreview(this)">👀 預覽</a><div class="pvbox" id="empPreview"></div></div></div>';
 p.sections.forEach(s=>{h+='<section class="sec"><h2 class="'+s.color+'"><span class="num">'+s.n+'</span>'+s.title+'</h2><div class="body">'+s.body+'</div></section>'});
 h+='<section class="sec"><h2 class="navy"><span class="num">9</span>重要時程一覽</h2><div class="body"><div class="timeline">';
 p.timeline.forEach(t=>{const c=countdown(t.date);h+='<div class="tl'+(c.e?' expired':'')+'"><b>'+t.label+'</b><span>'+t.text+'</span><span class="cd">'+c.t+'</span></div>'});
@@ -333,6 +333,14 @@ document.body.appendChild(a);a.click();a.remove();
 setTimeout(function(){URL.revokeObjectURL(url)},4000);
 el.textContent='下載員工重點版 A4 PDF ↓';}catch(e){el.textContent='下載失敗，請再點一次';}}
 if(window.EMP_PDF_B64){go()}else{var sc=document.createElement('script');sc.src='employee-pdf.js';sc.onload=go;sc.onerror=function(){el.textContent='下載失敗，請再點一次'};document.body.appendChild(sc)}
+return false}
+
+function toggleEmployeePreview(el){var box=document.getElementById('empPreview');
+if(box.classList.contains('open')){box.classList.remove('open');el.textContent='👀 預覽';return false}
+function show(){box.innerHTML=window.EMP_PREVIEW.map(function(src,i){return '<figure style="margin:0"><img src="'+src+'" alt="員工重點版第'+(i+1)+'頁預覽"><figcaption>第 '+(i+1)+' 頁（點圖放大）</figcaption></figure>'}).join('');
+box.querySelectorAll('img').forEach(function(im){im.addEventListener('click',function(){var lb=document.getElementById('lb');lb.querySelector('img').src=im.src;lb.style.display='grid'})});
+box.classList.add('open');el.textContent='收起預覽'}
+if(window.EMP_PREVIEW){show()}else{el.textContent='載入預覽中…';var sc=document.createElement('script');sc.src='employee-preview.js';sc.onload=show;sc.onerror=function(){el.textContent='預覽載入失敗，請再點一次'};document.body.appendChild(sc)}
 return false}
 sel.addEventListener('change',()=>render(+sel.value));render(0);
 </script></body></html>
