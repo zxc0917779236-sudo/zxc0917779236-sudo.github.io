@@ -107,11 +107,11 @@ table td a{display:inline-block;padding:8px 14px;background:#e8f2fd;border-radiu
 .tl.expired .go{color:#888}
 .due-top{background:#fff1f1;border:2.5px solid #d92323;border-radius:16px;padding:13px 14px;margin-bottom:14px;box-shadow:0 4px 14px rgba(217,35,35,.15)}
 .due-top h3{color:#c00;font-size:18px;margin-bottom:8px}
-.due-item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1.5px solid #f3c2c2;border-radius:12px;padding:11px 13px;margin-top:8px;cursor:pointer;font-size:16px}
+.due-item{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1.5px solid #f3c2c2;border-radius:12px;padding:11px 13px;margin-top:8px;cursor:pointer;font-size:16px}
 .due-item:active{transform:scale(.98)}
 .due-item b{color:#c00}
 .due-item .cd2{background:#d92323;color:#fff;font-weight:900;border-radius:999px;padding:3px 12px;font-size:13.5px;white-space:nowrap}
-.due-item>span:first-child{white-space:nowrap;flex:1}
+.due-item>span:first-child{flex:1 1 180px;min-width:0}
 .due-item .go2{color:#0b5fc0;font-weight:800;font-size:13px;white-space:nowrap}
 [id^="anchor-"]{scroll-margin-top:14px;border-radius:12px}
 .flash{animation:flashBg 2.6s ease}
@@ -127,6 +127,171 @@ table td a{display:inline-block;padding:8px 14px;background:#e8f2fd;border-radiu
 <script>
 /* 每週更新：在 PERIODS 最前面新增一筆，最新期預設顯示，舊期下拉切換 */
 const PERIODS=[
+{
+id:"2026-12-31",date:"2026.12.31 發文",code:"B51＋1231 行銷營運單・內部文件請勿外流",
+title:"12/31 營運通知（B51＋行銷單）",subtitle:"經營企劃處 B51＋行銷部活動（精確圖文版）",
+slogan:"跨年先綁定，過年先備貨！",
+download:{title:"📄 員工重點版 A4（隨時看）",body:"給門市員工的重點版：跨年快閃、街口採買日、週二會員日、1 月支付活動、結帳 SOP、文宣撤換。A4 兩頁，可下載列印貼休息區或存手機。",label:"下載員工重點版 A4 PDF ↓",pdfjs:"employee-pdf-1231.js",previewjs:"employee-preview-1231.js",filename:"營運通知員工重點版-20261231.pdf"},
+alert:{title:"⚠ 跨年快閃進行中 12/31–1/3＋1/1 文宣大撤換＋春節備貨 1/10 起每週批核",body:"<b>跨年快閃 LINE 綁定抽防丟器 12/31（四）–1/3（日）進行中</b>：綁定官方 LINE@ 免費扭蛋、每人每天 1 次、最多 4 次；文宣先貼好、主動引導綁定。<br><b>1/1 文宣大撤換：2026 企福、金銀卡權益表（舊）、12 月金卡好康等 12/31 撤除；2027 企福、2027 金銀卡權益表、1 月金卡好康、2027 分期、街口採買日 1/1 張貼</b>；2027 指定銀行分期文宣改版，務必換新。<br><b>春節備貨改採 B 方案：1/10 起每週日批核安全量（1/10 滿架量→1/17 安全量→1/24 再補→1/31 恢復），1/31 恢復單沒批核會停在備貨值。</b><div class='src'>原文依據：B51 主文資訊部壹、行銷部壹與陸；1231 行銷營運單</div>"},
+sections:[
+{n:1,color:"blue",title:"本週必做（期限總覽）",body:`
+<div class="item" id="anchor-flash"><span class="ck">✔</span><div><span class="dl">【進行中 12/31–1/3】跨年快閃 LINE 綁定抽防丟器</span>：文宣張貼顯眼處、結帳主動引導綁定遊玩；用券至 1/10。</div></div>
+<div class="item" id="anchor-posters"><span class="ck">✔</span><div><span class="dl">【12/31 撤・1/1 貼】文宣大撤換</span>：12/31 撤 2026 企福、會員權益更新預告、ChargeSPOT、包月面膜、林口三井、2026 金銀卡權益表、12 月金卡好康；1/1 貼 2027 企福、2027 金銀卡權益表、1 月金卡好康、2027 分期、街口採買日。2027 分期文宣改版，舊版務必換下。</div></div>
+<div class="item"><span class="ck">✔</span><div><span class="dl">【1/3 撤除】2027 寒假春節住宿早鳥活動文宣 1/3 撤</span>；春節美容公告（兩版本）張貼至 2/10；2027 點數到期公告張貼至 2/28。</div></div>
+<div class="item" id="anchor-stock"><span class="ck">✔</span><div><span class="dl">【春節備貨】1/10 滿架量批核→1/17 安全量批核→1/24 再補→1/31 恢復批核</span>，每週只做三件事：批核安全量→轉採購→批核採購單。本店清單先看（正式數字以 1/3 清單為準），不合理附畫面回報資訊部三位窗口。</div></div>
+<div class="item" id="anchor-bigspot"><span class="ck">✔</span><div><span class="dl">【01 檔新品大位・彰雲 6 店】1/10 前商品到店、1/13 打烊後換陳列、1/14 開檔、1/16 前回傳大位全景照片</span>（斗六民生南、北港民享、田中福安、和美彰美、虎尾林森、彰化中正）。</div></div>
+<div class="item"><span class="ck">✔</span><div><span class="dl">【1/14 生效】2027 上半年長特：如期更換貨架卡</span>（走期 1/14–7/14）；【1/4 生效】星承元氣光波系列調價，依附件新價確認。</div></div>
+<div class="item"><span class="ck">✔</span><div><span class="dl">【1/18 截止】年節禮盒「汪事如意」預購</span>，有意願門市自行下載圖檔張貼顯眼處；1/19 起廠商寄送消費者。</div></div>
+<div class="src">原文依據：B51 主文（文件編號 B51，2026.12.31 發文，共 14 頁）＋1231 行銷營運單（行銷部）</div>`},
+{n:2,color:"blue",title:"資訊部・春節備貨 AI（改採 B 方案）",body:`
+<div class="item"><span class="ck">✔</span><div><span class="dl">門市每週只做三件事：批核安全量 → 轉採購 → 批核採購單。</span>AI 建議量已經過試行與檢核，請直接批核。門市仍可彈性叫貨（客訂／特殊叫貨另開採購單）。</div></div>
+<div class="tw"><table class="wtable"><tr><th>日期</th><th>單據</th><th>重點</th></tr>
+<tr><td>1/10（日）</td><td>滿架量調高（需批核）</td><td>原本就會叫的品項這次叫多一點；少數很早停收單的廠商，安全量同時調高</td></tr>
+<tr><td>1/17（日）</td><td>安全量調高（需批核）</td><td>主要備貨週，更多品項低於安全量，系統叫貨補到滿架量</td></tr>
+<tr><td>1/24（日）</td><td>再補一次</td><td>上週沒叫到或賣得快的，這週補上；最後一次叫貨週安全量再拉高</td></tr>
+<tr><td>1/31（日）</td><td>恢復平常（需批核）</td><td><span class="dl">這張單一定要批核，沒批核會停在備貨值，年後又叫一次貨</span></td></tr></table></div>
+<div class="item"><span class="ck">✔</span><div><b>系統路徑</b>：批核安全量＝客製化系統→安全量設定作業（IN03_1W1_ET）；安全量轉採購＝採購進貨系統→門市銷售轉採購單（SA06W1_ET）；批核採購單＝採購作業（PR02W1_ET）。</div></div>
+<div class="item"><span class="ck">✔</span><div><b>AI 怎麼算（附件 1）</b>：本店近 12 週銷量×同類商品春節倍數（限 1–2 倍），滿架量備足 <b>21 天</b>春節銷量；算出來比現行低就維持現行，<b>只調高不調降</b>。停售（品名 x 開頭）、贈品、補貨品、近 4 週沒賣的品項不調整。</div></div>
+<div class="item"><span class="ck">✔</span><div><b>高峰分類（除夕前高峰週 vs 平常）</b>：貓玩具 +75~128%、牽繩項圈 +62~177%、零食 +31~58%、貓砂 +50~56%、飼料 +24~32%、罐頭 +20~27%，提早補齊款式；貨要在除夕前一週以前到店。2027 除夕 2/5（五）、春節連假 2/4–2/10，高峰預計 1/31–2/5。</div></div>
+<div class="item"><span class="ck">✔</span><div><span class="dl">店長三件事：①先看本店清單 ②不合理就回報（附品項畫面＋原因，如「架上放不下」「旁邊開了新店」）③每週日批核單據。</span>回報寄資訊部<b>陳萱茹、張永弘、蔣秉勳</b>（三位都要寄）。本附件為 12/29 測試版，<b>正式數字以 1/3 清單為準</b>；去年客人一次大量購買的今年未計入，那位客人今年還要買請用客訂另增。</div></div>
+<figure><img src="img/1231-i1-10.jpg" alt="春節備貨四個週日四張單據"><figcaption>附件 1 p.10：四個週日、四張單據（點圖放大）</figcaption></figure>
+<details><summary>附件 1 原文頁（分類增幅 p.4／店長三件事 p.12）</summary><figure><img src="img/1231-i1-4.jpg" alt="附件1第4頁"></figure><figure><img src="img/1231-i1-12.jpg" alt="附件1第12頁"></figure></details>
+<div class="src">原文依據：B51 主文資訊部壹；資訊附件 1（共 14 頁）重點引用</div>`},
+{n:3,color:"navy",title:"資訊部・安全量批核與轉採購操作手冊",body:`
+<div class="item"><span class="ck">✔</span><div><span class="dl">手冊下載：EPC 系統 → 文件管理系統 → 文件管理表</span>，檔名「門市安全量批核與轉採購操作手冊_20261227.pdf」（共 15 頁）。</div></div>
+<div class="item"><span class="ck">✔</span><div><b>每週流程</b>：週日系統 AI 產出安全量、ERP 排程自動轉單據，資訊部派報通知門市並提供雲端連結；門市收到通知後批核安全量，叫貨日轉採購再批核採購單；<span class="dl">週五資訊部派報未批核單據，由區經理追蹤</span>。</div></div>
+<div class="item"><span class="ck">✔</span><div><b>批核安全量</b>：店倉選自己的門市、勾選「已確認」與「未批核」、按調閱（L)，開啟單據確認店倉後按批核；<b>批核者與批核日期有資料才算完成</b>。注意不要點錯「店櫃安全存量維護作業（IN03W1_ET）」。批核後無法在該畫面取消，未批核舊單據會在下次產出前刪除。</div></div>
+<div class="item"><span class="ck">✔</span><div><b>安全量轉採購</b>：<span class="dl">「扣除採購在途量」必須勾選</span>（可用量不含在途量，不勾會重複叫貨）；來源選「安全量－可用量」；上線初期一次只轉一家供應商；按「開始轉單（T）」<b>只按一次</b>。供應商留空會全部廠商一起轉單。</div></div>
+<div class="item"><span class="ck">✔</span><div><b>採購單調整原則</b>：客訂／特殊叫貨在採購作業按「新增」另開一張（客訂備註寫「客訂」）；廠商贈品加在轉出的採購單、採購量填 0 只填贈量；<span class="dl">客訂以外的採購單，備註避免出現「訂」字（含訂正、改訂），AI 會當成客訂不計入需求</span>。新安全量與滿架量都是 0＝AI 建議不再採購（刪除品或近 4 週無銷量）。</div></div>
+<div class="item"><span class="ck">✔</span><div><b>AI 建議量有落差：發 MAIL 回報</b>（附原因與品項畫面），主旨格式【安全量回報】店號 店名｜類別編號與名稱｜廠商或品號｜月日；一封信只寫一個類別、品項逾 5 項主旨寫「多品項」並附 Excel；<b>信中勿填客人姓名、電話等個資</b>。九類回報：01 叫貨週期、02 箱入數、03 停售停採（資訊部轉商品部）、04 新舊替換、05 檔期大單、06 長期缺貨、07 員工大量購買、08 安全量調整、09 轉單調整。客訂另開採購單、不需回報。</div></div>
+<details><summary>手冊原文頁（p.1 每週流程／p.5–6 轉採購）</summary><figure><img src="img/1231-i2-1.jpg" alt="手冊第1頁"></figure><figure><img src="img/1231-i2-5.jpg" alt="手冊第5頁"></figure><figure><img src="img/1231-i2-6.jpg" alt="手冊第6頁"></figure></details>
+<div class="src">原文依據：B51 主文資訊部貳；資訊附件 2 操作手冊（共 15 頁）重點引用</div>`},
+{n:4,color:"green",title:"商品部・12 月新品與商品異動",body:`
+<div class="item"><span class="ck">✔</span><div><b>12 月新品建檔 2 品</b>（寵愛有家）：(需冷凍）2027 喜 Young Young・毛孩年菜（0202D010320)、（常溫）2027 名羊四海・台日毛孩年菜禮盒（0202D010321)，零售價／會員價皆 <b>1,099 元</b>。</div></div>
+<div class="item"><span class="ck">✔</span><div><span class="dl">【1/4 起調價】星承健康生技「元氣光波」系列進價調整</span>：夢幻漸變套裝（S 400→480、M 435→525、L 470→545)、煥彩羽感胸背（兩爪）、幻彩執手胸背（三爪）、多功能三合一牽引繩（1,020→1,070)、波拉克系列牽引繩／磁吸扣項圈、寵物隨行拾便包（175→190）等全面調漲，會員價同步調整，依附件 1 新價確認（明細見附件 1 p.2–3）。</div></div>
+<figure><img src="img/1231-p1-1.jpg" alt="十二月新品建檔明細"><figcaption>商品附件 1 p.1：12 月新品建檔明細（點圖放大）</figcaption></figure>
+<details><summary>商品附件 1 原文頁（調價明細 p.2）</summary><figure><img src="img/1231-p1-2.jpg" alt="附件1第2頁"></figure></details>
+<div class="src">原文依據：B51 主文商品部壹；商品附件 1（共 3 頁）</div>`},
+{n:5,color:"orange",title:"商品部・處理公告（長特／統配）",body:`
+<div class="item" id="anchor-changte"><span class="ck">✔</span><div><span class="dl">2027 年上半年長特 1/14 生效（走期 2027/01/14–07/14)，請門市如期更換貨架卡。</span>活動單號：PP20261210001（長特單品特價）、PP20261203001（水族長特）；完整加價購／組促／單特品項清單另行提供。</div></div>
+<div class="item"><span class="ck">✔</span><div><b>2701 檔新品審議專案統配</b>：預計下週五前完成 31 間專案門市統配；本檔新品皆為廠商全通路最優惠價格、具市場競爭力。非指定門市如有導入需求，可依客群及銷售需求自行下單進貨。</div></div>
+<div class="item"><span class="ck">✔</span><div><b>希爾思（02A015）統配</b>：2701 檔購買希爾思指定飼料贈新春禮盒，贈品進價 0 元、單獨配送未達最低配送金額，故搭配熱銷飼料統配，<b>每店最多配發 3 包飼料及活動贈品</b>，01 檔前到貨。彰雲區 13 店配量（統配清單）：彰化中正、和美彰美、彰化中山、員林三民東禮盒各 25 組；田中福安、溪湖彰水、北斗中華、虎尾林森、斗六民生南、北港民享、西螺公正、斗南延平、麥寮中興各 10 組（飼料 3 款各 1 包）。</div></div>
+<div class="item"><span class="ck">✔</span><div><b>魔法村（02C001）統配</b>：配合 2701 檔通路最深活動，下週提前統配熱銷新品，<span class="dl">門市收貨後確實陳列</span>。統配品項：驕傲貓雙色機能鮮凍條罐裝 95g／袋裝 30g（貓草鱈魚、蔓越莓鱈魚、藍莓鱈魚共 6 品），注意事項「買大送小」，01 檔前到貨。</div></div>
+<details><summary>商品附件 4 原文頁（希爾思統配表 p.1）</summary><figure><img src="img/1231-p4-1.jpg" alt="統配清單第1頁"></figure></details>
+<div class="src">原文依據：B51 主文商品部貳；商品附件 4 統配清單（共 4 頁）重點引用，逐店數量以清單為準</div>`},
+{n:6,color:"purple",title:"商品部・01 檔新品大位陳列（31 店）",body:`
+<div class="item"><span class="ck">✔</span><div><span class="dl">參加門市 1/13（三）打烊後更換陳列，1/16（六）前回傳大位照片。</span>彰雲區參加 6 店：<b>斗六民生南店、北港民享店、田中福安店、和美彰美店、虎尾林森店、彰化中正店</b>（全公司 31 店、10 區）。</div></div>
+<div class="tw"><table class="wtable"><tr><th>日期</th><th>執行事項</th><th>門市配合重點</th></tr>
+<tr><td>1/10（日）前</td><td>商品到店</td><td>點收 5 個品牌商品</td></tr>
+<tr><td>1/13（三）前</td><td>準備陳列用品</td><td>列印 8 組特價標，備妥墊高後排用的紙箱</td></tr>
+<tr><td>1/13 打烊後</td><td>更換陳列</td><td>撤下 12 檔新品大位商品與特價標，換上 01 檔陳列</td></tr>
+<tr><td>1/14（四）</td><td>01 檔開檔</td><td>確認商品、特價標與圓標皆已到位</td></tr>
+<tr><td>1/16（六）前</td><td>回傳大位照片</td><td>大位正面全景照片 1 張</td></tr>
+<tr><td>2/17（三）</td><td>檔期結束</td><td>檔期最後一天</td></tr></table></div>
+<div class="item"><span class="ck">✔</span><div><b>陳列重點</b>：本檔 5 品牌、31 款新品，大位陳列 29 款（<b>HALO 10 磅 2 款不陳列</b>）；以兩個木箱、寬 140 公分、兩層陳列為準，桌寬不足先減少重複陳列，仍放不下請與商品部確認。<b>特價標全部貼右木箱，左木箱貼汪喵星球文宣</b>，不佔檯面商品位置。</div></div>
+<div class="item"><span class="ck">✔</span><div><b>特價標與圓標</b>：特價標至區經理轉發的「新品大位 01 檔門市陳列說明」網頁下載列印，共 8 組、每組 1 張、列印請選「縮小 75%」；右木箱 3 排由左到右、由上到下、價格由低到高。圓標：「77 折」貼 HALO 1 張、「新品上市」貼歐義廚、汪喵星球各 1 張，不遮品名與成分。</div></div>
+<div class="item"><span class="ck">✔</span><div><b>照片回傳</b>：1/16 前上傳至「新品審議_門市回填」雲端資料夾 → 所屬區別 →「2701_新品大位」，檔名「店名_全景」。<br><a class="lnkbtn" href="https://drive.google.com/drive/folders/1c1FroEeJ5CFs3vAeOnsdqvACBPBrskTF" target="_blank" rel="noopener">新品審議_門市回填雲端資料夾</a></div></div>
+<div class="item"><span class="ck">✔</span><div><b>陳列位置</b>：上層左 HALO 4 磅 3 款排一列；上層右歐義廚 8 款（前排高湯補水／特級羊奶、後排泌尿道／舒肥墊高約 14cm）；下層左汪喵星球 8 款（左鮮主食泥、右保健丁，後排墊高約 12cm）；下層右左邊五行貓膳 5 款（墊高約 11cm）、右邊勞叔 5 款（鼠星星在前、鼠吃瓜在後墊高約 6cm）。<span class="dl">提醒：歐義廚餐包為補充食品，推薦時請提醒顧客搭配完整主食。</span></div></div>
+<figure><img src="img/1231-p3-3.jpg" alt="新品大位陳列示意圖"><figcaption>商品附件 3 p.3：陳列示意圖（點圖放大）</figcaption></figure>
+<details><summary>商品附件 3 原文頁（時程與名單 p.1／價格表 p.2）</summary><figure><img src="img/1231-p3-1.jpg" alt="大位附件第1頁"></figure><figure><img src="img/1231-p3-2.jpg" alt="大位附件第2頁"></figure></details>
+<div class="src">原文依據：商品附件 3 新品大位 01 檔（共 3 頁）</div>`},
+{n:7,color:"redbg",title:"商品部・操作公告（競賽／禮盒／客情預告）",body:`
+<div class="item"><span class="ck">✔</span><div><b>SC 飼料銷售競賽加碼</b>：2612 檔 SC 飼料品牌銷售量累計，依門市銷售量排名發放獎金——<span class="dl">第一名 3,000 元、第二名 2,000 元、第三～七名各 1,000 元</span>，請各門市積極推廣衝刺。</div></div>
+<div class="item" id="anchor-giftbox"><span class="ck">✔</span><div><b>年節禮盒預購（汪事如意）</b>：有意願銷售的門市自行於 LINE 小編群組下載活動圖檔、貼在門市顯眼處。<span class="dl">預購即日起至 2027/01/18；1/19 起廠商陸續寄送至消費者指定地址（限台灣本島）；會員優惠價單組 1,099 元（含運費）</span>。流程：①預購流程為顧客結帳 ②至雲端表單填寫顧客訂購及收件資訊 ③下採購單給廠商訂貨 ④廠商出貨給消費者、同步提供門市出貨單 ⑤門市驗收。<br><a class="lnkbtn" href="https://forms.gle/eBo7VhcCHvDEpy3V8" target="_blank" rel="noopener">年節禮盒預購表單</a></div></div>
+<div class="item"><span class="ck">✔</span><div><b>希爾思「不吃包退」</b>：自 2027 年 1 月起正式推出，廠商業務 1 月中旬起陸續至各門市說明活動辦法與輔銷物佈置，請門市配合執行。</div></div>
+<div class="item"><span class="ck">✔</span><div><b>2701 檔客情系統活動預告</b>：洛特夫犬用風乾主食糧 25g 預計下週統配（統配數量另行公告）；<span class="dl">銀湯匙貓罐屬 AB 級品，不另行安排統配，請各門市依庫存及銷售需求自行下單備貨</span>。</div></div>
+<div class="item"><span class="ck">✔</span><div><b>2701 檔新品專案促銷（附件 2）</b>：5 品牌 31 款——HALO 經典犬糧特價 77 折（定價 1,100–2,555／會員價 990–2,300）；歐義廚 HFC 高湯補水／羊奶特價 42、泌尿道／舒肥特價 55；汪喵星球鮮主食泥特價 59、保健丁凍乾特價 109；五行貓膳機能肉泥單盒 99、三盒 279；勞叔鼠星星特價 99、鼠吃瓜磨牙餅特價 180。HALO 與五行貓膳品號建檔中，以系統建檔完成品號為準。</div></div>
+<details><summary>商品附件 2 原文頁（新品專案促銷活動）</summary><figure><img src="img/1231-p2-1.jpg" alt="新品專案促銷"></figure></details>
+<div class="src">原文依據：B51 主文商品部參；商品附件 2（共 1 頁）</div>`},
+{n:8,color:"blue",title:"行銷部・跨年快閃 LINE 綁定抽防丟器",body:`
+<div class="item"><span class="ck">✔</span><div><span class="dl">活動 2026/12/31（四）–2027/01/03（日），用券至 2027/01/10（日），全台門市。</span>為提升官方 LINE@綁定率，跨年連假 4 天快閃 LINE 遊戲：綁定東森寵物官方 LINE@ 即可免費玩扭蛋抽獎乙次，<b>每人每天 1 次、最多共 4 次機會</b>。</div></div>
+<div class="tw"><table class="wtable"><tr><th>獎項</th><th>規格與適用規範</th></tr>
+<tr><td>Chipolo 防丟小幫手</td><td>共抽 7 名／活動後寄送</td></tr>
+<tr><td>全台門市商品滿 888 折 100 券</td><td>單筆滿 888 可用；疊加滿額可累折（滿 888 折 100／滿 1,776 折 200…以此類推），單筆限用 4 張；不與其他優惠併用，不適用員工價與外送</td></tr>
+<tr><td>寵快送 300 折 100 券</td><td>單筆滿 300 可用，單筆限用乙次；不與其他優惠併用，不適用員工價</td></tr></table></div>
+<div class="item"><span class="ck">✔</span><div><b>門市執行</b>：①下載文宣列印、張貼門市顯眼處；②引導客戶綁定——客戶掃碼至東寵 LINE 帳號，點擊下方圖文選單跳出遊戲推播，完成綁定即出現遊玩連結。<span class="dl">客人看到「未綁定」畫面，就是還沒綁定，要完成綁定才能玩。</span><br><a class="lnkbtn" href="https://lihi1.me/hgqdD" target="_blank" rel="noopener">跨年快閃文宣下載</a></div></div>
+<figure><img src="img/1231-m1-2.jpg" alt="跨年快閃門市執行方式"><figcaption>行銷附件 1 p.2：門市執行方式（點圖放大）</figcaption></figure>
+<details><summary>行銷附件 1 原文頁（共 4 頁）</summary><figure><img src="img/1231-m1-1.jpg" alt="附件1第1頁"></figure><figure><img src="img/1231-m1-3.jpg" alt="附件1第3頁"></figure><figure><img src="img/1231-m1-4.jpg" alt="附件1第4頁"></figure></details>
+<div class="src">原文依據：B51 主文行銷部壹；行銷附件 1（共 4 頁）</div>`},
+{n:9,color:"green",title:"行銷部・2027 年 1 月份支付＆銀行活動",body:`
+<div class="item"><span class="ck">✔</span><div><b>遠東銀行（樂家卡）</b>：1/1–6/30 指定店家刷遠東樂家卡，享最高 10% 刷卡金（含原 0.5%，每月加碼上限 $400）。<br><a class="lnkbtn" href="https://lihi.cc/3SCbl" target="_blank" rel="noopener">遠銀活動網頁</a></div></div>
+<div class="item"><span class="ck">✔</span><div><b>星展銀行（樂享星生活）</b>：1/1–4/30 分期需登錄——2027 年首次分期消費並完成登錄享 $200 回饋（每月限量 10,000 名）；每月分期滿 $8,000 送 $200、滿 $35,000 送 $1,300、滿 $60,000 送 $2,500、滿 $200,000 送 $10,000（各有每月限量，當月消費須當月至星展 Card+ 完成登錄）。<br><a class="lnkbtn" href="https://www.dbs.com.tw/personal-zh/cards/offers/epp-selective/index.html" target="_blank" rel="noopener">星展活動網頁</a></div></div>
+<div class="item"><span class="ck">✔</span><div><b>全支付（樂活享）</b>：1/1–6/30 每月登錄，單筆滿 $600 享 5% 全點（單筆上限 60 點／每月上限 100 點）；綁指定銀行帳戶或指定信用卡付款再享最高 5%。<br><a class="lnkbtn" href="https://lihi.cc/4qYMq" target="_blank" rel="noopener">全支付活動網頁</a></div></div>
+<div class="item"><span class="ck">✔</span><div><b>全盈+PAY（PAY 樂時刻）</b>：1/1–3/31 單筆滿 $1,500 享 10% 儲值金（每月上限 $300，掃 TWQR 不在回饋範圍）；綁指定銀行最高再享 20%。每月回饋總額上限 7 萬元，額滿提前終止。<br><a class="lnkbtn" href="https://pluspay.cc/9vw7sk" target="_blank" rel="noopener">全盈+PAY 活動網頁</a></div></div>
+<div class="item"><span class="ck">✔</span><div><b>街口支付（週末採買日）</b>：1/1–6/30 消費前完成登記，週六日消費滿 $300 享 10%（每週上限 $30），街利存最高享 2.5% 回饋，東寵再送 9 折券（詳第 10 區）。<br><a class="lnkbtn" href="https://lihi1.me/1TTgO" target="_blank" rel="noopener">街口活動網頁</a></div></div>
+<div class="item"><span class="ck">✔</span><div><span class="dl">2027 指定銀行分期：請換新文宣！</span>單筆刷卡滿 $3,000 享 3 期 0 利率（長期活動），指定銀行 15 家：中國信託、台北富邦、台新、國泰世華、星展（花旗同享）、台灣企銀、陽信、永豐、遠東、彰化、第一、滙豐、元大、玉山、樂天。<b>金銀卡、美容、分批購服務不適用。</b><br><a class="lnkbtn" href="https://lihi.cc/kjtdE" target="_blank" rel="noopener">2027 分期文宣下載（改版）</a></div></div>
+<details><summary>行銷附件 2 原文頁（共 6 頁）</summary><figure><img src="img/1231-m2-1.jpg" alt="附件2第1頁"></figure><figure><img src="img/1231-m2-2.jpg" alt="附件2第2頁"></figure><figure><img src="img/1231-m2-3.jpg" alt="附件2第3頁"></figure><figure><img src="img/1231-m2-4.jpg" alt="附件2第4頁"></figure><figure><img src="img/1231-m2-5.jpg" alt="附件2第5頁"></figure><figure><img src="img/1231-m2-6.jpg" alt="附件2第6頁"></figure></details>
+<div class="src">原文依據：B51 主文行銷部貳；行銷附件 2（共 6 頁）</div>`},
+{n:10,color:"orange",title:"行銷部・街口支付週末採買日＋東寵 9 折券",body:`
+<div class="item"><span class="ck">✔</span><div><span class="dl">活動 2027/01/01（五）–06/30（三），全台門市。</span>每月 1 號開放登記當月回饋：先至街口活動網頁登記領回饋，再於週末（週六、日 08:00–23:59）到東寵消費——<b>一般消費單筆滿 300 元享 10% 回饋（每人每週上限 $30 街口幣）；加碼品牌消費滿 600 元再享 5% 回饋（每人每週上限 $50 街口幣）</b>。要先到活動頁登記才有回饋！</div></div>
+<div class="tw"><table class="wtable"><tr><th>消費金額</th><td>600</td><td>700</td><td>800</td><td>900</td><td>1,000</td></tr>
+<tr><th>回饋金額</th><td>30+30</td><td>30+35</td><td>30+40</td><td>30+45</td><td>30+50</td></tr></table></div>
+<div class="item"><span class="ck">✔</span><div><b>門市執行</b>：①張貼街口活動文宣至門市顯眼處；②每逢月初提醒客戶掃文宣 QRcode 至網頁登記回饋資格；③每逢週末先問客戶有沒有用街口，引導登記並<b>湊單到 600 元以上</b>，即可享採買日 $30 回饋再 +5%。<span class="dl">每月回饋上限有限，建議客戶在月初的週末先消費，以免下半月回饋用完。</span><br><a class="lnkbtn" href="https://lihi1.me/6rjys" target="_blank" rel="noopener">街口活動文宣下載</a> <a class="lnkbtn" href="https://lihi1.me/1TTgO" target="_blank" rel="noopener">街口活動網頁</a></div></div>
+<div class="item"><span class="ck">✔</span><div><b>東寵加碼 9 折券</b>：東寵 APP 商品 9 折券萬用碼露出於街口活動網頁（露出時間依街口端作業），<b>門市同仁不需協助領券</b>；客人用券時注意：①商品滿 500 ②需搭配街口支付付款 ③券效期至 2027/12/31 ④每人限領 1 張。</div></div>
+<figure><img src="img/1231-m3-1.jpg" alt="街口支付週末採買日活動說明"><figcaption>行銷附件 3 p.1：活動說明（點圖放大）</figcaption></figure>
+<details><summary>行銷附件 3 原文頁（門市執行 p.2）</summary><figure><img src="img/1231-m3-2.jpg" alt="附件3第2頁"></figure></details>
+<div class="src">原文依據：B51 主文行銷部參；行銷附件 3（共 2 頁）</div>`},
+{n:11,color:"purple",title:"行銷部・1 月週二會員日活動",body:`
+<div class="item"><span class="ck">✔</span><div><span class="dl">活動期間：1 月的每週二，全台門市。</span>顧客當天至東寵官方 LINE@，只要有綁定即可參加「週二會員日刮刮樂」；<b>需先下載東森寵物 APP 並完成會員註冊，每位會員每週二限遊玩／領取 1 次</b>。</div></div>
+<div class="item"><span class="ck">✔</span><div><b>獎項</b>：東森寵物全台門市商品<b>滿 1,000 元會員價再 9 折券</b>——限寵物商品／水族商品／人用商品，<span class="dl">限週二當日使用</span>，不得與其他活動、折價券並用。不適用：美容住宿、活體、加價購、特殊專案產品（金銀卡年會費、DM 封面商品等）、員工價與外送訂單（寵快送現折券除外）。</div></div>
+<div class="item"><span class="ck">✔</span><div><b>門市執行：結帳時主動查看客情機</b>，依客戶 LINE 綁定狀態邀約——<b>未完成綁定（反灰）</b>：週一可先向客戶預告活動，主動邀請掃碼加入官方 LINE、完成綁定遊玩刮刮樂領 9 折券，並告知限週二當日使用；<b>已綁定常客（反綠）</b>：週一預告，引導直接透過官方 LINE 遊玩領券。引導路徑：東寵 APP 點擊 Banner／門市掃碼 → LINE 帳號 → 點下方圖文選單週二會員日活動圖片 → 跳出遊戲訊息，完成綁定取得遊玩連結。</div></div>
+<div class="script"><b>週二邀約話術：</b><br>「加 LINE 刮一下就有 9 折券，只限今天喔！」</div>
+<div class="script"><b>結帳 SOP 四步驟：先講清楚，再結帳</b><br>1️⃣ 逐一確認購買商品：確認所有商品／服務的品項、數量與價格。<br>2️⃣ 確認發票需求：是否需要使用載具或統編。<br>3️⃣ 確認支付方式：現金、行動支付或刷卡；若刷卡要問「刷哪一張卡？」<br>4️⃣ 最後口頭告知優惠券規則：「提醒您：優惠券一經使用就失效，若之後需要退貨，系統不會返還優惠券，恕不補發，您可以接受再幫您結帳。」</div>
+<figure><img src="img/1231-m4-2.jpg" alt="週二會員日門市執行方式"><figcaption>行銷附件 4 p.2：獎項與門市執行方式（點圖放大）</figcaption></figure>
+<details><summary>行銷附件 4 原文頁（共 6 頁）</summary><figure><img src="img/1231-m4-1.jpg" alt="附件4第1頁"></figure><figure><img src="img/1231-m4-3.jpg" alt="附件4第3頁"></figure><figure><img src="img/1231-m4-4.jpg" alt="附件4第4頁"></figure><figure><img src="img/1231-m4-5.jpg" alt="附件4第5頁"></figure><figure><img src="img/1231-m4-6.jpg" alt="附件4第6頁"></figure></details>
+<div class="src">原文依據：B51 主文行銷部肆；行銷附件 4（共 6 頁）</div>`},
+{n:12,color:"navy",title:"行銷部・營運助理＋圖片提醒（文宣撤換表）",body:`
+<div class="item"><span class="ck">✔</span><div><b>東森寵物行銷營運助理</b>：行銷已將活動整理在 NotebookLM，門市如活動不清楚、想知道有什麼活動，除了營運單、店務小幫手，還可以用 AI 查。<br><a class="lnkbtn" href="https://lihi.cc/x1rp2" target="_blank" rel="noopener">NotebookLM 行銷營運助理</a></div></div>
+<div class="item"><span class="ck">✔</span><div><span class="dl">圖片提醒：檢視下表，看到門市沒有的列印下來張貼！</span>之後要找圖片，行銷的圖都放在「門市共用圖檔」雲端資料夾。<br><a class="lnkbtn" href="https://lihi.cc/2EGnC" target="_blank" rel="noopener">門市共用圖檔</a></div></div>
+<div class="tw"><table class="wtable"><tr><th>活動</th><th>張貼期間</th><th>圖檔</th></tr>
+<tr><td>APP 新會員！送 3 大好康！</td><td>長期張貼</td><td><a href="https://lihi.cc/JFSZ5" target="_blank" rel="noopener">下載</a></td></tr>
+<tr><td>2027 點數到期公告</td><td>即日起～2027/2/28</td><td><a href="https://lihi.cc/JFSZ5" target="_blank" rel="noopener">下載</a></td></tr>
+<tr><td>2027 年會員專屬權益</td><td>長期張貼</td><td><a href="https://lihi.cc/JFSZ5" target="_blank" rel="noopener">下載</a></td></tr>
+<tr><td>本店可用現金券（E 幣更名）</td><td>長期張貼</td><td><a href="https://lihi.cc/RjCnT" target="_blank" rel="noopener">下載</a></td></tr>
+<tr><td>2026 企福活動</td><td><span class="bad">2026/12/31 撤除</span></td><td><a href="https://lihi.cc/5r6P5" target="_blank" rel="noopener">下載</a></td></tr>
+<tr><td>2027 企福活動</td><td><span class="ok">2027/01/01 張貼</span>（2027/1/1–12/31）</td><td><a href="https://lihi.cc/kTZ5T" target="_blank" rel="noopener">下載</a></td></tr>
+<tr><td>東森寶寶</td><td>長期張貼</td><td><a href="https://lihi.cc/2sqOI" target="_blank" rel="noopener">下載</a></td></tr>
+<tr><td>愛心寶寶</td><td>長期張貼</td><td><a href="https://lihi.cc/2sqOI" target="_blank" rel="noopener">下載</a></td></tr>
+<tr><td>2027 春節美容營業與服務公告 版本 1｜春節美容持續營業</td><td>即日起至 2027/2/10（三）</td><td><a href="https://lihi.cc/a4qti" target="_blank" rel="noopener">下載</a></td></tr>
+<tr><td>2027 春節美容營業與服務公告 版本 2｜2/6–2/9 美容公休</td><td>即日起至 2027/2/10（三）</td><td><a href="https://lihi.cc/a4qti" target="_blank" rel="noopener">下載</a></td></tr>
+<tr><td>2027 寒假春節住宿早鳥活動</td><td>2026/11/25–2027/1/3（<span class="bad">1/3 撤除</span>）</td><td><a href="https://lihi.cc/fHx7y" target="_blank" rel="noopener">下載</a></td></tr>
+<tr><td>【美容活動更新】植萃防護 SPA</td><td>2026/10/20 起</td><td><a href="https://lihi2.me/xLoMS" target="_blank" rel="noopener">下載</a></td></tr>
+<tr><td>金萌卡．銀萌卡會員權益更新預告</td><td><span class="bad">2026/12/31 撤除</span></td><td><a href="https://lihi2.me/9bFD9" target="_blank" rel="noopener">下載</a></td></tr>
+<tr><td>ChargeSPOT 借還電領 9 折券（有借電站的門市印就好）</td><td><span class="bad">2026/12/31 撤除</span>（2025/9/1–2026/12/31）</td><td><a href="https://lihi.cc/8OmiO" target="_blank" rel="noopener">下載</a></td></tr>
+<tr><td>包月送面膜</td><td><span class="bad">2026/12/31 撤除</span>（2026/10/1–12/31）</td><td><a href="https://lihi2.me/it4o2" target="_blank" rel="noopener">下載</a></td></tr>
+<tr><td>林口三井導客</td><td><span class="bad">2026/12/31 撤除</span>（2026/10/1–12/31）</td><td><a href="https://lihi2.me/Sti66" target="_blank" rel="noopener">下載</a></td></tr>
+<tr><td>2026 金銀卡會員權益表</td><td><span class="bad">2026/12/31 撤除</span></td><td><a href="https://lihi.cc/CoPKU" target="_blank" rel="noopener">下載</a></td></tr>
+<tr><td>2027 金銀卡會員權益表</td><td><span class="ok">2027/1/1 張貼</span>（2027 年 1 月 1 日開始）</td><td><a href="https://lihi.cc/CoPKU" target="_blank" rel="noopener">下載</a></td></tr>
+<tr><td>12 月金卡好康</td><td><span class="bad">2026/12/31 撤除</span>（2026/12/1–12/31）</td><td><a href="https://lihi.cc/CoPKU" target="_blank" rel="noopener">下載</a></td></tr>
+<tr><td>1 月金卡好康</td><td><span class="ok">2027/1/1 張貼</span>（2027/1/1–1/31）</td><td><a href="https://lihi.cc/CoPKU" target="_blank" rel="noopener">下載</a></td></tr>
+<tr><td>年末感恩祭寵點數放大活動／各券適用品項</td><td>2026/12/18–2027/2/28</td><td><a href="https://lihi.cc/MYgEm" target="_blank" rel="noopener">下載</a></td></tr>
+<tr><td>王總裁芭樂汁＋牛乳海報</td><td>長期張貼</td><td><a href="https://lihi1.me/G3jlN" target="_blank" rel="noopener">下載</a></td></tr>
+<tr><td>年末感恩祭寵點數抽機票活動</td><td>2026/12/24–2027/2/28</td><td><a href="https://lihi2.me/fY9FL" target="_blank" rel="noopener">下載</a></td></tr>
+<tr><td>2027 分期活動</td><td>長期張貼</td><td><a href="https://lihi.cc/kjtdE" target="_blank" rel="noopener">下載</a></td></tr>
+<tr><td>街口支付-週末採買日</td><td><span class="ok">2027/1/1 張貼</span>（2027/1/1–6/30）</td><td><a href="https://lihi1.me/6rjys" target="_blank" rel="noopener">下載</a></td></tr>
+</table></div>
+<details><summary>B51 主文原文頁（圖片提醒表 p.8–14）</summary><figure><img src="img/1231-main-8.jpg" alt="主文第8頁"></figure><figure><img src="img/1231-main-9.jpg" alt="主文第9頁"></figure><figure><img src="img/1231-main-10.jpg" alt="主文第10頁"></figure><figure><img src="img/1231-main-11.jpg" alt="主文第11頁"></figure><figure><img src="img/1231-main-12.jpg" alt="主文第12頁"></figure><figure><img src="img/1231-main-13.jpg" alt="主文第13頁"></figure><figure><img src="img/1231-main-14.jpg" alt="主文第14頁"></figure></details>
+<div class="src">原文依據：B51 主文行銷部伍、陸（p.7–14）</div>`}
+],
+timeline:[
+{date:"2026-12-31",label:"12/31–1/3",text:"跨年快閃抽防丟器",target:"sec-8",kind:"start",end:"2027-01-03"},
+{date:"2027-01-01",label:"1/1",text:"文宣撤換（舊撤新貼）",target:"anchor-posters",kind:"end"},
+{date:"2027-01-01",label:"1/1–6/30",text:"1月支付/街口活動",target:"sec-9",kind:"start",end:"2027-06-30"},
+{date:"2027-01-03",label:"1/3",text:"住宿早鳥文宣撤除",target:"sec-12",kind:"end"},
+{date:"2027-01-04",label:"1/4",text:"元氣光波新價生效",target:"sec-4",kind:"start"},
+{date:"2027-01-10",label:"1/10",text:"滿架量批核/用券止",target:"anchor-stock",kind:"end"},
+{date:"2027-01-13",label:"1/13",text:"大位打烊後換陳列",target:"anchor-bigspot",kind:"end"},
+{date:"2027-01-14",label:"1/14",text:"長特生效/01檔開檔",target:"anchor-changte",kind:"start"},
+{date:"2027-01-16",label:"1/16前",text:"大位照片回傳",target:"sec-6",kind:"end"},
+{date:"2027-01-17",label:"1/17",text:"安全量批核（主要備貨）",target:"sec-2",kind:"end"},
+{date:"2027-01-18",label:"1/18",text:"年節禮盒預購止",target:"anchor-giftbox",kind:"end"},
+{date:"2027-01-24",label:"1/24",text:"春節備貨再補一次",target:"sec-2",kind:"end"},
+{date:"2027-01-31",label:"1/31",text:"恢復平常批核",target:"sec-2",kind:"end"},
+{date:"2027-02-10",label:"2/10",text:"春節美容公告撤除",target:"sec-12",kind:"end"},
+{date:"2027-02-17",label:"2/17",text:"01檔結束",target:"sec-6",kind:"end"},
+{date:"2027-02-28",label:"2/28",text:"點數到期公告撤除",target:"sec-12",kind:"end"}],
+checklist:["跨年快閃文宣已貼＋引導綁定","12/31 舊文宣撤除（企福/權益預告/ChargeSPOT/面膜/林口三井/金銀卡表/12月金卡好康）","1/1 新文宣張貼（2027企福/金銀卡權益表/1月金卡好康/2027分期/街口）","2027 分期文宣已換新版","街口文宣已貼＋月初提醒登記","週二會員日話術＋SOP四步驟熟記","春節備貨本店清單已看","1/10 滿架量批核完成","操作手冊已下載（EPC）","安全量回報格式熟記（附畫面）","H1 長特貨架卡備妥（1/14 換）","大位 1/13 換陳列（參加 6 店）","大位照片 1/16 前回傳","希爾思/魔法村統配收貨陳列","禮盒預購圖檔張貼（有意願店）","元氣光波 1/4 新價已確認"]
+},
 {
 id:"2026-12-24",date:"2026.12.24 發文",code:"行銷營運單＋B50・內部文件請勿外流",
 title:"12/24 營運通知（行銷單＋B50）",subtitle:"行銷部活動＋B版通知單＋線上測驗（精確圖文版）",
@@ -513,7 +678,7 @@ const dn=a.filter(Boolean).length,tt=p.checklist.length;document.getElementById(
 document.getElementById('progTxt').textContent=dn+' / '+tt+' 完成';
 document.getElementById('checkFoot').textContent=dn===tt?'🎉 全部完成，太棒了！':'加油，還剩 '+(tt-dn)+' 項'}));
 (function(){function apply(){if(typeof IMGS==='undefined')return;app.querySelectorAll('figure img').forEach(im=>{const k=(im.getAttribute('src')||'').replace('img/','');if(IMGS[k]){im.loading='lazy';im.src=IMGS[k]}})}
-if(typeof IMGS!=='undefined'){apply()}else{var files=['imgdata.js','imgdata2.js','imgdata3.js','imgdata4.js'],i=0;(function next(){if(i>=files.length){apply();return}var sc=document.createElement('script');sc.src=files[i++];sc.onload=next;sc.onerror=next;document.body.appendChild(sc)})()}})();
+if(typeof IMGS!=='undefined'){apply()}else{var files=['imgdata.js','imgdata2.js','imgdata3.js','imgdata4.js','imgdata5.js','imgdata6.js','imgdata7.js','imgdata8.js','imgdata9.js','imgdata10.js','imgdata11.js','imgdata12.js','imgdata13.js','imgdata14.js'],i=0;(function next(){if(i>=files.length){apply();return}var sc=document.createElement('script');sc.src=files[i++];sc.onload=next;sc.onerror=next;document.body.appendChild(sc)})()}})();
 app.querySelectorAll('figure img').forEach(im=>im.addEventListener('click',()=>{
 const lb=document.getElementById('lb');lb.querySelector('img').src=im.src;lb.style.display='grid'}));
 }
